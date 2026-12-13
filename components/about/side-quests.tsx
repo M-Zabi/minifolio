@@ -53,7 +53,7 @@ const QUESTS: Quest[] = [
     studio: "Rebel Wolves",
     year: 2026,
     tag: "Now playing",
-    relicId: "relic-horizon-astrolabe",
+    relicId: "relic-solar-hourglass",
     lesson: "Time is the resource",
     body: "Every night spent on one quest is a night not spent on another. Choose the moves that matter, then make each one count.",
     playing: true,

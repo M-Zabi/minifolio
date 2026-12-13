@@ -9,14 +9,14 @@ import { getArtifact } from "@/lib/artifacts";
 
 const STACK = [
   {
-    artifact: getArtifact("relic-serpent-stela"),
-    caption: "plate xi · stela",
+    artifact: getArtifact("relic-chronicle-seal"),
+    caption: "plate xxii · architect’s desk",
     rest: { x: -10, y: 10, rotate: -7.5 },
     fan: { x: -104, y: 18, rotate: -12.5 },
   },
   {
-    artifact: getArtifact("relic-vegvisir-compass"),
-    caption: "plate ix · wayfinder",
+    artifact: getArtifact("cavern-whispering-monolith"),
+    caption: "plate xvii · split obelisk",
     rest: { x: 10, y: 2, rotate: 5.5 },
     fan: { x: 104, y: 14, rotate: 10.5 },
   },

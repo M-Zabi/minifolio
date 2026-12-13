@@ -71,7 +71,7 @@ export default function WritingPage() {
   const latest = posts[0];
   const series = getSeries(writing.featuredSeries.name);
   const minutes = posts.reduce((n, p) => n + p.readingMinutes, 0);
-  const stela = getArtifact("relic-jormungandr-stela");
+  const archiveHall = getArtifact("city-library-ruins");
 
   const essays: EssayRow[] = posts.map((p, i) => ({
     slug: p.slug,
@@ -144,8 +144,8 @@ export default function WritingPage() {
             <figure className="overflow-hidden rounded-2xl bg-ink-surface shadow-paper ring-1 ring-foreground/[0.08] dark:ring-white/[0.08]">
               <div className="relative aspect-[3/4] w-full bg-[#060607]">
                 <Image
-                  src={stela.src}
-                  alt={stela.alt}
+                  src={archiveHall.src}
+                  alt={archiveHall.alt}
                   fill
                   quality={90}
                   sizes="18rem"
@@ -158,10 +158,10 @@ export default function WritingPage() {
               </div>
               <figcaption className="flex flex-col gap-1 border-t border-white/10 px-4 py-3 text-ink-surface-foreground">
                 <span className="text-[0.625rem] font-medium tracking-[0.16em] text-vermilion uppercase">
-                  {stela.plate} · {stela.title}
+                  {archiveHall.plate} · {archiveHall.title}
                 </span>
                 <span className="font-serif text-xs italic text-[oklch(0.92_0_0/0.7)]">
-                  Carved slowly; meant to outlast the scaffold.
+                  One reader at the lectern before the first stone is laid.
                 </span>
               </figcaption>
             </figure>
