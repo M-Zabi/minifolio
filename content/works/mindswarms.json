@@ -1,0 +1,139 @@
+{
+  "slug": "mindswarms",
+  "order": 9,
+  "title": "mindswarms",
+  "description": "Mobile video surveys for qualitative research: participants answer on camera, researchers get clips and transcripts.",
+  "category": "Research · Mobile video",
+  "kind": "mobile",
+  "accent": "oklch(0.58 0.18 295)",
+  "start": 2020,
+  "end": 2021,
+  "company": "Cognitive Clouds",
+  "role": "Mobile & backend engineer",
+  "platforms": [
+    "iOS",
+    "Android",
+    "Web"
+  ],
+  "status": "Shipped",
+  "tags": [
+    "Research",
+    "Mobile",
+    "Video"
+  ],
+  "stack": [
+    "react-native",
+    "ios",
+    "android",
+    "node",
+    "aws",
+    "postgres"
+  ],
+  "screen": {
+    "heading": "Question 2 of 5",
+    "metric": "01:42",
+    "items": [
+      "Recording",
+      "Retake",
+      "Next"
+    ]
+  },
+  "brief": [
+    "mindswarms helps brands hear from real people: a researcher writes a handful of questions, participants answer them on video from their phones, and the answers come back as clips and transcripts.",
+    "I worked on the participant app and the upload pipeline behind it. The hard part was never the camera. It was making sure a three-minute answer recorded on a weak connection, in a noisy kitchen, always reached the researcher intact."
+  ],
+  "architecture": [
+    {
+      "label": "Participant app",
+      "detail": "React Native app that records each answer as its own clip"
+    },
+    {
+      "label": "Resumable uploads",
+      "detail": "Chunked uploads straight to storage, resumable after drops"
+    },
+    {
+      "label": "Processing queue",
+      "detail": "Transcoding and transcription jobs per clip"
+    },
+    {
+      "label": "Researcher dashboard",
+      "detail": "Clips, transcripts and highlights on the web"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Record locally, upload later",
+      "body": "Answers are saved on the device first and uploaded in the background, so a dropped connection never loses a recording."
+    },
+    {
+      "title": "Chunked, resumable uploads",
+      "body": "Large videos go up in parts directly to storage, so the API never handles video bytes and an upload resumes where it stopped."
+    },
+    {
+      "title": "One clip per question",
+      "body": "Recording each answer separately keeps files small and lets researchers jump straight to the question they care about."
+    },
+    {
+      "title": "Honest processing",
+      "body": "Transcoding and transcription run in a queue, with real progress in the dashboard rather than a spinner."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Lost recordings on weak networks",
+      "safeguard": "Local-first recording with background, resumable uploads and retries"
+    },
+    {
+      "risk": "Participant privacy",
+      "safeguard": "Signed, expiring links for every clip, with access scoped to the study"
+    },
+    {
+      "risk": "Battery and storage on older phones",
+      "safeguard": "Sensible recording presets and cleanup once a clip is safely uploaded"
+    },
+    {
+      "risk": "Silent failures in processing",
+      "safeguard": "Every job tracked to completion, with alerts on clips stuck in the queue"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Observe",
+      "detail": "Watched real studies to see where participants dropped out"
+    },
+    {
+      "name": "Build",
+      "detail": "Recorder, uploader and processing queue"
+    },
+    {
+      "name": "Harden",
+      "detail": "Throttled-network tests and forced upload failures"
+    },
+    {
+      "name": "Roll out",
+      "detail": "Study by study, with upload health on a dashboard"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Test on the worst device",
+      "body": "The phone in my pocket was the least representative device in the study. Old Androids on throttled networks found the real bugs."
+    },
+    {
+      "title": "Media is a pipeline",
+      "body": "Video work is mostly plumbing: storage, queues, transcoding and retries. Getting that right is what makes it feel effortless."
+    },
+    {
+      "title": "Respect the participant",
+      "body": "People were sharing their homes and opinions on camera. Privacy defaults were the baseline, not a feature."
+    }
+  ],
+  "skills": [
+    "Media pipelines",
+    "Resumable uploads",
+    "React Native",
+    "Queues",
+    "Device testing"
+  ],
+  "outcome": "A recording flow participants could finish on almost any phone, and a pipeline that turned raw clips into something a researcher could use."
+}

@@ -1,0 +1,136 @@
+{
+  "slug": "world-long-drive",
+  "order": 8,
+  "title": "World Long Drive",
+  "description": "Event pages, athlete profiles and live results for the sport of long-drive golf.",
+  "category": "Sports · Live events",
+  "kind": "web",
+  "accent": "oklch(0.44 0.12 275)",
+  "start": 2021,
+  "company": "Cognitive Clouds",
+  "role": "Full-stack engineer",
+  "platforms": [
+    "Web",
+    "Mobile web"
+  ],
+  "status": "Shipped",
+  "tags": [
+    "Sports",
+    "Web",
+    "Real-time"
+  ],
+  "stack": [
+    "next",
+    "react",
+    "node",
+    "aws",
+    "tailwind"
+  ],
+  "screen": {
+    "heading": "Leaderboard",
+    "metric": "412 yd",
+    "items": [
+      "Round 3",
+      "Set 2",
+      "Live"
+    ]
+  },
+  "brief": [
+    "Long-drive golf is a sport of seconds and yards: athletes get a few minutes to hit their longest drive, and fans want to see the leaderboard move as it happens.",
+    "I built parts of the web experience: event schedules, athlete profiles and the live results that update while a round is under way. The challenge was traffic that arrives all at once, the moment an event goes live."
+  ],
+  "architecture": [
+    {
+      "label": "Content",
+      "detail": "Events, athletes and news in a headless CMS"
+    },
+    {
+      "label": "Web app",
+      "detail": "Server-rendered pages for speed and search"
+    },
+    {
+      "label": "Live results",
+      "detail": "Results pushed to the leaderboard as they are entered"
+    },
+    {
+      "label": "Edge",
+      "detail": "A CDN in front of everything except the live data"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Static where possible",
+      "body": "Schedules, profiles and articles are pre-rendered and cached at the edge, so a spike hits the CDN, not the servers."
+    },
+    {
+      "title": "Live data, narrowly",
+      "body": "Only the leaderboard is live, through a small real-time channel, keeping the expensive part of the system tiny."
+    },
+    {
+      "title": "Mobile first",
+      "body": "Most fans follow on a phone, often on a crowded venue network, so pages are light and readable at a glance."
+    },
+    {
+      "title": "Results entered once",
+      "body": "Officials enter results in one place and every page updates from it."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Traffic spikes at go-live",
+      "safeguard": "Edge caching, pre-rendering and load tests at several times the expected peak"
+    },
+    {
+      "risk": "Wrong numbers on a live leaderboard",
+      "safeguard": "One source of truth for results, with validation on entry and an audit log"
+    },
+    {
+      "risk": "Slow pages on venue networks",
+      "safeguard": "Lean pages, optimised images and no blocking scripts"
+    },
+    {
+      "risk": "CMS edits breaking layouts",
+      "safeguard": "Structured content models and previews before publishing"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Plan",
+      "detail": "Event-day traffic and the data fans care about"
+    },
+    {
+      "name": "Build",
+      "detail": "CMS models, pages and the live leaderboard"
+    },
+    {
+      "name": "Rehearse",
+      "detail": "Load tests and a dry run with officials"
+    },
+    {
+      "name": "Event days",
+      "detail": "Watched live, with fixes ready within minutes"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Plan for the peak",
+      "body": "Event products live or die in a few minutes of extreme traffic. Designing for the spike changed every architectural choice."
+    },
+    {
+      "title": "Keep the live part small",
+      "body": "The less of the system that had to be real-time, the more reliable the real-time part could be."
+    },
+    {
+      "title": "Rehearse like it is live",
+      "body": "A dry run with real officials found problems no test had."
+    }
+  ],
+  "skills": [
+    "Edge caching",
+    "Real-time UI",
+    "Load testing",
+    "Headless CMS",
+    "SEO"
+  ],
+  "outcome": "Event days where the leaderboard kept up with the action and the site stayed fast for every fan who showed up."
+}

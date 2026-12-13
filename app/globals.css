@@ -1,26 +1,975 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+/* Animatable angle for the player card's travelling border light. */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
+/* ---------------------------------------------------------------------------
+ * Theme bridge: semantic CSS variables -> Tailwind utilities
+ * ------------------------------------------------------------------------- */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand */
+  --color-vermilion: var(--vermilion);
+  --color-vermilion-foreground: var(--vermilion-foreground);
+  --color-vermilion-soft: var(--vermilion-soft);
+  --color-rule: var(--rule);
+  --color-paper-shade: var(--paper-shade);
+  --color-ink-surface: var(--ink-surface);
+  --color-ink-surface-foreground: var(--ink-surface-foreground);
+
+  /* Type families (wired up by next/font in app/layout.tsx) */
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-petrona), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii (Nova scale) */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Elevation */
+  --shadow-paper: var(--elevation-paper);
+  --shadow-lift: var(--elevation-lift);
+  --shadow-sheet: var(--elevation-sheet);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Static design tokens */
+@theme {
+  /* Fluid editorial type scale (perfect-fourth-ish, clamp for marketing pages) */
+  --text-display: clamp(2.75rem, 1.35rem + 5.4vw, 6rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.03em;
+  --text-headline: clamp(2.125rem, 1.45rem + 2.8vw, 3.75rem);
+  --text-headline--line-height: 1.03;
+  --text-headline--letter-spacing: -0.022em;
+  --text-title: clamp(1.5rem, 1.22rem + 1.1vw, 2.125rem);
+  --text-title--line-height: 1.14;
+  --text-title--letter-spacing: -0.015em;
+  --text-lead: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-blink: blink 1.1s steps(1, end) infinite;
+  --animate-breathe: breathe 2s ease-in-out infinite;
+  --animate-spin-slow: spin 32s linear infinite;
+  --animate-ping-soft: ping-soft 2.4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  --animate-eq: eq 0.9s ease-in-out infinite;
+  --animate-ember: ember 3.8s ease-out infinite;
+  --animate-shimmer: shimmer 2.8s ease-in-out infinite;
+  --animate-shine: shine 4.5s ease-in-out infinite;
+  --animate-border-spin: border-spin 6s linear infinite;
+  --animate-skeleton: skeleton 1.6s ease-in-out infinite;
+  --animate-misprint: misprint 3.2s steps(1, end) infinite;
+  --animate-ink-run: ink-run 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-weight: weight-cycle 4.8s ease-in-out infinite;
+  --animate-ease-dot: ease-dot 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  @keyframes skeleton {
+    from {
+      background-position: 120% 0;
+    }
+    to {
+      background-position: -120% 0;
+    }
+  }
+  @keyframes misprint {
+    0%,
+    100% {
+      transform: translate(0.045em, 0.03em);
+    }
+    20% {
+      transform: translate(-0.03em, 0.05em);
+    }
+    40% {
+      transform: translate(0.06em, -0.02em);
+    }
+    60% {
+      transform: translate(0.02em, 0.04em);
+    }
+    80% {
+      transform: translate(-0.04em, -0.03em);
+    }
+  }
+  @keyframes ink-run {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(250%);
+    }
+  }
+  @keyframes weight-cycle {
+    0%,
+    100% {
+      font-weight: 300;
+    }
+    50% {
+      font-weight: 800;
+    }
+  }
+  @keyframes ease-dot {
+    0% {
+      offset-distance: 0%;
+    }
+    70%,
+    100% {
+      offset-distance: 100%;
+    }
+  }
+
+  @keyframes ember {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate3d(var(--drift, 0px), -130px, 0) scale(0.3);
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-120%);
+    }
+    60%,
+    100% {
+      transform: translateX(320%);
+    }
+  }
+  @keyframes shine {
+    0%,
+    70% {
+      transform: translateX(-160%) skewX(-20deg);
+    }
+    100% {
+      transform: translateX(260%) skewX(-20deg);
+    }
+  }
+  @keyframes border-spin {
+    to {
+      --border-angle: 360deg;
+    }
+  }
+  --animate-record: spin 1.8s linear infinite;
+
+  @keyframes eq {
+    0%,
+    100% {
+      transform: scaleY(0.25);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+  @keyframes ping-soft {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    80%,
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------------------------------------------------------------------------
+ * Palette: warm paper (light, primary) and ink (dark counterpart)
+ * Neutrals are tinted toward hue ~60-75; the single accent is vermilion (~33).
+ * ------------------------------------------------------------------------- */
+:root {
+  --radius: 0.625rem;
+
+  --background: oklch(0.972 0.0068 78);
+  --foreground: oklch(0.215 0.012 55);
+  --card: oklch(0.988 0.0042 80);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.99 0.004 80);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.215 0.012 55);
+  --primary-foreground: oklch(0.975 0.006 78);
+  --secondary: oklch(0.936 0.0095 72);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.947 0.0085 72);
+  --muted-foreground: oklch(0.488 0.014 58);
+  --accent: oklch(0.941 0.0105 68);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.885 0.0105 70);
+  --input: oklch(0.868 0.0115 70);
+  --ring: oklch(0.6 0.18 33 / 0.55);
+
+  --vermilion: oklch(0.575 0.19 33);
+  --vermilion-foreground: oklch(0.985 0.005 78);
+  --vermilion-soft: oklch(0.93 0.035 42);
+  --rule: oklch(0.835 0.0125 66);
+  --paper-shade: oklch(0.955 0.009 76);
+  --ink-surface: oklch(0.165 0 0);
+  --ink-surface-foreground: oklch(0.965 0 0);
+
+  --elevation-paper:
+    0 1px 0 0 oklch(0.4 0.03 55 / 0.035), 0 1px 2px -1px oklch(0.3 0.03 55 / 0.08),
+    0 16px 36px -26px oklch(0.3 0.04 50 / 0.28);
+  --elevation-lift:
+    0 1px 0 0 oklch(0.4 0.03 55 / 0.04), 0 2px 6px -2px oklch(0.3 0.03 55 / 0.1),
+    0 28px 56px -30px oklch(0.3 0.04 50 / 0.36);
+  --elevation-sheet:
+    0 1px 1px oklch(0.3 0.03 55 / 0.06), 0 8px 18px -10px oklch(0.3 0.04 50 / 0.16),
+    0 40px 80px -40px oklch(0.3 0.04 50 / 0.3);
+
+  --grain-opacity: 0.32;
+  color-scheme: light;
+}
+
+.dark {
+  /* Ink: neutral blacks, stepped for depth. No brown, no blue, just ink. */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.965 0 0);
+  --card: oklch(0.185 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.2 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.965 0 0);
+  --primary-foreground: oklch(0.155 0 0);
+  --secondary: oklch(0.235 0 0);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.225 0 0);
+  --muted-foreground: oklch(0.735 0 0);
+  --accent: oklch(0.245 0 0);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.68 0.19 25);
+  --border: oklch(0.285 0 0);
+  --input: oklch(0.32 0 0);
+  --ring: oklch(0.68 0.19 35 / 0.6);
+
+  --vermilion: oklch(0.68 0.19 35);
+  --vermilion-foreground: oklch(0.13 0 0);
+  --vermilion-soft: oklch(0.28 0.07 33);
+  --rule: oklch(0.31 0 0);
+  --paper-shade: oklch(0.17 0 0);
+  --ink-surface: oklch(0.1 0 0);
+  --ink-surface-foreground: oklch(0.965 0 0);
+
+  --elevation-paper: 0 0 0 1px oklch(1 0 0 / 0.04), 0 18px 40px -28px oklch(0 0 0 / 0.9);
+  --elevation-lift: 0 0 0 1px oklch(1 0 0 / 0.07), 0 30px 60px -30px oklch(0 0 0 / 0.95);
+  --elevation-sheet: 0 0 0 1px oklch(1 0 0 / 0.05), 0 40px 90px -40px oklch(0 0 0 / 0.95);
+
+  --grain-opacity: 0.12;
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------- */
+/* The dark emblem: the aura breathes, the serpent circles. */
+@keyframes ember-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes ember-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* The gold eye: a light sweep across the metal and a few twinkles. */
+@keyframes horus-sheen {
+  0% {
+    transform: translateX(0);
+  }
+  55%,
+  100% {
+    transform: translateX(380px);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+/* The Apophis eye: the iris breathes, the serpent flicks its tongue. */
+@keyframes iris-breathe {
+  0%,
+  100% {
+    opacity: 0.04;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+@keyframes tongue-flick {
+  0%,
+  68%,
+  100% {
+    transform: scale(0);
+  }
+  74% {
+    transform: scale(1);
+  }
+  80% {
+    transform: scale(0.35);
+  }
+  86% {
+    transform: scale(1);
+  }
+  92% {
+    transform: scale(0);
+  }
+}
+@keyframes ember-rise {
+  0% {
+    transform: translateY(14px) scale(0.4);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-26px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* A data packet travelling along a container-wide rail (architecture flows). */
+@keyframes packet {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100cqw - 100%));
+  }
+}
+
+/* Essay paragraphs settle into place as they scroll in: a soft, quiet arrival. */
+@keyframes settle {
+  from {
+    opacity: 0.25;
+    filter: blur(1.5px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 7rem;
+    scrollbar-color: var(--rule) transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    transition:
+      background-color 900ms var(--ease-out-quart),
+      color 900ms var(--ease-out-quart);
+    min-height: 100dvh;
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Paper grain: lives behind content so cards stay crisp and scrolling stays cheap. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--vermilion) 24%, transparent);
+    color: var(--foreground);
+  }
+
+  a:focus-visible,
+  [role="button"]:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--vermilion);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  :where(input, textarea, select)::placeholder {
+    color: color-mix(in oklch, var(--muted-foreground) 70%, transparent);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Utilities
+ * ------------------------------------------------------------------------- */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility numerals {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@utility link-ink {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+  transition: text-decoration-color 200ms var(--ease-out-quart), color 200ms var(--ease-out-quart);
+  &:hover {
+    color: var(--vermilion);
+    text-decoration-color: var(--vermilion);
+  }
+}
+
+@utility hairline {
+  height: 1px;
+  width: 100%;
+  background: var(--rule);
+}
+
+/* Loading skeleton: a soft sheen travelling across a muted block. */
+@utility skeleton {
+  background-color: var(--muted);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklch, var(--background) 65%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: var(--animate-skeleton);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+ * Components
+ * ------------------------------------------------------------------------- */
+@layer components {
+  /* Home bento: named areas per breakpoint so reading order stays meaningful.
+   * 1 col (mobile) -> 2 cols (sm) -> 4 cols (lg) -> 12 cols (xl). */
+  .bento {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "profile"
+      "time"
+      "work"
+      "career"
+      "resume"
+      "music"
+      "writing"
+      "stack"
+      "globe"
+      "contact"
+      "theme";
+  }
+  @media (min-width: 40rem) {
+    .bento {
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "intro intro"
+        "profile time"
+        "profile globe"
+        "work work"
+        "music career"
+        "resume writing"
+        "stack stack"
+        "contact contact"
+        "theme theme";
+    }
+  }
+  @media (min-width: 64rem) {
+    .bento {
+      gap: 1.125rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: minmax(12.5rem, auto);
+      /* the profile card takes half the width, beside the intro, time and globe */
+      grid-template-areas:
+        "intro intro profile profile"
+        "time globe profile profile"
+        "work work music career"
+        "work work music career"
+        "resume stack stack writing"
+        "contact contact contact theme";
+    }
+  }
+  @media (min-width: 80rem) {
+    .bento {
+      gap: 1.25rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas:
+        "intro intro intro intro intro profile profile profile profile time time time"
+        "intro intro intro intro intro profile profile profile profile globe globe globe"
+        "work work work work work work career career career music music music"
+        "work work work work work work career career career music music music"
+        "resume resume resume resume stack stack stack stack writing writing writing writing"
+        "contact contact contact contact contact contact contact contact contact theme theme theme";
+    }
+  }
+
+  /* Profile card: a thin light that travels the border, over a crisp inner edge. */
+  .profile-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: conic-gradient(
+      from var(--border-angle),
+      transparent 0deg 245deg,
+      oklch(0.64 0.19 36 / 0.75) 305deg,
+      oklch(0.88 0.1 82) 335deg,
+      oklch(1 0 0 / 0.85) 348deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: border-spin 9s linear infinite;
+  }
+  .profile-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 29;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 1px oklch(1 0 0 / 0.08),
+      inset 0 1px 0 oklch(1 0 0 / 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .profile-frame::before {
+      animation: none;
+    }
+  }
+
+  /* Long-form reading (blog posts, case studies) */
+  .prose-editorial {
+    --prose-measure: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: color-mix(in oklch, var(--foreground) 88%, var(--muted-foreground));
+    max-width: var(--prose-measure);
+
+    & > * + * {
+      margin-top: 1.25em;
+    }
+    & > :first-child {
+      margin-top: 0;
+    }
+    & h2 {
+      font-family: var(--font-serif);
+      font-size: var(--text-title);
+      line-height: var(--text-title--line-height);
+      letter-spacing: var(--text-title--letter-spacing);
+      font-weight: 500;
+      color: var(--foreground);
+      margin-top: 2.4em;
+    }
+    & h3 {
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      line-height: 1.25;
+      font-weight: 500;
+      color: var(--foreground);
+      margin-top: 2em;
+    }
+    & h2 + *,
+    & h3 + * {
+      margin-top: 0.75em;
+    }
+    & a {
+      color: var(--foreground);
+      text-decoration-line: underline;
+      text-decoration-color: var(--vermilion);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 200ms var(--ease-out-quart);
+    }
+    & a:hover {
+      color: var(--vermilion);
+    }
+    & strong {
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    & ul,
+    & ol {
+      padding-left: 1.4em;
+    }
+    & ul {
+      list-style: none;
+    }
+    & ul > li {
+      position: relative;
+    }
+    & ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.1em;
+      top: 0.82em;
+      width: 0.55em;
+      height: 1px;
+      background: var(--vermilion);
+    }
+    & ol {
+      list-style: decimal;
+    }
+    & ol > li::marker {
+      font-family: var(--font-serif);
+      color: var(--vermilion);
+    }
+    /* GFM task lists: an inked tick in place of the browser's checkbox. */
+    & ul.contains-task-list {
+      padding-left: 0;
+    }
+    & li.task-list-item {
+      padding-left: 1.9em;
+    }
+    & li.task-list-item::before {
+      content: none;
+    }
+    & li.task-list-item > input[type="checkbox"] {
+      appearance: none;
+      position: absolute;
+      left: 0;
+      top: 0.33em;
+      width: 1.15em;
+      height: 1.15em;
+      margin: 0;
+      border-radius: 0.35em;
+      border: 1px solid var(--rule);
+      background: var(--card);
+    }
+    & li.task-list-item > input[type="checkbox"]:checked {
+      border-color: var(--vermilion);
+      background: var(--vermilion)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E")
+        center / 72% no-repeat;
+    }
+    & li + li {
+      margin-top: 0.5em;
+    }
+    & blockquote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.375rem;
+      line-height: 1.45;
+      color: var(--foreground);
+      padding: 0.25em 0 0.25em 1.6em;
+      position: relative;
+    }
+    & blockquote::before {
+      content: "\201C";
+      position: absolute;
+      left: -0.05em;
+      top: -0.2em;
+      font-size: 2.6em;
+      line-height: 1;
+      color: var(--vermilion);
+    }
+    & code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 0.12em 0.38em;
+      border-radius: 0.375rem;
+      background: var(--muted);
+    }
+    & pre {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-xl);
+      background: var(--ink-surface);
+      color: var(--ink-surface-foreground);
+      overflow-x: auto;
+    }
+    & pre code {
+      background: transparent;
+      padding: 0;
+    }
+    & hr {
+      border: 0;
+      height: 1px;
+      background: var(--rule);
+      margin: 3em 0;
+    }
+    & img {
+      border-radius: var(--radius-xl);
+    }
+  }
+
+  /* Essay prose: a slightly larger reading size, and paragraphs that settle as you read. */
+  .prose-essay {
+    --prose-measure: 66ch;
+    font-size: 1.1875rem;
+    line-height: 1.8;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .prose-essay > * {
+        animation: settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+
+  /* Drop cap for the opening paragraph of an essay */
+  .prose-editorial.has-dropcap > p:first-of-type::first-letter {
+    font-family: var(--font-serif);
+    float: left;
+    font-size: 3.6em;
+    line-height: 0.82;
+    padding: 0.06em 0.1em 0 0;
+    color: var(--vermilion);
+    font-weight: 500;
+  }
+
+  /* Printer's crop marks around the resume sheet */
+  .crop-marks {
+    position: relative;
+  }
+  .crop-marks::before,
+  .crop-marks::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    pointer-events: none;
+    --c: var(--rule);
+    background:
+      linear-gradient(var(--c), var(--c)) top left / 10px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top left / 1px 10px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 10px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 1px 10px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 10px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px 10px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 10px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px 10px no-repeat;
+  }
+  .crop-marks::after {
+    inset: -22px;
+    opacity: 0.5;
+  }
+}
+
+/* Boot loader: hidden unless the inline head script flags a first visit this session. */
+.boot-loader {
+  display: none;
+}
+html[data-boot] .boot-loader {
+  display: flex;
+}
+html[data-boot] body {
+  overflow: hidden;
+}
+
+/* Sheets: while one is open, the page eases back like paper under a new sheet. */
+#content {
+  transform-origin: 50% var(--sheet-origin-y, 50%);
+  transition:
+    transform 700ms var(--ease-out-expo),
+    filter 700ms var(--ease-out-expo);
+}
+html[data-sheet] #content {
+  transform: scale(0.975);
+  filter: brightness(0.92) saturate(0.85);
+}
+
+/* Theme switch: the new theme is revealed by a clip-path animation driven from JS. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------------------------------------------------------------------------
+ * Accessibility: reduced motion
+ * Motion components read the same preference through <MotionConfig reducedMotion="user">.
+ * ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Print: the resume prints as a clean single document on light paper.
+ * ------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 13mm;
+  }
+
+  :root,
+  .dark {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.2 0.01 55);
+    --card: oklch(1 0 0);
+    --muted-foreground: oklch(0.42 0.012 58);
+    --rule: oklch(0.82 0.01 66);
+    --border: oklch(0.86 0.01 66);
+    --vermilion: oklch(0.55 0.19 33);
+    color-scheme: light;
+  }
+
+  html {
+    font-size: 9.6pt;
+  }
+
+  body {
+    background: white !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  .crop-marks::before,
+  .crop-marks::after {
+    display: none;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+
+  /* Anything still waiting for its scroll-reveal must print in its final state. */
+  [style*="opacity"] {
+    opacity: 1 !important;
+  }
+  [style*="transform"] {
+    transform: none !important;
+  }
 }

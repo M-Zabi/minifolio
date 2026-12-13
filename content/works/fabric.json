@@ -1,0 +1,139 @@
+{
+  "slug": "fabric",
+  "order": 5,
+  "title": "Fabric",
+  "description": "A shared design system and component library, so every product looks, behaves and scales the same way.",
+  "category": "Platform · Design system",
+  "kind": "system",
+  "accent": "oklch(0.45 0.03 260)",
+  "start": 2022,
+  "end": 2023,
+  "company": "Progton Software",
+  "role": "Design system lead",
+  "platforms": [
+    "Web",
+    "iOS",
+    "Android"
+  ],
+  "status": "In use",
+  "tags": [
+    "Design system",
+    "React",
+    "React Native"
+  ],
+  "stack": [
+    "ts",
+    "react",
+    "react-native",
+    "tailwind",
+    "playwright",
+    "actions"
+  ],
+  "screen": {
+    "heading": "Tokens",
+    "metric": "Aa",
+    "items": [
+      "Primary",
+      "Surface",
+      "Accent"
+    ]
+  },
+  "brief": [
+    "As the products multiplied, every team was rebuilding the same buttons, forms and tables, each slightly differently. Fabric is the answer: one set of design tokens and components that every web and mobile product is woven from.",
+    "I led the engineering side: the token pipeline, the React and React Native components, the documentation and the release process that lets product teams upgrade without fear."
+  ],
+  "architecture": [
+    {
+      "label": "Design tokens",
+      "detail": "Colour, type, spacing and motion defined once, exported to web and mobile"
+    },
+    {
+      "label": "Components",
+      "detail": "React and React Native libraries built on the same tokens"
+    },
+    {
+      "label": "Docs & playground",
+      "detail": "Usage guidance, accessibility notes and live examples"
+    },
+    {
+      "label": "Release pipeline",
+      "detail": "Versioned packages, visual regression tests and changelogs from CI"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Tokens first",
+      "body": "Before a single component, we agreed on tokens. Changing a brand colour became a one-line change that flowed everywhere."
+    },
+    {
+      "title": "Accessible by default",
+      "body": "Focus states, contrast, keyboard support and screen-reader labels are built in, so teams get them for free."
+    },
+    {
+      "title": "Semver and codemods",
+      "body": "Breaking changes ship with a version bump and, where possible, a codemod. Upgrades stopped being a week of work."
+    },
+    {
+      "title": "Visual regression in CI",
+      "body": "Every pull request is screenshotted across components, so an innocent CSS change cannot quietly break ten screens."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Breaking every product at once",
+      "safeguard": "Semantic versioning, deprecation warnings and codemods for every breaking change"
+    },
+    {
+      "risk": "Inaccessible components spreading everywhere",
+      "safeguard": "Accessibility checks in CI and screen-reader passes before each release"
+    },
+    {
+      "risk": "A system nobody adopts",
+      "safeguard": "Built with product teams, migrating real screens first"
+    },
+    {
+      "risk": "Drift between web and mobile",
+      "safeguard": "One token source compiled to both platforms"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Audit",
+      "detail": "Inventoried every button, input and colour in use"
+    },
+    {
+      "name": "Foundations",
+      "detail": "Tokens, typography and the first ten components"
+    },
+    {
+      "name": "Adoption",
+      "detail": "Two live products migrated screen by screen"
+    },
+    {
+      "name": "Scale",
+      "detail": "Docs, versioning and a contribution process"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Systems are social",
+      "body": "The code was the easy part. Adoption came from sitting with teams and fixing their real problems first."
+    },
+    {
+      "title": "Constraints are a gift",
+      "body": "A small set of good tokens made design decisions faster, not slower."
+    },
+    {
+      "title": "Accessibility compounds",
+      "body": "Fixing focus once, in the system, fixed it in every product that used it."
+    }
+  ],
+  "skills": [
+    "Design tokens",
+    "Component APIs",
+    "Accessibility",
+    "Visual regression",
+    "Versioning"
+  ],
+  "outcome": "Products that look related, behave consistently and get accessibility right by default, with upgrades that take minutes."
+}

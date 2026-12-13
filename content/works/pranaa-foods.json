@@ -1,0 +1,134 @@
+{
+  "slug": "pranaa-foods",
+  "order": 12,
+  "title": "Pranaa Foods",
+  "description": "Online ordering for a plant-based meal service with a menu that changes every week.",
+  "category": "Food · Online ordering",
+  "kind": "commerce",
+  "accent": "oklch(0.64 0.15 135)",
+  "start": 2018,
+  "company": "Independent",
+  "role": "Web developer",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Shipped",
+  "tags": [
+    "Food",
+    "Web",
+    "E-commerce"
+  ],
+  "stack": [
+    "php",
+    "js",
+    "linux",
+    "git"
+  ],
+  "screen": {
+    "heading": "This week’s menu",
+    "metric": "6 dishes",
+    "items": [
+      "Buddha bowl",
+      "Jackfruit curry",
+      "Millet salad"
+    ]
+  },
+  "brief": [
+    "Pranaa Foods served plant-based meals from a menu that rotated every week. Orders were arriving by message and phone, which made the weekly cut-off chaotic for the kitchen.",
+    "This was among my first professional projects. I designed and built the ordering site, the weekly menu tools and the order sheet the kitchen worked from, and I owned all of it, from the server to the fonts."
+  ],
+  "architecture": [
+    {
+      "label": "Ordering site",
+      "detail": "The weekly menu, a cart and delivery slots"
+    },
+    {
+      "label": "Menu admin",
+      "detail": "Simple tools to publish next week’s menu"
+    },
+    {
+      "label": "Order sheet",
+      "detail": "A daily kitchen and delivery list generated from orders"
+    },
+    {
+      "label": "Hosting",
+      "detail": "One server with backups and monitoring"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Weekly menus as data",
+      "body": "Menus are published as a dated set, so an old order always matches what was actually on the menu."
+    },
+    {
+      "title": "Cut-offs in the code",
+      "body": "Order deadlines and delivery slots are enforced by the site, not by someone checking messages."
+    },
+    {
+      "title": "Kitchen first",
+      "body": "The most important screen was the printable order sheet the kitchen used every morning."
+    },
+    {
+      "title": "Keep it simple",
+      "body": "A small, well-understood stack that one person could run reliably."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Orders after the kitchen’s cut-off",
+      "safeguard": "Deadlines and slot capacity enforced at checkout"
+    },
+    {
+      "risk": "Wrong dishes on the order sheet",
+      "safeguard": "Every order tied to the dated menu it was placed from"
+    },
+    {
+      "risk": "Losing orders to a server failure",
+      "safeguard": "Daily backups and uptime monitoring with alerts"
+    },
+    {
+      "risk": "Allergens and ingredients",
+      "safeguard": "Ingredients and allergens shown on every dish, managed in one place"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Understand",
+      "detail": "The weekly cycle, from menu to delivery"
+    },
+    {
+      "name": "Build",
+      "detail": "Ordering site, menu admin and order sheet"
+    },
+    {
+      "name": "Launch",
+      "detail": "Ran alongside phone orders for the first weeks"
+    },
+    {
+      "name": "Refine",
+      "detail": "Slots and cut-offs tuned from real order patterns"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Own the whole thing",
+      "body": "From the server to the order sheet, it was all mine. That habit of end-to-end ownership never left."
+    },
+    {
+      "title": "Software serves operations",
+      "body": "The kitchen’s morning was the real user story; the website just fed it."
+    },
+    {
+      "title": "Simple is reliable",
+      "body": "A small stack I fully understood was easier to keep running than anything clever."
+    }
+  ],
+  "skills": [
+    "End-to-end delivery",
+    "Checkout flows",
+    "PHP & MySQL",
+    "Hosting",
+    "Client work"
+  ],
+  "outcome": "A calm weekly cycle: the menu goes up, orders arrive by the cut-off, and the kitchen starts each day with the right list."
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "myhinez",
+    "title": "MyHinez",
+    "description": "All-in-one CRM and business management: customers, products, pricing, assets and records in one calm dashboard.",
+    "year": "2024",
+    "role": "Full-stack lead",
+    "image": "https://picsum.photos/seed/myhinez-dash/1600/1100",
+    "tags": [
+      "Laravel",
+      "Vue",
+      "Tailwind"
+    ],
+    "caseStudySlug": "myhinez"
+  },
+  {
+    "slug": "saving-bikini-bottom",
+    "title": "Saving Bikini Bottom",
+    "description": "An interactive media player experience with custom audio controls and motion.",
+    "year": "2023",
+    "role": "Design & engineering",
+    "image": "https://picsum.photos/seed/bikini-player/1600/1100",
+    "tags": [
+      "React",
+      "TypeScript"
+    ]
+  },
+  {
+    "slug": "minifolio",
+    "title": "Minifolio",
+    "description": "This site. An editorial portfolio with a printable résumé, a player card, command menu and terminal mode.",
+    "year": "2026",
+    "role": "Design & engineering",
+    "image": "https://picsum.photos/seed/minifolio-paper/1600/1100",
+    "tags": [
+      "Next.js",
+      "Motion",
+      "shadcn/ui"
+    ],
+    "url": "/"
+  }
+]

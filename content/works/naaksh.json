@@ -1,0 +1,136 @@
+{
+  "slug": "naaksh",
+  "order": 6,
+  "title": "Naaksh",
+  "description": "A marketplace for traditional Indian art and handcrafted pieces, made for artisans as much as buyers.",
+  "category": "Commerce · Marketplace",
+  "kind": "commerce",
+  "accent": "oklch(0.6 0.13 50)",
+  "start": 2022,
+  "company": "Progton Software",
+  "role": "Full-stack engineer",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Live",
+  "tags": [
+    "Commerce",
+    "Marketplace",
+    "Web"
+  ],
+  "stack": [
+    "next",
+    "react",
+    "node",
+    "postgres",
+    "aws",
+    "tailwind"
+  ],
+  "screen": {
+    "heading": "Handcrafted",
+    "metric": "₹4,800",
+    "items": [
+      "Madhubani",
+      "Warli",
+      "Gond"
+    ]
+  },
+  "brief": [
+    "Naaksh brings traditional Indian art and handcrafted work to buyers who would never find it otherwise, with each artisan’s story alongside the piece.",
+    "I built the storefront and the seller tools. The defining constraint was the sellers: many artisans were new to selling online, so listing a piece had to be as simple as taking a photo."
+  ],
+  "architecture": [
+    {
+      "label": "Storefront",
+      "detail": "A server-rendered catalogue built for speed and search"
+    },
+    {
+      "label": "Seller studio",
+      "detail": "A mobile-friendly listing flow with photo guidance"
+    },
+    {
+      "label": "Orders & payouts",
+      "detail": "Checkout, a payment gateway and payouts to sellers"
+    },
+    {
+      "label": "Media",
+      "detail": "Image processing for consistent, fast product photos"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Listing in minutes",
+      "body": "A step-by-step listing flow with photo guidance, so an artisan can list a piece from a phone."
+    },
+    {
+      "title": "Images done right",
+      "body": "Every upload resized, compressed and served in modern formats, so product pages stay fast on mobile data."
+    },
+    {
+      "title": "A story with every piece",
+      "body": "The artisan and the craft are part of the product page, not an About page nobody reads."
+    },
+    {
+      "title": "Payouts as a ledger",
+      "body": "Every sale, fee and payout recorded as entries, so sellers can see exactly what they earned."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Payment and payout disputes",
+      "safeguard": "Ledger entries for every sale, fee and payout, visible to sellers"
+    },
+    {
+      "risk": "Slow pages from heavy photos",
+      "safeguard": "Automatic resizing, modern formats and lazy loading"
+    },
+    {
+      "risk": "Sellers struggling with the tech",
+      "safeguard": "A guided listing flow tested with real artisans before launch"
+    },
+    {
+      "risk": "Misdescribed listings",
+      "safeguard": "A moderation queue for new sellers and listings"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Listen",
+      "detail": "Sessions with artisans and early buyers"
+    },
+    {
+      "name": "Build",
+      "detail": "Storefront, seller studio, checkout and payouts"
+    },
+    {
+      "name": "Onboard",
+      "detail": "The first sellers listed with hands-on help"
+    },
+    {
+      "name": "Grow",
+      "detail": "Search, collections and SEO for each craft"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Build for the least technical user",
+      "body": "Designing for artisans new to selling online made the flow better for everyone."
+    },
+    {
+      "title": "Commerce is operations",
+      "body": "Payments, payouts, disputes and returns took more care than the storefront ever did."
+    },
+    {
+      "title": "Performance is accessibility",
+      "body": "Fast pages on cheap phones and slow networks widened who could actually buy."
+    }
+  ],
+  "skills": [
+    "Marketplaces",
+    "Payments",
+    "Image pipelines",
+    "SEO",
+    "Seller UX"
+  ],
+  "outcome": "A marketplace where an artisan can list a piece from a phone and a buyer anywhere can find it, with every payout accounted for."
+}

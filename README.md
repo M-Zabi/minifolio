@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Minifolio
 
-## Getting Started
+The portfolio and digital résumé of Zabi, a full-stack software engineer: an editorial site built with Next.js 16, React 19, Tailwind CSS 4, Motion and shadcn/ui (Nova style).
 
-First, run the development server:
+Set in **Petrona** (display) and **Reddit Sans** (text), self-hosted at build time through `next/font`.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+yarn install
+yarn dev        # http://localhost:3000
+yarn build      # production build (all routes are statically prerendered)
+yarn lint
+yarn typecheck
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `NEXT_PUBLIC_BASE_URL` (for example `https://zabi.dev`) in production so canonical URLs, the sitemap, JSON-LD and the printed résumé footer use your domain.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to edit content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+| --- | --- |
+| Name, email, location, socials, availability, "Now", player-card achievements | `lib/site.ts` |
+| Résumé: experience, projects, skills, education | `lib/resume.ts` (entries marked `// sample` are placeholders) |
+| Projects: one JSON file each (brief, architecture, decisions, risks and safeguards, phases, lessons, skills, cover colours) | `content/works/*.json` (checked at build time) |
+| The intro tile emblem: gold Eye of Horus (light) and ember eye (dark) | `components/home/horus-eye.tsx`, `components/home/ember-eye.tsx` |
+| The hieroglyph wall behind the intro tile on hover | `public/hieroglyphs.svg` (outlines from Noto Sans Egyptian Hieroglyphs, SIL OFL 1.1; licence in `public/hieroglyphs-OFL.txt`) |
+| 404 memes, one at random | `lib/memes.ts` |
+| Blog posts | `content/blog/*.md` (front matter: `title`, `date`, `excerpt`, optional `series` and `part`) |
+| Tech stack groups, and the story behind each tool | `lib/stack.ts`, `lib/tech.ts` |
+| Navigation (header, footer, command menu, terminal) | `lib/nav.ts` |
+| Contact form endpoint (Formspree) | `site.contactFormEndpoint` in `lib/site.ts` |
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+- `/` 12-column bento: intro, player card (level, XP, live presence, achievements, 3D avatar), analog local time, globe with a visitor → Bengaluru arc, selected work, career, music player with waveform, résumé, stack, latest writing, contact, appearance
+- `/resume` printable résumé (A4 and Letter) with a contents rail, JSON-LD and **Download PDF** via the print dialog
+- `/resume.json` the same résumé in [JSON Resume](https://jsonresume.org/schema) format
+- `/works` and `/works/[slug]`: every project gets a page with the brief, an architecture flow, key decisions, "Built with care" (risks and safeguards), the stack as tech chips, delivery phases and what it taught me. Projects without screenshots get a drawn cover in their accent colour (`components/works/work-cover.tsx`). Old `/case-studies` links redirect to `/works`
+- `/developer`, `/designer`, `/contact`
+- `/about` the engineer-at-heart story: formation tiles (physics & chemistry, electronics & communication, speaking & writing) with live figures, milestones, principles, side quests and a toolbox
+- `/blog`, `/blog/[slug]` essays in the site's own style: featured series, searchable list, a short verse and a letter to readers. Essays live in `content/blog/*.md`; add `series` and `part` to the frontmatter to group them. Page copy lives in `lib/writing.ts`
+- `/intermini` a small shell for navigating the site (`help`, `ls`, `cd`, `resume`, tab completion, history)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere for the command menu.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Loading, errors and boot
 
-## Deploy on Vercel
+- **Boot loader** (`components/site/boot-loader.tsx`): first visit per browser session only. An inline head script (`lib/boot.ts`) decides before first paint, so there is no flash; it is skipped for reduced motion and can be skipped with any key. Page entrance animations wait for it via `useBooted()`.
+- **Route progress**: a vermilion hairline while client navigations load.
+- **`app/(main)/loading.tsx`**: page-shaped skeleton. Images use `RevealImage`, which shows a shimmer until the file arrives.
+- **`app/(main)/error.tsx`** (500, "misprint"), **`app/global-error.tsx`** (root failures) and **`app/not-found.tsx`** (404, with a random developer meme; press R for another).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Design system
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Tokens live in `app/globals.css`: OKLCH palette (warm paper light theme, ink dark theme, one vermilion accent), fluid type scale (`text-display`, `text-headline`, `text-title`, `text-lead`), easing curves and print styles.
+- UI primitives are shadcn/ui **Nova** (`components.json` → `radix-nova`). Add more with `npx shadcn@latest add <component>`.
+- Motion primitives in `components/motion/`: `Reveal`, `RevealGroup`, `SplitText` (wrap words in `*asterisks*` for the italic proof-mark underline), `ProofUnderline`, `ProofCircle`, `Marquee`.
+- Sheets: `components/site/paper-sheet.tsx` (Radix Dialog + Motion). Side panel on desktop, drag-to-dismiss bottom sheet on mobile; the page recedes while one is open. Used for the contact sheet (any `ContactLink`), résumé preview, project quick look, experience details, tech stack chips, essay contents (small screens) and the mobile menu.
+- Tech stack chips (`TechChip` in `components/stack/tech-sheet.tsx`) open a sheet on how each tool helped; the stories live in `lib/tech.ts`, keyed by the ids in `lib/stack.ts`.
+- All motion respects `prefers-reduced-motion`.
+- Design principles are recorded in `.impeccable.md`.
+
+## Structure
+
+```
+app/            routes (App Router); (main) group holds header/footer chrome
+components/
+  ui/           shadcn/ui Nova primitives
+  site/         header, footer, command menu, theme toggle, shared page parts
+  home/         bento tiles
+  resume/       résumé sheet and chrome
+  motion/       animation primitives
+content/        markdown and JSON content
+lib/            data, formatting and content loaders
+hooks/          client hooks (time, clipboard, scroll-spy, theme transition)
+```

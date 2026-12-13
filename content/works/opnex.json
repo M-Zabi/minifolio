@@ -1,0 +1,138 @@
+{
+  "slug": "opnex",
+  "order": 3,
+  "title": "OpNex",
+  "description": "Field operations, connected: jobs dispatched, tracked and closed out from one place, in the office and on the road.",
+  "category": "Operations · Field service",
+  "kind": "dashboard",
+  "accent": "oklch(0.55 0.06 235)",
+  "start": 2024,
+  "company": "Progton Software",
+  "role": "Full-stack lead",
+  "platforms": [
+    "Web",
+    "Android"
+  ],
+  "status": "Live",
+  "tags": [
+    "Operations",
+    "Web",
+    "Android"
+  ],
+  "stack": [
+    "ts",
+    "react",
+    "android",
+    "node",
+    "postgres",
+    "aws",
+    "docker"
+  ],
+  "screen": {
+    "heading": "Dispatch",
+    "metric": "2h 10m",
+    "items": [
+      "Assigned",
+      "En route",
+      "Done"
+    ]
+  },
+  "brief": [
+    "Teams with people in the field run on a tangle of calls, spreadsheets and chat groups. OpNex brings it into one place: jobs are created, assigned, tracked and closed, with the office and the field looking at the same truth.",
+    "I led the full stack: the dispatch dashboard, the field app that works without signal, and the event pipeline that keeps both in sync."
+  ],
+  "architecture": [
+    {
+      "label": "Dispatch dashboard",
+      "detail": "Planning, assigning and tracking jobs on the web"
+    },
+    {
+      "label": "Field app",
+      "detail": "Android job sheets with photos and signatures, offline"
+    },
+    {
+      "label": "Event pipeline",
+      "detail": "Every status change recorded as an event and synced"
+    },
+    {
+      "label": "Reporting",
+      "detail": "SLA, workload and completion reports from the event history"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Events, not overwrites",
+      "body": "Every change to a job is an event, so the history explains exactly what happened and when."
+    },
+    {
+      "title": "Offline job sheets",
+      "body": "Field staff can complete a job, capture photos and a signature with no signal; it syncs when it can."
+    },
+    {
+      "title": "SLAs as first-class data",
+      "body": "Deadlines are tracked from the moment a job is created, with warnings before a breach, not after."
+    },
+    {
+      "title": "One screen for dispatch",
+      "body": "Jobs, people and deadlines side by side, so an assignment takes seconds."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Field data lost without signal",
+      "safeguard": "Offline storage with queued sync and conflict rules tested on real routes"
+    },
+    {
+      "risk": "Missed SLAs",
+      "safeguard": "Live SLA timers with escalation before a deadline is breached"
+    },
+    {
+      "risk": "Location privacy for staff",
+      "safeguard": "Location shared only during active jobs, with clear consent"
+    },
+    {
+      "risk": "Disputed job completion",
+      "safeguard": "Photos, timestamps and signatures attached to every close-out"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Shadow",
+      "detail": "Rode along with field teams and sat with dispatchers"
+    },
+    {
+      "name": "Build",
+      "detail": "Dashboard, field app and the event pipeline"
+    },
+    {
+      "name": "Pilot",
+      "detail": "One region live, with daily feedback"
+    },
+    {
+      "name": "Roll out",
+      "detail": "Region by region, with reports leadership actually used"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Go where the work is",
+      "body": "A day in the field taught me more about the requirements than a week of meetings."
+    },
+    {
+      "title": "History is a feature",
+      "body": "Event-sourced jobs made disputes, reports and debugging far easier."
+    },
+    {
+      "title": "Offline is the default in the field",
+      "body": "Basements, highways and rural roads: the app had to assume there was no signal."
+    }
+  ],
+  "skills": [
+    "Event sourcing",
+    "Offline sync",
+    "Dispatch UX",
+    "SLAs",
+    "Android"
+  ],
+  "outcome": "Office and field working from the same live picture, with every job’s story recorded from creation to close."
+}

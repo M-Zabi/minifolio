@@ -1,0 +1,141 @@
+{
+  "slug": "pocketbits",
+  "order": 11,
+  "title": "PocketBits",
+  "description": "Buying and trading crypto in India, from verification to the order book, on web and Android.",
+  "category": "Fintech · Crypto trading",
+  "kind": "mobile",
+  "accent": "oklch(0.74 0.15 80)",
+  "start": 2019,
+  "company": "Progton Technologies",
+  "role": "Full-stack developer",
+  "platforms": [
+    "Web",
+    "Android"
+  ],
+  "status": "Shipped",
+  "tags": [
+    "Fintech",
+    "Web",
+    "Android"
+  ],
+  "stack": [
+    "react",
+    "android",
+    "node",
+    "postgres",
+    "docker",
+    "aws"
+  ],
+  "screen": {
+    "heading": "Portfolio",
+    "metric": "₹1,24,560",
+    "items": [
+      "BTC",
+      "ETH",
+      "USDT"
+    ]
+  },
+  "brief": [
+    "PocketBits set out to make buying and trading crypto feel simple for people in India: sign up, verify, deposit in rupees and trade, without the jargon that made most exchanges intimidating.",
+    "I worked on the web and Android clients and the services behind them. It was my first product where a bug could cost someone real money, and that changed how I wrote every line."
+  ],
+  "architecture": [
+    {
+      "label": "Web & Android",
+      "detail": "A React web client and an Android app on one API contract"
+    },
+    {
+      "label": "API gateway",
+      "detail": "Authenticated REST with rate limits per user and per IP"
+    },
+    {
+      "label": "Trading services",
+      "detail": "Orders, balances and price feeds as separate services"
+    },
+    {
+      "label": "Ledger",
+      "detail": "PostgreSQL with double-entry balance records"
+    },
+    {
+      "label": "Live prices",
+      "detail": "A WebSocket stream fanned out to every open client"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Money is integers",
+      "body": "Every amount is stored as an integer of the smallest unit, never a float. Rounding happens once, at display, by written rules."
+    },
+    {
+      "title": "Double-entry balances",
+      "body": "A balance is never a number we update; it is the sum of entries that must net to zero, so any drift is detectable by a query."
+    },
+    {
+      "title": "Idempotent everything",
+      "body": "Deposits, withdrawals and orders carry client-generated keys, so a retried request on a bad connection can never execute twice."
+    },
+    {
+      "title": "Prices pushed, not polled",
+      "body": "One live stream per client replaced polling, cutting load and keeping the order screen honest."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Double execution on flaky mobile networks",
+      "safeguard": "Idempotency keys on every money-moving request, enforced by a unique index"
+    },
+    {
+      "risk": "Balances drifting from reality",
+      "safeguard": "A double-entry ledger and a nightly reconciliation that alerts on any mismatch"
+    },
+    {
+      "risk": "Account takeover",
+      "safeguard": "Two-factor authentication, device binding and withdrawal cool-downs after a password change"
+    },
+    {
+      "risk": "Trading before verification",
+      "safeguard": "Verification modelled as an explicit state machine, so no account can trade before it is complete"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Map",
+      "detail": "Sign-up, verification, deposit, trade and withdrawal flows"
+    },
+    {
+      "name": "Build",
+      "detail": "Clients and services against one shared contract"
+    },
+    {
+      "name": "Harden",
+      "detail": "Load tests on the order path and a security review of every money-moving endpoint"
+    },
+    {
+      "name": "Run",
+      "detail": "Staged releases with monitoring on balances, latency and failed deposits"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Correctness is a feature",
+      "body": "In fintech, the boring checks are the product. I learned to write the reconciliation query before the happy path."
+    },
+    {
+      "title": "Design for retries",
+      "body": "Mobile networks fail mid-request all the time. Idempotency stopped being a pattern I had read about and became a habit."
+    },
+    {
+      "title": "Security lives in the transitions",
+      "body": "Most risk sat in password resets, new devices and first withdrawals. That is where the safeguards went."
+    }
+  ],
+  "skills": [
+    "Ledgers",
+    "Idempotency",
+    "WebSockets",
+    "Verification flows",
+    "Security reviews"
+  ],
+  "outcome": "A trading experience simple enough for first-time buyers, built on a ledger that could explain every rupee."
+}

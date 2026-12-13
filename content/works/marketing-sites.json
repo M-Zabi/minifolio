@@ -1,0 +1,136 @@
+{
+  "slug": "marketing-sites",
+  "order": 13,
+  "title": "Landing pages & marketing sites",
+  "description": "Fast, findable landing pages and marketing sites for product launches and growing businesses.",
+  "category": "Web · Marketing",
+  "kind": "sites",
+  "accent": "var(--vermilion)",
+  "start": 2018,
+  "ongoing": true,
+  "company": "Various clients",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Ongoing",
+  "tags": [
+    "Web",
+    "Marketing",
+    "SEO"
+  ],
+  "stack": [
+    "next",
+    "react",
+    "tailwind",
+    "ts",
+    "aws"
+  ],
+  "screen": {
+    "heading": "Launch",
+    "metric": "98",
+    "items": [
+      "Performance",
+      "Accessibility",
+      "SEO"
+    ]
+  },
+  "brief": [
+    "Alongside products, I have built many landing pages and marketing sites: launch pages, company sites and campaign microsites. They are small projects with a big job, because they are often the first thing anyone sees.",
+    "The approach stays the same: a fast first paint, an honest hierarchy of copy, accessible markup, measurable conversions and a CMS the marketing team can use without me."
+  ],
+  "architecture": [
+    {
+      "label": "Content",
+      "detail": "A headless CMS or markdown, structured for reuse"
+    },
+    {
+      "label": "Site",
+      "detail": "Static generation for speed and search"
+    },
+    {
+      "label": "Analytics",
+      "detail": "Privacy-friendly analytics and conversion events"
+    },
+    {
+      "label": "Delivery",
+      "detail": "CDN hosting with a preview for every change"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Performance budgets",
+      "body": "Every site has a budget for page weight and load time, checked in CI."
+    },
+    {
+      "title": "Editable by marketing",
+      "body": "Structured content lets the team change copy and pages without a developer."
+    },
+    {
+      "title": "Accessible by default",
+      "body": "Semantic markup, contrast and keyboard support from the first commit."
+    },
+    {
+      "title": "Measure what matters",
+      "body": "A few conversion events, set up before launch, instead of a dashboard nobody reads."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Slow sites losing visitors",
+      "safeguard": "Performance budgets in CI and image optimisation by default"
+    },
+    {
+      "risk": "Launch-day breakage",
+      "safeguard": "Preview deployments for every change and a launch checklist"
+    },
+    {
+      "risk": "SEO regressions on redesigns",
+      "safeguard": "Redirect maps, metadata and sitemaps checked before go-live"
+    },
+    {
+      "risk": "Tracking without consent",
+      "safeguard": "Privacy-friendly analytics, with consent where it is required"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Brief",
+      "detail": "Audience, message and the one action the page should drive"
+    },
+    {
+      "name": "Design & build",
+      "detail": "Content model, layout and components together"
+    },
+    {
+      "name": "Launch",
+      "detail": "Checklist, redirects, analytics and monitoring"
+    },
+    {
+      "name": "Iterate",
+      "detail": "Small tests on copy and layout from real data"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Small projects, sharp skills",
+      "body": "Landing pages taught me performance, SEO and copy hierarchy faster than any large project."
+    },
+    {
+      "title": "Design is engineering",
+      "body": "Typography, spacing and motion choices had measurable effects on conversions."
+    },
+    {
+      "title": "Hand over well",
+      "body": "A site the client can update without me is a better result than one only I can change."
+    }
+  ],
+  "skills": [
+    "Performance",
+    "SEO",
+    "Content modelling",
+    "Analytics",
+    "Accessibility"
+  ],
+  "outcome": "Sites that load fast, rank well and stay in the hands of the people who run them."
+}

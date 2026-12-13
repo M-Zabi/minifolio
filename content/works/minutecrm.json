@@ -1,0 +1,146 @@
+{
+  "slug": "minutecrm",
+  "order": 4,
+  "title": "MinuteCRM",
+  "description": "A CRM you can learn in a minute: leads, follow-ups and visits for field sales teams, with AI that drafts the busywork.",
+  "category": "Business · CRM",
+  "kind": "web",
+  "accent": "oklch(0.52 0.14 335)",
+  "start": 2023,
+  "end": 2024,
+  "company": "Progton Software",
+  "role": "Full-stack lead",
+  "platforms": [
+    "Web",
+    "iOS",
+    "Android"
+  ],
+  "status": "Live",
+  "tags": [
+    "CRM",
+    "Web",
+    "Mobile",
+    "AI"
+  ],
+  "stack": [
+    "ts",
+    "next",
+    "react-native",
+    "laravel",
+    "postgres",
+    "aws",
+    "openai",
+    "actions"
+  ],
+  "screen": {
+    "heading": "Today",
+    "metric": "6 visits",
+    "items": [
+      "Follow up",
+      "Visit",
+      "Call back"
+    ]
+  },
+  "brief": [
+    "Field sales teams do not need another enterprise CRM with forty tabs. They need to know who to call, who to visit and what they promised last time. MinuteCRM is built around that day, and designed to be learnt in a minute.",
+    "I led the platform end to end: the web app, the mobile app reps carry, the APIs and data model, and later the AI features that draft visit notes and suggest follow-ups."
+  ],
+  "architecture": [
+    {
+      "label": "Web app",
+      "detail": "Pipelines, accounts and team dashboards"
+    },
+    {
+      "label": "Mobile app",
+      "detail": "Today’s visits, quick notes and follow-ups, offline-capable"
+    },
+    {
+      "label": "API & data",
+      "detail": "Multi-tenant API with role-based access"
+    },
+    {
+      "label": "AI assistant",
+      "detail": "Drafts visit summaries and next steps for a rep to approve"
+    },
+    {
+      "label": "Integrations",
+      "detail": "Email, calendar and spreadsheet import and export"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Built around today",
+      "body": "The home screen answers one question: what should I do today? Everything else is one tap away."
+    },
+    {
+      "title": "Typed contracts everywhere",
+      "body": "One shared schema for web, mobile and API, so a field change cannot break the app in reps’ pockets."
+    },
+    {
+      "title": "AI drafts, people decide",
+      "body": "The assistant writes the visit summary and suggests follow-ups; the rep edits and saves."
+    },
+    {
+      "title": "Import before anything",
+      "body": "Teams arrive with spreadsheets. A forgiving import makes the first day a success instead of a chore."
+    }
+  ],
+  "care": [
+    {
+      "risk": "One tenant seeing another’s data",
+      "safeguard": "Tenant isolation in every query, enforced and tested in CI"
+    },
+    {
+      "risk": "AI writing something wrong to a customer",
+      "safeguard": "AI output is always a draft; nothing is sent or saved without the rep"
+    },
+    {
+      "risk": "Data loss during spreadsheet imports",
+      "safeguard": "Preview, validation and undo for every import"
+    },
+    {
+      "risk": "Reps losing work offline",
+      "safeguard": "Notes and visits saved on the device and synced when back online"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Discover",
+      "detail": "Followed sales reps through their week"
+    },
+    {
+      "name": "Build",
+      "detail": "The core: leads, accounts, visits and follow-ups"
+    },
+    {
+      "name": "Extend",
+      "detail": "Mobile app, imports and integrations"
+    },
+    {
+      "name": "Assist",
+      "detail": "AI drafting, with evaluations and acceptance tracking"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Less is the feature",
+      "body": "Every tab we did not add made the product easier to adopt."
+    },
+    {
+      "title": "Multi-tenancy is a discipline",
+      "body": "Isolation had to be designed in from the first table, not retrofitted."
+    },
+    {
+      "title": "Measure AI by acceptance",
+      "body": "The share of drafts reps kept without edits was the honest measure of the assistant."
+    }
+  ],
+  "skills": [
+    "Multi-tenancy",
+    "Data modelling",
+    "AI features",
+    "Imports",
+    "Mobile sync"
+  ],
+  "outcome": "A CRM sales reps open every morning, with the busywork drafted for them and the decisions left to them."
+}

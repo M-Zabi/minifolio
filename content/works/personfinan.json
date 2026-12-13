@@ -1,0 +1,136 @@
+{
+  "slug": "personfinan",
+  "order": 10,
+  "title": "Personfinan",
+  "description": "A calm personal finance app: budgets, goals and spending insights that people actually keep using.",
+  "category": "Fintech · Personal finance",
+  "kind": "mobile",
+  "accent": "oklch(0.64 0.11 185)",
+  "start": 2020,
+  "company": "Progton Technologies",
+  "role": "Mobile developer",
+  "platforms": [
+    "iOS",
+    "Android"
+  ],
+  "status": "Shipped",
+  "tags": [
+    "Fintech",
+    "Mobile",
+    "Offline-first"
+  ],
+  "stack": [
+    "react-native",
+    "ios",
+    "android",
+    "node",
+    "mongo"
+  ],
+  "screen": {
+    "heading": "This month",
+    "metric": "₹18,240",
+    "items": [
+      "Food",
+      "Transport",
+      "Bills"
+    ]
+  },
+  "brief": [
+    "Most budgeting apps are abandoned within weeks. Personfinan set out to be the one people kept: quick to log, gentle with reminders and honest about where the money went.",
+    "I built the mobile app and its sync service. The brief I kept coming back to was trust: people were handing us the most private numbers in their lives."
+  ],
+  "architecture": [
+    {
+      "label": "Mobile app",
+      "detail": "A cross-platform app with offline-first storage"
+    },
+    {
+      "label": "Sync service",
+      "detail": "Conflict-aware sync between devices"
+    },
+    {
+      "label": "Insights",
+      "detail": "Monthly summaries and category trends"
+    },
+    {
+      "label": "Notifications",
+      "detail": "Gentle, scheduled nudges the user controls"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Offline first",
+      "body": "Every entry saves instantly on the device and syncs later, so logging a coffee takes two taps, even on the metro."
+    },
+    {
+      "title": "Privacy by design",
+      "body": "Sensitive data encrypted at rest, analytics stripped of amounts, and export and delete one tap away."
+    },
+    {
+      "title": "Insights over charts",
+      "body": "Instead of ten charts, one clear monthly summary in plain language."
+    },
+    {
+      "title": "Quiet by default",
+      "body": "Users choose how often to hear from the app; the defaults err on the side of quiet."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Sync conflicts losing entries",
+      "safeguard": "Per-record timestamps and merge rules tested against simulated two-device edits"
+    },
+    {
+      "risk": "Exposure of financial data",
+      "safeguard": "Encryption at rest and in transit, minimal collection, export and delete on request"
+    },
+    {
+      "risk": "Notification fatigue",
+      "safeguard": "User-controlled schedules with quiet defaults"
+    },
+    {
+      "risk": "Rounding errors in totals",
+      "safeguard": "Integer money values and shared formatting rules across app and server"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Research",
+      "detail": "Interviews about why people quit budgeting apps"
+    },
+    {
+      "name": "Prototype",
+      "detail": "The logging flow, tested until it took two taps"
+    },
+    {
+      "name": "Build",
+      "detail": "Offline storage, sync and insights"
+    },
+    {
+      "name": "Release",
+      "detail": "A small group first, refined from their feedback"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Offline is a feature",
+      "body": "Designing offline-first made the app faster for everyone, not just people without signal."
+    },
+    {
+      "title": "Habits beat features",
+      "body": "Retention came from making the daily action effortless, not from adding screens."
+    },
+    {
+      "title": "Trust lives in the details",
+      "body": "Exports, deletes and quiet defaults told people we respected their data."
+    }
+  ],
+  "skills": [
+    "Offline-first",
+    "Sync",
+    "Mobile UX",
+    "Data privacy",
+    "Notifications"
+  ],
+  "outcome": "An app that made tracking money a two-tap habit, with privacy treated as part of the product."
+}

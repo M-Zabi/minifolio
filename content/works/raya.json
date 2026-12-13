@@ -1,0 +1,138 @@
+{
+  "slug": "raya",
+  "order": 7,
+  "title": "Raya",
+  "description": "A community app built around real conversations: profiles, introductions and real-time chat.",
+  "category": "Social · Mobile",
+  "kind": "mobile",
+  "accent": "oklch(0.65 0.16 5)",
+  "start": 2021,
+  "end": 2022,
+  "company": "Progton Software",
+  "role": "Mobile lead",
+  "platforms": [
+    "iOS",
+    "Android"
+  ],
+  "status": "Shipped",
+  "tags": [
+    "Social",
+    "Mobile",
+    "Real-time"
+  ],
+  "stack": [
+    "react-native",
+    "ios",
+    "android",
+    "node",
+    "mongo",
+    "aws"
+  ],
+  "screen": {
+    "heading": "Messages",
+    "metric": "Online",
+    "items": [
+      "Typing…",
+      "Seen",
+      "Delivered"
+    ]
+  },
+  "brief": [
+    "Raya is a community app where the whole point is the conversation: people create a profile, get introduced to others who share their interests, and talk in real time.",
+    "I led the mobile app and the real-time layer. Chat looks simple from the outside; underneath it is delivery receipts, offline queues, push notifications and moderation, all of which have to feel instant."
+  ],
+  "architecture": [
+    {
+      "label": "Mobile app",
+      "detail": "React Native with a local message store"
+    },
+    {
+      "label": "Real-time gateway",
+      "detail": "WebSocket connections with presence and typing"
+    },
+    {
+      "label": "Messaging service",
+      "detail": "Message storage, delivery receipts and history"
+    },
+    {
+      "label": "Push & safety",
+      "detail": "Push notifications, reporting and blocking"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Local message store",
+      "body": "Messages are written locally first, so conversations open instantly and work offline."
+    },
+    {
+      "title": "Delivery you can see",
+      "body": "Sent, delivered and read states make the system’s reliability visible to the people using it."
+    },
+    {
+      "title": "Safety in the core",
+      "body": "Blocking and reporting shipped in the first release, not as a later patch."
+    },
+    {
+      "title": "Graceful reconnection",
+      "body": "When the connection drops, messages queue and replay in order on reconnect."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Messages lost or duplicated",
+      "safeguard": "Client message IDs, ordered replay on reconnect and server-side de-duplication"
+    },
+    {
+      "risk": "Harassment and abuse",
+      "safeguard": "Block, report and moderation tools from day one"
+    },
+    {
+      "risk": "Battery drain from live connections",
+      "safeguard": "Connections paused in the background, with push for new messages"
+    },
+    {
+      "risk": "Leaking personal details",
+      "safeguard": "Profile visibility controls and contact details hidden by default"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Shape",
+      "detail": "The core loop: profile, introduction, conversation"
+    },
+    {
+      "name": "Build",
+      "detail": "Real-time gateway, chat and push"
+    },
+    {
+      "name": "Safety",
+      "detail": "Moderation, reporting and privacy controls"
+    },
+    {
+      "name": "Launch",
+      "detail": "A beta community first, then gradual growth"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Real-time is a promise",
+      "body": "Every lost message breaks trust. Designing for reconnection and ordering was most of the work."
+    },
+    {
+      "title": "Safety is a feature",
+      "body": "Moderation tools shaped the community as much as any interface decision."
+    },
+    {
+      "title": "Respect the phone’s lifecycle",
+      "body": "Backgrounding, push and battery taught me to design around the device, not just the screen."
+    }
+  ],
+  "skills": [
+    "Real-time systems",
+    "Chat",
+    "Push notifications",
+    "Moderation",
+    "Mobile lifecycles"
+  ],
+  "outcome": "Conversations that felt instant and dependable, in a community designed to be safe from its first release."
+}

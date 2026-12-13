@@ -1,0 +1,143 @@
+{
+  "slug": "smartledger-ai",
+  "order": 1,
+  "title": "Smartledger.AI",
+  "description": "AI-native accounting and compliance for firms in India: bank feeds in, categorised books and reports out.",
+  "category": "Fintech · AI accounting",
+  "kind": "dashboard",
+  "accent": "oklch(0.56 0.15 255)",
+  "start": 2025,
+  "end": 2026,
+  "ongoing": true,
+  "company": "Progton Software",
+  "role": "Lead full-stack engineer",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Live",
+  "tags": [
+    "AI",
+    "Accounting",
+    "Web"
+  ],
+  "stack": [
+    "ts",
+    "next",
+    "python",
+    "postgres",
+    "aws",
+    "openai",
+    "terraform"
+  ],
+  "screen": {
+    "heading": "Review queue",
+    "metric": "92%",
+    "items": [
+      "Office supplies",
+      "Travel",
+      "GST input"
+    ]
+  },
+  "brief": [
+    "Accountants spend a surprising share of their week on work a machine should do: reading bank statements, categorising transactions and chasing the same documents every month. Smartledger.AI takes that work on, so firms can spend their time on judgement and clients.",
+    "I worked across the platform: statement ingestion, the AI categorisation that learns from each firm’s corrections, the review queues accountants work from, and the AWS infrastructure under it all."
+  ],
+  "architecture": [
+    {
+      "label": "Ingestion",
+      "detail": "Bank statements and exports parsed into one transaction format"
+    },
+    {
+      "label": "AI categorisation",
+      "detail": "Models suggest ledger heads, with a confidence and a reason"
+    },
+    {
+      "label": "Review queue",
+      "detail": "Accountants approve, correct or reject; corrections become examples"
+    },
+    {
+      "label": "Books & reports",
+      "detail": "Double-entry books, compliance reports and exports"
+    },
+    {
+      "label": "Infrastructure",
+      "detail": "AWS with queues, per-firm isolation and audit logs"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Suggest, never post",
+      "body": "The model proposes a category with its confidence; an accountant confirms. Nothing reaches the books without a person."
+    },
+    {
+      "title": "Learn from corrections",
+      "body": "Every correction becomes an example for that firm, so suggestions improve with the way each practice actually works."
+    },
+    {
+      "title": "Evaluations in CI",
+      "body": "Categorisation accuracy is measured on a labelled set on every prompt or model change, like any other test."
+    },
+    {
+      "title": "Isolation by design",
+      "body": "Each firm’s data is isolated at the query layer and covered by tests, because one leak would end the product."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Wrong entries in someone’s books",
+      "safeguard": "Human approval for every AI suggestion, with confidence shown and low-confidence items flagged first"
+    },
+    {
+      "risk": "Model regressions after an update",
+      "safeguard": "Versioned prompts and an evaluation set that gates every change in CI"
+    },
+    {
+      "risk": "Client data leaking between firms",
+      "safeguard": "Tenant isolation enforced in the data layer and covered by automated tests"
+    },
+    {
+      "risk": "Opaque AI decisions",
+      "safeguard": "Every suggestion carries its reason and the similar past entries it learned from"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Discover",
+      "detail": "Sat with accountants through a month-end close"
+    },
+    {
+      "name": "Build",
+      "detail": "Ingestion, categorisation and the review queue, end to end"
+    },
+    {
+      "name": "Evaluate",
+      "detail": "Labelled data sets and accuracy targets per category"
+    },
+    {
+      "name": "Roll out",
+      "detail": "Firm by firm, with the acceptance rate as the north star"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "AI needs a workflow",
+      "body": "The model was a fraction of the work. The review queue, the feedback loop and the audit trail are what made it trustworthy."
+    },
+    {
+      "title": "Measure acceptance, not accuracy",
+      "body": "Benchmarks said the model was capable; the share of suggestions accountants kept said whether it was useful."
+    },
+    {
+      "title": "Domain beats cleverness",
+      "body": "Learning how a firm actually closes its books mattered more than any prompt technique."
+    }
+  ],
+  "skills": [
+    "LLM evaluation",
+    "Human-in-the-loop",
+    "Document parsing",
+    "Multi-tenancy",
+    "Audit trails"
+  ],
+  "outcome": "Month-end work that starts with suggestions instead of a blank spreadsheet, with every number still approved by a person."
+}
