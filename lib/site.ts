@@ -19,7 +19,7 @@ export const site = {
   /** The spectrum of work, used in marquees, the boot loader and the terminal. */
   disciplines: ["Mobile apps", "CRM platforms", "Web apps", "APIs & data", "AWS", "DevOps", "CI & testing", "AI engineering"],
   url: baseUrl,
-  email: "madridfan@gmail.com",
+  email: "mzabi37.acro@gmail.com",
   /** Optional: path to a portrait in /public (e.g. "/portrait.jpg"). The monogram seal is used when unset. */
   avatar: undefined as string | undefined,
   /** What's on the desk right now. Shown on the home seal tile and the about page. */
