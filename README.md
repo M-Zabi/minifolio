@@ -1,87 +1,249 @@
-# Minifolio
+<div align="center">
 
-The portfolio and digital résumé of Zabi, a full-stack software engineer: an editorial site built with Next.js 16, React 19, Tailwind CSS 4, Motion and shadcn/ui (Nova style).
+# 👋 Hey, I’m Zabi.
 
-Set in **Petrona** (display) and **Reddit Sans** (text), self-hosted at build time through `next/font`.
+### **Senior Full-Stack Software Engineer — shipping across the whole stack for the AI era.**
 
-## Getting started
+*📱 Mobile Apps · 🌐 Web & CRM Platforms · ⚙️ APIs & Data · ☁️ AWS & Terraform · 🧪 CI/CD · 🤖 AI Engineering*
 
-The project uses Yarn 4 (pinned in `package.json`; run `corepack enable` once to get it).
+<br />
 
+[![Experience](https://img.shields.io/badge/Experience-9%2B_Years_(Since_2018)-1c1917?style=for-the-badge&labelColor=c84b31)](https://zabicode.com/resume)
+[![Availability](https://img.shields.io/badge/Status-Open_to_Senior_%26_Staff_Roles-166534?style=for-the-badge&labelColor=1c1917)](mailto:mzabi37.acro@gmail.com?subject=Engineering%20Role%20%E2%80%94%20Let%E2%80%99s%20Talk)
+[![Location](https://img.shields.io/badge/Bengaluru_%C2%B7_IST-EU_%26_US--East_Overlap-1c1917?style=for-the-badge&labelColor=3f3a36)](https://zabicode.com/contact)
+[![Email](https://img.shields.io/badge/Email-mzabi37.acro%40gmail.com-c84b31?style=for-the-badge&labelColor=1c1917)](mailto:mzabi37.acro@gmail.com)
+
+<br />
+
+**[🌐 Live Portfolio](https://zabicode.com)** &nbsp;·&nbsp; **[📄 Printable Résumé](https://zabicode.com/resume)** &nbsp;·&nbsp; **[⚡ JSON Resume](https://zabicode.com/resume.json)** &nbsp;·&nbsp; **[🤖 /llms.txt](https://zabicode.com/llms.txt)** &nbsp;·&nbsp; **[🗂️ 13 Case Studies](https://zabicode.com/works)** &nbsp;·&nbsp; **[✍️ Engineering Essays](https://zabicode.com/blog)**
+
+<br />
+
+<img src="./docs/screenshots/home-bento-light.jpg" alt="Zabi — Senior Full-Stack Software Engineer editorial bento portfolio in warm paper mode" width="100%" />
+
+<sub><em>Warm paper, obsidian ink, vermilion proof-marks, and honest live widgets — built with the same care I bring to production software.</em></sub>
+
+</div>
+
+---
+
+## 🎯 Why Teams Hire Me *(The 15-Second Brief)*
+
+Most engineers specialize in a slice and throw tickets over a wall. **I own products end to end** — from the first messy requirement and database schema, through mobile and web clients, down to the Terraform modules, AWS ECS Fargate clusters, Playwright pipelines, and production LLM features that users actually depend on.
+
+- 🧠 **Engineer at heart:** Trained in **Electronics & Communication Engineering (BE)** — physics taught me that a perspective only counts once it makes the system measurable.
+- 🚀 **Full-workflow ownership:** **9+ years** shipping production software across fintech, AI accounting, field-sales CRM, qualitative research, commerce, and sport.
+- 🤖 **Pragmatically AI-native:** I pair with models and agents daily to explore faster and write deeper tests — while keeping architecture, security boundaries, and the final read strictly human.
+- 🤝 **High-trust collaborator:** Clear technical writer, mentor via weekly engineering guilds, calm on production pagers, and comfortable overlapping daily with **Europe and US-East** teams from Bengaluru (IST).
+
+### 📊 Production Impact at a Glance
+
+| Metric | Outcome Delivered | Domain |
+| :--- | :--- | :--- |
+| 📱 **40,000+ Installs** | Shipped iOS & Android React Native companion app on a shared TypeScript API in year one | Field-Sales CRM |
+| ☁️ **~30% Cloud Savings** | Migrated services from EC2 to **ECS Fargate + Terraform**, cutting deploys to **< 10 min** | AWS & DevOps |
+| ⚡ **18m → 7m CI** | Parallelised test suites & dependency caching so pipelines stay fast enough to respect | Quality & CI/CD |
+| 🤖 **~6 hrs / agent / wk saved** | Built human-in-the-loop LLM ticket triage & draft summaries with schema validation + evals | AI Engineering |
+| 📡 **~3,000 DAU Real-Time** | Architected Node.js + WebSockets notification layer with typed client/server contracts | Backend & APIs |
+| 🏆 **95+ Median Lighthouse** | Delivered 12 production business web apps & storefronts end to end | Web & Performance |
+
+---
+
+## 😂 Full-Stack, Literally
+
+<div align="center">
+  <img src="./docs/memes/meme-fullstack-yes.jpg" alt="Developer meme — Recruiter: Are you frontend or backend? Me: Yes — carrying Mobile Apps, CRM & APIs, AWS + Terraform, CI/CD, and AI Agents across a sandstone viaduct" width="92%" />
+  <br />
+  <sub><em>When the job description says “looking for someone who can ship mobile, web, backend, AWS, and AI without needing 4 hand-offs.”</em></sub>
+</div>
+
+---
+
+## 🖼️ Inside the Craft *(Live Portfolio Tour)*
+
+I sweat the details — typography, performance, accessibility, structured SEO, printable résumés, and a mysterious ancient-archive visual world woven across the site.
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./docs/screenshots/resume-sheet.jpg" alt="Printable editorial A4 and Letter résumé with contents rail and JSON Resume export" width="100%" />
+      <br />
+      <strong>📄 Recruiter-First Résumé (<code>/resume</code> &amp; <code>/resume.json</code>)</strong><br />
+      <sub>One click from anywhere. Prints cleanly to A4/Letter PDF and serves a machine-readable JSON Resume v1 feed.</sub>
+    </td>
+    <td width="50%">
+      <img src="./docs/screenshots/works-case-study.jpg" alt="Smartledger.AI engineering case study showing role, platforms, architecture, risks and safeguards" width="100%" />
+      <br />
+      <strong>🏗️ 13 Architectural Case Studies (<code>/works</code>)</strong><br />
+      <sub>Not gallery thumbnails — real briefs, architecture flows, trade-offs, risk safeguards, and lessons carried forward.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="./docs/screenshots/about-hero-light.jpg" alt="About page hero with interactive fanning dark-void mythical relic photo stack" width="100%" />
+      <br />
+      <strong>🧭 Story, Formation &amp; Relic Stack (<code>/about</code>)</strong><br />
+      <sub>Physics → circuits → full-stack code, paired with an interactive stack of custom-generated archival relic plates.</sub>
+    </td>
+    <td width="50%">
+      <img src="./docs/screenshots/about-archive-dark.jpg" alt="Interactive dark-mode Field Archive specimen viewer with category filters" width="100%" />
+      <br />
+      <strong>🏛️ Interactive Field Archive (Dark Ink Mode)</strong><br />
+      <sub>Category-filtered archival viewer exploring 25 bespoke ancient syncretic relics, monoliths, caverns &amp; citadels.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="./docs/screenshots/writing-monograph.jpg" alt="Working with AI 3-part essay series with illustrated mythic cover plates" width="100%" />
+      <br />
+      <strong>✍️ Engineering Writing (<code>/blog</code>)</strong><br />
+      <sub>Long-form essays on AI-native workflows, earned trust through tests, and shipping LLM features into real products.</sub>
+    </td>
+    <td width="50%">
+      <img src="./docs/screenshots/home-field-notes-dark.jpg" alt="Dark-mode Field Notes masonry gallery with lightbox inspection" width="100%" />
+      <br />
+      <strong>🌌 Mythical Field Notes Masonry (Dark Mode)</strong><br />
+      <sub>Height-balanced 3-column masonry with smooth zoom-origin lightbox inspection and provenance notes.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🛠️ The Full Spectrum & Daily Toolbelt
+
+Every tool below earned its spot in production — not on a weekend tutorial.
+
+| Layer | Core Daily Drivers | Working Depth |
+| :--- | :--- | :--- |
+| 💻 **Languages** | `TypeScript` · `JavaScript` · `PHP` · `Python` | `SQL` · `Go` · `Dart` |
+| 🌐 **Web & Mobile** | `React` · `Next.js` · `React Native (iOS & Android)` | `Vue` · `Flutter` · `Tailwind CSS` · `Figma → Code` |
+| ⚙️ **Backend & Data** | `Node.js` · `Laravel` · `PostgreSQL` | `REST & GraphQL` · `Redis` · `MongoDB` · `WebSockets` |
+| ☁️ **Cloud & DevOps** | `AWS (ECS Fargate, Lambda, S3, RDS)` · `Docker` · `GitHub Actions` | `Terraform` · `Kubernetes` · `Cloudflare Workers` · `Linux` |
+| 🧪 **Quality & Reliability** | `CI/CD Pipelines` · `Playwright E2E` · `Zod Contracts` | `Vitest & Jest` · `Observability` · `WCAG 2.2 Accessibility` |
+| 🤖 **AI Engineering** | `LLM APIs` · `Agents & Tool Use` · `Prompt Versioning` | `RAG` · `Evaluation Suites in CI` · `Cost/Latency Budgets` |
+
+---
+
+## 🏆 Selected Systems Shipped
+
+| Product | Role | Stack | What Made It Hard *(and How It Shipped)* |
+| :--- | :--- | :--- | :--- |
+| **[Smartledger.AI](https://zabicode.com/works/smartledger-ai)** | Lead Full-Stack Engineer | `Next.js` · `Python` · `PostgreSQL` · `AWS` · `OpenAI` | AI-native accounting & GST compliance: bank feeds in, categorised books out — every AI suggestion auditable & human-approved. |
+| **[MinuteCRM](https://zabicode.com/works/minutecrm)** | Full-Stack Lead | `Next.js` · `React Native` · `Laravel` · `PostgreSQL` | Multi-tenant field-sales CRM across web & mobile (40k+ installs) with LLM visit-note drafting & support triage. |
+| **[mindswarms](https://zabicode.com/works/mindswarms)** | Mobile & Backend Engineer | `React Native` · `Node.js` · `AWS` | Mobile qualitative video research with fault-tolerant resumable uploads that never drop a participant's answer. |
+| **[PocketBits](https://zabicode.com/works/pocketbits)** | Full-Stack Developer | `React` · `Android` · `Node.js` · `PostgreSQL` | Web & Android crypto trading platform built on a double-entry ledger and idempotent money movement. |
+
+> 💡 **9 more full case studies** live on [`/works`](https://zabicode.com/works) — each documenting architecture flows, risk registers, and hard-won lessons.
+
+---
+
+## 🤖 How I Build With AI *(Zero Hype, Maximum Verification)*
+
+<div align="center">
+  <img src="./docs/memes/meme-ai-trust-tests.jpg" alt="Expectation vs Reality meme — AI drafts 400 lines in 3 seconds vs Senior engineer reading every line and running Zod, Playwright and CI" width="92%" />
+</div>
+
+<br />
+
+AI makes generating plausible code almost free; it does **not** make *correct* code free. My rule is simple: **generated code earns no more trust than code from a stranger.**
+
+1. 🗣️ **Argue the spec before code:** Use models as a sparring partner to surface edge cases and write a tight engineering brief first.
+2. 🧱 **Typed contracts at every boundary:** Shared TypeScript + Zod schemas across API, web, and mobile catch drift at compile time.
+3. 🧪 **Failing test before implementation:** Review a 40-line behaviour test rather than eyeballing 300 confident lines.
+4. 📏 **Evaluations as the test suite for language:** Versioned prompts, production acceptance metrics, latency/cost ceilings, and non-AI fallbacks.
+
+📖 **Read the 3-part series:**
+- Part I — [*The shape of an AI-native day*](https://zabicode.com/blog/the-shape-of-an-ai-native-day)
+- Part II — [*Trust, but run the tests*](https://zabicode.com/blog/trust-but-run-the-tests)
+- Part III — [*From the editor to the product*](https://zabicode.com/blog/from-the-editor-to-the-product)
+
+---
+
+## 📦 The Senior Engineer Starter Pack
+
+<div align="center">
+  <img src="./docs/memes/meme-senior-starter-pack.jpg" alt="Developer Starter Pack meme — Signs your engineer has held the pager: deletes more code than they write, asks for failing test first, cuts AWS bill by 30%, trims CI 18m to 7m, profiles first, calm on Friday 5:59 PM deploy" width="92%" />
+</div>
+
+<br />
+
+<details>
+<summary>🎲 <strong>Click for a taste of the 33 original developer memes hidden on my <code>/404</code> page</strong> (press <code>R</code> on any 404 for another)</summary>
+
+<br />
+
+> **Expanding Brain 🧠 — Fixing a Bug**
+> 1. Fixing the bug
+> 2. Writing a test for the bug
+> 3. Writing a test that fails *before* the fix
+> 4. Asking why the design allowed the bug at all ✨
+
+> **Dialogue 💬**
+> - **Me:** “It works on my machine.”
+> - **Ops:** “Great. Then we’ll ship your machine.”
+> - **Docker:** “Say no more.” 🐳
+
+> **Sign 📌**
+> *“Every bug is a missing test.”* — Change my mind.
+
+</details>
+
+---
+
+## 🤝 Let’s Plan the Next Move
+
+Whether you’re hiring for a **Senior / Staff Full-Stack, Mobile, Platform, or AI Engineering role**, or need one engineer who can own a high-stakes product from architecture to production pager — I’d love to talk.
+
+| | |
+| :--- | :--- |
+| 📬 **Direct Email** | **[mzabi37.acro@gmail.com](mailto:mzabi37.acro@gmail.com)** *(replies within 2 working days, usually same day IST)* |
+| 💼 **Open To** | Senior / Staff Full-Stack, Mobile, Platform & AI Engineering roles *(remote or hybrid)* · Selective fixed-scope contracts |
+| 🌍 **Location & Overlap** | Bengaluru, India (`IST · UTC+5:30`) — daily live overlap with **Europe** and **US-East mornings** |
+| 📄 **Fast-Track for Recruiters** | [Printable Résumé (`/resume`)](https://zabicode.com/resume) · [ATS / JSON Resume (`/resume.json`)](https://zabicode.com/resume.json) · [AI Summary (`/llms.txt`)](https://zabicode.com/llms.txt) |
+| 🔒 **NDAs** | Happy to sign before diving into product details — send it with your first note. |
+
+---
+
+<details>
+<summary>⚙️ <strong>For developers inspecting this repo — Architecture, Local Setup &amp; Cloudflare Workers Deploy</strong></summary>
+
+<br />
+
+### Stack Behind This Portfolio
+Built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **Tailwind CSS 4**, **Motion**, **shadcn/ui (Nova)**, and **Petrona / Reddit Sans / Geist Mono** self-hosted via `next/font`. Every page, OG/Twitter PNG card, `/resume.json`, `/llms.txt`, `/sitemap.xml`, and `/manifest.webmanifest` is statically prerendered at build time and deployed to **Cloudflare Workers** via `@opennextjs/cloudflare`.
+
+### Quick Local Run
 ```bash
 yarn install
 yarn dev        # http://localhost:3000
-yarn build      # production build (all routes are statically prerendered)
-yarn lint
-yarn typecheck
+yarn typecheck  # tsc --noEmit
+yarn lint       # eslint
+yarn build      # 52/52 static & SSG routes
 ```
 
-Set `NEXT_PUBLIC_BASE_URL` (for example `https://zabicode.com`) in production so canonical URLs, the sitemap, JSON-LD and the printed résumé footer use your domain. It is read at build time.
+### Production Env Vars
+- `NEXT_PUBLIC_BASE_URL=https://zabicode.com` — sets canonical URLs, `sitemap.xml`, `robots.txt`, `llms.txt`, JSON-LD, and printed résumé links at build time.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` *(optional)* — Google Search Console verification tag.
 
-## Deploy (Cloudflare Workers)
+### Deploy (Cloudflare Workers + OpenNext)
+- **Automatic:** Connect GitHub in Cloudflare Workers & Pages with build command `npx opennextjs-cloudflare build` and deploy command `npx opennextjs-cloudflare deploy` (`wrangler.jsonc` name: `minifolio`).
+- **Manual:** `yarn deploy` *(uses WSL / Linux for OpenNext builds)*.
 
-Deployed with the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). Config lives in `wrangler.jsonc` and `open-next.config.ts`; every page is prerendered, so they are served from the Worker's static assets with no R2 or KV needed.
+### Key Content & Config Paths
+| Area | Location |
+| :--- | :--- |
+| Personal identity, email, availability, achievements | `lib/site.ts` |
+| Single-source résumé (feeds `/resume`, `/developer`, `/resume.json`, `/llms.txt`) | `lib/resume.ts` |
+| SEO metadata builders, Schema.org JSON-LD & static OG renderer | `lib/seo.ts`, `lib/og.tsx` |
+| 25 curated mythical artifact plates | `public/artifacts/`, `lib/artifacts.ts` |
+| 13 project case studies | `content/works/*.json` |
+| Engineering essays | `content/blog/*.md` |
+| 33 original 404 developer memes | `lib/memes.ts`, `components/site/meme-card.tsx` |
 
-- **Automatic (recommended):** connect the GitHub repo in Cloudflare (Workers & Pages → Import a repository). Build command `npx opennextjs-cloudflare build`, deploy command `npx opennextjs-cloudflare deploy`, build variable `NEXT_PUBLIC_BASE_URL=https://zabicode.com`. The Worker name must be `minifolio`, matching `wrangler.jsonc`.
-- **Manual:** `yarn deploy` (needs `npx wrangler login` once). OpenNext is not fully supported on Windows; use WSL or the automatic builds.
-- **Local check:** `yarn preview` builds the Worker and serves it with Wrangler.
+</details>
 
-## Where to edit content
-
-| What | File |
-| --- | --- |
-| Name, email, location, socials, availability, "Now", player-card achievements | `lib/site.ts` |
-| Résumé: experience, projects, skills, education | `lib/resume.ts` (entries marked `// sample` are placeholders) |
-| Projects: one JSON file each (brief, architecture, decisions, risks and safeguards, phases, lessons, skills, cover colours) | `content/works/*.json` (checked at build time) |
-| The intro tile emblem: gold Eye of Horus (light) and ember eye (dark) | `components/home/horus-eye.tsx`, `components/home/ember-eye.tsx` |
-| The hieroglyph wall behind the intro tile on hover | `public/hieroglyphs.svg` (outlines from Noto Sans Egyptian Hieroglyphs, SIL OFL 1.1; licence in `public/hieroglyphs-OFL.txt`) |
-| 404 memes, one at random | `lib/memes.ts` |
-| Blog posts | `content/blog/*.md` (front matter: `title`, `date`, `excerpt`, optional `series` and `part`) |
-| Tech stack groups, and the story behind each tool | `lib/stack.ts`, `lib/tech.ts` |
-| Navigation (header, footer, command menu, terminal) | `lib/nav.ts` |
-| Contact form endpoint (Formspree) | `site.contactFormEndpoint` in `lib/site.ts` |
-
-## Routes
-
-- `/` 12-column bento: intro, player card (level, XP, live presence, achievements, 3D avatar), analog local time, globe with a visitor → Bengaluru arc, selected work, career, music player with waveform, résumé, stack, latest writing, contact, appearance
-- `/resume` printable résumé (A4 and Letter) with a contents rail, JSON-LD and **Download PDF** via the print dialog
-- `/resume.json` the same résumé in [JSON Resume](https://jsonresume.org/schema) format
-- `/works` and `/works/[slug]`: every project gets a page with the brief, an architecture flow, key decisions, "Built with care" (risks and safeguards), the stack as tech chips, delivery phases and what it taught me. Projects without screenshots get a drawn cover in their accent colour (`components/works/work-cover.tsx`). Old `/case-studies` links redirect to `/works`
-- `/developer`, `/designer`, `/contact`
-- `/about` the engineer-at-heart story: formation tiles (physics & chemistry, electronics & communication, speaking & writing) with live figures, milestones, principles, side quests and a toolbox
-- `/blog`, `/blog/[slug]` essays in the site's own style: featured series, searchable list, a short verse and a letter to readers. Essays live in `content/blog/*.md`; add `series` and `part` to the frontmatter to group them. Page copy lives in `lib/writing.ts`
-- `/intermini` a small shell for navigating the site (`help`, `ls`, `cd`, `resume`, tab completion, history)
-
-Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere for the command menu.
-
-## Loading, errors and boot
-
-- **Boot loader** (`components/site/boot-loader.tsx`): first visit per browser session only. An inline head script (`lib/boot.ts`) decides before first paint, so there is no flash; it is skipped for reduced motion and can be skipped with any key. Page entrance animations wait for it via `useBooted()`.
-- **Route progress**: a vermilion hairline while client navigations load.
-- **`app/(main)/loading.tsx`**: page-shaped skeleton. Images use `RevealImage`, which shows a shimmer until the file arrives.
-- **`app/(main)/error.tsx`** (500, "misprint"), **`app/global-error.tsx`** (root failures) and **`app/not-found.tsx`** (404, with a random developer meme; press R for another).
-
-## Design system
-
-- Tokens live in `app/globals.css`: OKLCH palette (warm paper light theme, ink dark theme, one vermilion accent), fluid type scale (`text-display`, `text-headline`, `text-title`, `text-lead`), easing curves and print styles.
-- UI primitives are shadcn/ui **Nova** (`components.json` → `radix-nova`). Add more with `npx shadcn@latest add <component>`.
-- Motion primitives in `components/motion/`: `Reveal`, `RevealGroup`, `SplitText` (wrap words in `*asterisks*` for the italic proof-mark underline), `ProofUnderline`, `ProofCircle`, `Marquee`.
-- Sheets: `components/site/paper-sheet.tsx` (Radix Dialog + Motion). Side panel on desktop, drag-to-dismiss bottom sheet on mobile; the page recedes while one is open. Used for the contact sheet (any `ContactLink`), résumé preview, project quick look, experience details, tech stack chips, essay contents (small screens) and the mobile menu.
-- Tech stack chips (`TechChip` in `components/stack/tech-sheet.tsx`) open a sheet on how each tool helped; the stories live in `lib/tech.ts`, keyed by the ids in `lib/stack.ts`.
-- All motion respects `prefers-reduced-motion`.
-- Design principles are recorded in `.impeccable.md`.
-
-## Structure
-
-```
-app/            routes (App Router); (main) group holds header/footer chrome
-components/
-  ui/           shadcn/ui Nova primitives
-  site/         header, footer, command menu, theme toggle, shared page parts
-  home/         bento tiles
-  resume/       résumé sheet and chrome
-  motion/       animation primitives
-content/        markdown and JSON content
-lib/            data, formatting and content loaders
-hooks/          client hooks (time, clipboard, scroll-spy, theme transition)
-```
+<div align="center">
+  <br />
+  <sub><em>“Make it work, make it right, make it fast. In that order.”</em> — Built with care by <strong>Zabi</strong> ❤️</sub>
+</div>
