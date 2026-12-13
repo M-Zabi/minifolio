@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CareerTile, ResumeTile } from "@/components/home/career-tiles";
 import { FieldNotes } from "@/components/home/field-notes";
 import { GlobeTile } from "@/components/home/globe-tile";
@@ -12,8 +13,18 @@ import { Container } from "@/components/site/primitives";
 import { getAllBlogPosts } from "@/lib/blog";
 import { formatDate, formatYearMonth } from "@/lib/format";
 import { CAREER_START, resume, yearsOfExperience } from "@/lib/resume";
+import { homeGraphJsonLd, serializeJsonLd } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { stackItems } from "@/lib/stack";
 import { getWorks } from "@/lib/works";
+
+export const metadata: Metadata = {
+  title: { absolute: `${site.name} · Senior Full-Stack Software Engineer (Mobile, Web, AWS & AI)` },
+  alternates: {
+    canonical: "/",
+    types: { "application/json": "/resume.json" },
+  },
+};
 
 export default function HomePage() {
   const works = getWorks();
@@ -38,6 +49,10 @@ export default function HomePage() {
 
   return (
     <Container>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeGraphJsonLd()) }}
+      />
       <div className="bento">
         <IntroTile years={years} company={currentRole?.company} />
         <ProfileTile level={years} careerStart={CAREER_START} projects={works.length} tools={stackItems.length} log={shipLog} />

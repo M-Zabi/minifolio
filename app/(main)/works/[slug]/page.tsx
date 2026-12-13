@@ -13,6 +13,7 @@ import { Container, SectionHeading } from "@/components/site/primitives";
 import { TechChip, TechSheetProvider } from "@/components/stack/tech-sheet";
 import { ArchitectureFlow, CareRegister, LessonTiles, SkillsUnlocked } from "@/components/works/project-parts";
 import { WorkVisual } from "@/components/works/work-cover";
+import { buildPageMetadata, serializeJsonLd, workDetailJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getWork, getWorks, worksByTech } from "@/lib/works";
 
@@ -28,11 +29,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const work = getWork(slug);
   if (!work) return { title: "Work" };
-  return {
-    title: work.title,
-    description: work.description,
-    openGraph: { title: `${work.title} · ${site.name}`, description: work.description },
-  };
+  return buildPageMetadata({
+    title: `${work.title} — ${work.category} Case Study`,
+    description: `${work.description} Built as ${work.role} (${work.year}) at ${work.company}. ${work.outcome}`,
+    path: `/works/${work.slug}`,
+    useDefaultImage: false,
+    keywords: [work.title, work.category, work.role, ...work.tags, ...work.platforms, ...work.skills, site.name],
+  });
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -56,21 +59,13 @@ export default async function WorkPage({ params }: Params) {
     { label: "Status", value: work.status },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: work.title,
-    description: work.description,
-    dateCreated: String(work.start),
-    creator: { "@type": "Person", name: site.name, url: site.url },
-    url: `${site.url}/works/${work.slug}`,
-    keywords: work.tags.join(", "),
-  };
-
   return (
     <>
       <ReadingProgress />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(workDetailJsonLd(work)) }}
+      />
       <Container>
         <Reveal immediate y={6} className="flex items-center justify-between gap-4">
           <Button asChild variant="ghost" className="-ml-2.5 text-muted-foreground">

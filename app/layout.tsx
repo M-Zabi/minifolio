@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Figtree, Geist_Mono, Petrona, Reddit_Sans } from "next/font/google";
+import { Geist_Mono, Petrona, Reddit_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { BootLoader } from "@/components/site/boot-loader";
 import { RouteProgress } from "@/components/site/route-progress";
 import { bootScript } from "@/lib/boot";
+import { resume, yearsOfExperience } from "@/lib/resume";
+import { recruiterKeywords } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getWorks } from "@/lib/works";
 import "./globals.css";
@@ -28,28 +30,61 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const YEARS = yearsOfExperience();
+const DEFAULT_TITLE = `${site.name} · Senior Full-Stack Software Engineer (Mobile, Web, AWS & AI)`;
+const DEFAULT_DESCRIPTION = `Hire ${site.name}: senior full-stack software engineer in ${site.location.city} (remote/hybrid) with ${YEARS}+ years shipping React Native, Next.js, TypeScript, Node.js, Laravel, AWS, Terraform, CI/CD and AI-native products.`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · ${site.role}`,
+    default: DEFAULT_TITLE,
     template: `%s · ${site.name}`,
   },
-  description: site.description,
-  applicationName: site.name,
+  description: DEFAULT_DESCRIPTION,
+  applicationName: `${site.name} — Portfolio`,
+  category: "technology",
+  keywords: recruiterKeywords(),
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
+  publisher: site.name,
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/json": "/resume.json",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
   openGraph: {
     type: "website",
-    siteName: site.name,
-    title: `${site.name} · ${site.role}`,
-    description: site.description,
-    url: site.url,
+    siteName: `${site.name} · ${resume.basics.label}`,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: "/",
     locale: "en_GB",
+    alternateLocale: ["en_US"],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} · ${site.role}`,
-    description: site.description,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
 };
 

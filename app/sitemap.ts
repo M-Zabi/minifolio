@@ -6,29 +6,43 @@ import { site } from "@/lib/site";
 import { getWorks } from "@/lib/works";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const priority: Record<string, number> = { "/": 1, "/resume": 0.9, "/works": 0.9 };
+  const resumeUpdated = new Date(resume.meta.lastUpdated);
+  const priority: Record<string, number> = {
+    "/": 1.0,
+    "/resume": 0.95,
+    "/developer": 0.9,
+    "/works": 0.9,
+    "/contact": 0.85,
+    "/about": 0.8,
+    "/blog": 0.8,
+    "/designer": 0.7,
+  };
 
-  const pages: MetadataRoute.Sitemap = navItems.map((n) => ({
-    url: `${site.url}${n.href === "/" ? "" : n.href}`,
-    lastModified: n.href === "/resume" ? new Date(resume.meta.lastUpdated) : now,
-    changeFrequency: n.href === "/blog" ? "weekly" : "monthly",
-    priority: priority[n.href] ?? (n.href === "/intermini" ? 0.3 : 0.7),
-  }));
+  const posts = getAllBlogPosts();
+  const latestPostDate = posts[0]?.date ? new Date(posts[0].date) : resumeUpdated;
 
-  const posts: MetadataRoute.Sitemap = getAllBlogPosts().map((p) => ({
+  const pages: MetadataRoute.Sitemap = navItems
+    .filter((n) => n.href !== "/intermini")
+    .map((n) => ({
+      url: `${site.url}${n.href === "/" ? "" : n.href}`,
+      lastModified: n.href === "/blog" ? latestPostDate : resumeUpdated,
+      changeFrequency: n.href === "/blog" || n.href === "/" ? "weekly" : "monthly",
+      priority: priority[n.href] ?? 0.7,
+    }));
+
+  const postEntries: MetadataRoute.Sitemap = posts.map((p) => ({
     url: `${site.url}/blog/${p.slug}`,
-    lastModified: p.date ? new Date(p.date) : now,
-    changeFrequency: "yearly",
-    priority: 0.6,
+    lastModified: p.date ? new Date(p.date) : resumeUpdated,
+    changeFrequency: "monthly",
+    priority: 0.75,
   }));
 
-  const works: MetadataRoute.Sitemap = getWorks().map((w) => ({
+  const workEntries: MetadataRoute.Sitemap = getWorks().map((w) => ({
     url: `${site.url}/works/${w.slug}`,
-    lastModified: now,
+    lastModified: w.ongoing ? resumeUpdated : new Date(`${w.end ?? w.start}-12-01`),
     changeFrequency: "yearly",
-    priority: 0.7,
+    priority: 0.8,
   }));
 
-  return [...pages, ...posts, ...works];
+  return [...pages, ...workEntries, ...postEntries];
 }

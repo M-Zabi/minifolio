@@ -6,13 +6,17 @@ import { Container, SectionHeading } from "@/components/site/primitives";
 import { DisciplineBand, FeaturedWork } from "@/components/works/featured-work";
 import { WorksIndex } from "@/components/works/works-index";
 import { yearsOfExperience } from "@/lib/resume";
+import { buildPageMetadata, recruiterKeywords, serializeJsonLd, worksCollectionJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getWorks } from "@/lib/works";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: `Selected projects and case studies by ${site.name}: mobile apps, CRM platforms, cloud infrastructure and web products.`,
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Shipped Work & Engineering Case Studies",
+  description: `${getWorks().length} production engineering case studies by ${site.name} across AI accounting, field-sales CRM, fintech, mobile apps, commerce and AWS cloud platforms—architecture, trade-offs, safeguards and outcomes.`,
+  path: "/works",
+  useDefaultImage: false,
+  keywords: recruiterKeywords(["Software Engineering Portfolio", "Architecture Case Studies", "Shipped Products"]),
+});
 
 export default function WorksPage() {
   const works = getWorks();
@@ -23,6 +27,10 @@ export default function WorksPage() {
 
   return (
     <Container>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(worksCollectionJsonLd(works)) }}
+      />
       <PageHeader
         index={1}
         eyebrow="Selected work"

@@ -9,16 +9,23 @@ import { LocalTime } from "@/components/site/islands";
 import { PageHeader } from "@/components/site/page-header";
 import { Container, SectionHeading } from "@/components/site/primitives";
 import { contact } from "@/lib/contact";
+import { buildPageMetadata, contactFaqJsonLd, recruiterKeywords, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Write to ${site.name} about roles, contracts and projects: mobile, web, cloud and AI.`,
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Hire & Contact · Senior Full-Stack Engineer",
+  description: `Hire ${site.name} for senior or staff full-stack, mobile, AWS cloud and AI engineering roles or contracts. Based in ${site.location.city} (IST) with Europe & US-East overlap; replies within 48 hours.`,
+  path: "/contact",
+  keywords: recruiterKeywords(["Hire Software Engineer", "Remote Full-Stack Engineer", "Engineering Contract", "Contact"]),
+});
 
 export default function ContactPage() {
   return (
     <Container>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactFaqJsonLd()) }}
+      />
       <PageHeader
         index={1}
         eyebrow="Contact"

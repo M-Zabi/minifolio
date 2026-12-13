@@ -19,15 +19,19 @@ import { Container, SectionHeading } from "@/components/site/primitives";
 import { getArtifact } from "@/lib/artifacts";
 import { disciplines } from "@/lib/disciplines";
 import { CAREER_START, resume, yearsOfExperience } from "@/lib/resume";
+import { breadcrumbJsonLd, buildPageMetadata, PERSON_ID, serializeJsonLd, WEBSITE_ID } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { stackGroups } from "@/lib/stack";
 import { worksByTech } from "@/lib/works";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `About ${site.name}: ${site.tagline}`,
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "About · Senior Full-Stack Engineer",
+  description: `Engineering background, principles and career milestones of ${site.name}: BE in Electronics & Communication, ${yearsOfExperience()}+ years shipping full-stack web, mobile, AWS and AI-native software from ${site.location.city}.`,
+  path: "/about",
+  type: "profile",
+  keywords: [site.name, "About", "Senior Software Engineer", "Electronics & Communication Engineering", site.location.city],
+});
 
 const PRINCIPLES = [
   {
@@ -101,8 +105,28 @@ function formation(): FormationItem[] {
 
 export default function AboutPage() {
   const citadel = getArtifact("city-sunken-citadel");
+  const aboutJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        url: `${site.url}/about`,
+        name: `About ${site.name}`,
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": PERSON_ID },
+      },
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "About", path: "/about" },
+      ]),
+    ],
+  };
   return (
     <Container>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutJsonLd) }}
+      />
       <PageHeader
         index={1}
         eyebrow="About"

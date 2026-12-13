@@ -8,16 +8,30 @@ import { FactGrid } from "@/components/site/fact-grid";
 import { InkCta } from "@/components/site/ink-cta";
 import { PageHeader } from "@/components/site/page-header";
 import { Container, SectionHeading } from "@/components/site/primitives";
+import { breadcrumbJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Designer",
-  description: `${site.name}'s design work: product interfaces, design systems, typography and motion, designed by the engineer who builds them.`,
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Design Engineering & UI Craft",
+  description: `Product interfaces, design systems, typography and motion crafted by ${site.name}—designed in Figma and engineered directly in production code.`,
+  path: "/designer",
+  keywords: ["Design Engineer", "UI Engineering", "Design Systems", "Frontend Craft", "Figma to Code", site.name],
+});
 
 export default function DesignerPage() {
   return (
     <Container>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Designer", path: "/designer" },
+            ])
+          ),
+        }}
+      />
       <PageHeader
         index={1}
         eyebrow="Designer"

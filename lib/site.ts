@@ -3,7 +3,8 @@
  * so the UI never hard-codes names, links or locations.
  */
 
-const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const rawBaseUrl = (process.env.NEXT_PUBLIC_BASE_URL ?? process.env.SITE_URL ?? "http://localhost:3000").trim();
+const baseUrl = (/^https?:\/\//i.test(rawBaseUrl) ? rawBaseUrl : `https://${rawBaseUrl}`).replace(/\/$/, "");
 
 export const site = {
   name: "Zabi",

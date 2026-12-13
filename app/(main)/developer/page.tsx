@@ -11,16 +11,20 @@ import { Container, SectionHeading } from "@/components/site/primitives";
 import { disciplines } from "@/lib/disciplines";
 import { formatRange } from "@/lib/format";
 import { resume, yearsOfExperience } from "@/lib/resume";
+import { breadcrumbJsonLd, buildPageMetadata, recruiterKeywords, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { stackGroups, stackItems } from "@/lib/stack";
 import { worksByTech } from "@/lib/works";
 import { TechChip, TechSheetProvider } from "@/components/stack/tech-sheet";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Developer",
-  description: `${site.name}'s engineering: mobile apps, CRM platforms, APIs, AWS, DevOps, CI and AI engineering. Stack, experience and education.`,
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Senior Full-Stack Engineer · Stack & Experience",
+  description: `Engineering stack, architecture experience and career timeline of ${site.name}: ${yearsOfExperience()}+ years shipping React Native, Next.js, TypeScript, Node.js, Laravel, PostgreSQL, AWS, Terraform, Playwright CI and AI agents.`,
+  path: "/developer",
+  useDefaultImage: false,
+  keywords: recruiterKeywords(["Engineering Stack", "System Architecture", "Cloud Infrastructure"]),
+});
 
 const APPROACH = [
   {
@@ -46,6 +50,17 @@ export default function DeveloperPage() {
 
   return (
     <Container>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Developer", path: "/developer" },
+            ])
+          ),
+        }}
+      />
       <PageHeader
         index={1}
         eyebrow="Developer"

@@ -15,6 +15,7 @@ import { Letter, Monogram } from "@/components/writing/letter";
 import { SeriesTiles } from "@/components/writing/series-tiles";
 import { getAllBlogPosts, getBlogPost, getBlogSlugs, getSeries } from "@/lib/blog";
 import { formatDate, toRoman } from "@/lib/format";
+import { blogPostJsonLd, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -29,15 +30,30 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return { title: "Writing" };
+  const images = post.cover
+    ? [{ url: post.cover, alt: post.coverAlt ?? post.title, width: 1344, height: 756 }]
+    : undefined;
   return {
     title: post.title,
     description: post.excerpt,
+    authors: [{ name: site.name, url: site.url }],
+    keywords: [post.title, ...(post.series ? [post.series] : []), "Software Engineering", "AI Engineering", site.name],
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      title: post.title,
+      siteName: `${site.name} · Writing`,
+      title: `${post.title} · ${site.name}`,
       description: post.excerpt,
+      url: `/blog/${post.slug}`,
       publishedTime: post.date,
-      ...(post.cover ? { images: [{ url: post.cover, alt: post.coverAlt ?? post.title }] } : {}),
+      authors: [site.name],
+      ...(images ? { images } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} · ${site.name}`,
+      description: post.excerpt,
+      ...(post.cover ? { images: [post.cover] } : {}),
     },
   };
 }
@@ -72,18 +88,6 @@ export default async function EssayPage({ params }: Params) {
     { label: "By", value: site.name },
   ].filter((m): m is { label: string; value: string } => m !== null);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: post.date,
-    author: { "@type": "Person", name: site.name, url: site.url },
-    url: `${site.url}/blog/${post.slug}`,
-    ...(post.cover ? { image: `${site.url}${post.cover}` } : {}),
-    ...(post.series ? { isPartOf: { "@type": "CreativeWorkSeries", name: post.series } } : {}),
-  };
-
   return (
     <>
       <ReadingProgress />
@@ -96,7 +100,7 @@ export default async function EssayPage({ params }: Params) {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogPostJsonLd(post)) }}
       />
       <Container>
         <Reveal immediate y={6} className="flex items-center justify-between gap-4">

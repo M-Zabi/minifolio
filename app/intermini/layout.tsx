@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terminal",
-  description: "Navigate the site from a tiny shell.",
-};
+  description: "Interactive shell for navigating the portfolio.",
+  path: "/intermini",
+  noIndex: true,
+});
 
 export default function InterminiLayout({ children }: { children: React.ReactNode }) {
   return (

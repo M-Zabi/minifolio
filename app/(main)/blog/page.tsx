@@ -15,13 +15,16 @@ import { Verse } from "@/components/writing/verse";
 import { getArtifact } from "@/lib/artifacts";
 import { getAllBlogPosts, getSeries } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
+import { blogCollectionJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { writing } from "@/lib/writing";
 
-export const metadata: Metadata = {
-  title: "Writing",
-  description: `Essays by ${site.name} on building software with care: full-stack engineering, cloud, CI and working alongside AI.`,
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Engineering Writing & Essays",
+  description: `Technical essays by ${site.name} on AI-native software engineering, testing, TypeScript contracts, CI/CD pipelines, AWS architecture and shipping reliable software.`,
+  path: "/blog",
+  keywords: ["Software Engineering Blog", "AI-Native Engineering", "TypeScript", "CI/CD", "Testing", "LLM Evaluations", site.name],
+});
 
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
@@ -89,6 +92,10 @@ export default function WritingPage() {
 
   return (
     <Container>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogCollectionJsonLd(posts)) }}
+      />
       <PageHeader
         index={1}
         eyebrow={writing.eyebrow}
