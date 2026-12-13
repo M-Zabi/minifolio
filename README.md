@@ -6,6 +6,8 @@ Set in **Petrona** (display) and **Reddit Sans** (text), self-hosted at build ti
 
 ## Getting started
 
+The project uses Yarn 4 (pinned in `package.json`; run `corepack enable` once to get it).
+
 ```bash
 yarn install
 yarn dev        # http://localhost:3000
@@ -14,7 +16,15 @@ yarn lint
 yarn typecheck
 ```
 
-Set `NEXT_PUBLIC_BASE_URL` (for example `https://zabi.dev`) in production so canonical URLs, the sitemap, JSON-LD and the printed résumé footer use your domain.
+Set `NEXT_PUBLIC_BASE_URL` (for example `https://zabicode.com`) in production so canonical URLs, the sitemap, JSON-LD and the printed résumé footer use your domain. It is read at build time.
+
+## Deploy (Cloudflare Workers)
+
+Deployed with the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). Config lives in `wrangler.jsonc` and `open-next.config.ts`; every page is prerendered, so they are served from the Worker's static assets with no R2 or KV needed.
+
+- **Automatic (recommended):** connect the GitHub repo in Cloudflare (Workers & Pages → Import a repository). Build command `npx opennextjs-cloudflare build`, deploy command `npx opennextjs-cloudflare deploy`, build variable `NEXT_PUBLIC_BASE_URL=https://zabicode.com`. The Worker name must be `minifolio`, matching `wrangler.jsonc`.
+- **Manual:** `yarn deploy` (needs `npx wrangler login` once). OpenNext is not fully supported on Windows; use WSL or the automatic builds.
+- **Local check:** `yarn preview` builds the Worker and serves it with Wrangler.
 
 ## Where to edit content
 
