@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRightIcon, FileTextIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CommitGraph } from "@/components/developer/commit-graph";
 import { ExperienceTimeline } from "@/components/developer/experience-timeline";
 import { Tile, TileHeader } from "@/components/home/tile";
+import { RevealImage } from "@/components/motion/reveal-image";
 import { FactGrid } from "@/components/site/fact-grid";
 import { InkCta } from "@/components/site/ink-cta";
 import { PageHeader } from "@/components/site/page-header";
 import { Container, SectionHeading } from "@/components/site/primitives";
+import { getArtifact } from "@/lib/artifacts";
+import { commitYear } from "@/lib/commit-year";
 import { disciplines } from "@/lib/disciplines";
 import { formatRange } from "@/lib/format";
 import { resume, yearsOfExperience } from "@/lib/resume";
@@ -47,6 +51,7 @@ const APPROACH = [
 
 export default function DeveloperPage() {
   const current = resume.work.find((w) => !w.end);
+  const foundry = getArtifact("monolith-clockwork-foundry");
 
   return (
     <Container>
@@ -155,11 +160,44 @@ export default function DeveloperPage() {
         </TechSheetProvider>
       </section>
 
+      {/* Atmospheric Plate */}
+      <figure className="mt-20 flex flex-col gap-3 md:mt-24">
+        <div className="relative overflow-hidden rounded-2xl bg-ink-surface shadow-lift ring-1 ring-foreground/[0.08]">
+          <RevealImage
+            src={foundry.src}
+            alt={foundry.alt}
+            sizes="(min-width: 1152px) 72rem, 100vw"
+            className="aspect-[16/10] w-full md:aspect-[21/9]"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(115%_95%_at_50%_50%,transparent_58%,oklch(0.08_0_0/0.35)_100%)]"
+          />
+        </div>
+        <figcaption className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-1">
+          <span className="eyebrow text-vermilion">
+            {foundry.plate} · {foundry.title}
+          </span>
+          <span className="font-serif text-sm italic text-muted-foreground">{foundry.note}</span>
+        </figcaption>
+      </figure>
+
+      {/* Commit graph */}
+      <section aria-labelledby="commits" className="mt-24 flex flex-col gap-10 md:mt-32">
+        <SectionHeading
+          id="commits"
+          index={4}
+          title="A working year in commits"
+          description="August 2021 to August 2022, from my work GitHub account. It’s company code, so it doesn’t show on my public profile."
+        />
+        <CommitGraph year={commitYear} />
+      </section>
+
       {/* Experience */}
       <section aria-labelledby="experience" className="mt-24 flex flex-col gap-12 md:mt-32">
         <SectionHeading
           id="experience"
-          index={4}
+          index={5}
           title="Experience"
           action={
             <Button asChild variant="ghost">
@@ -175,7 +213,7 @@ export default function DeveloperPage() {
 
       {/* Approach */}
       <section aria-labelledby="approach" className="mt-24 flex flex-col gap-10 md:mt-32">
-        <SectionHeading id="approach" index={5} title="How I work" />
+        <SectionHeading id="approach" index={6} title="How I work" />
         <div className="grid gap-3 md:grid-cols-2">
           {APPROACH.map((item, i) => (
             <Tile key={item.title} order={i} className={cn("gap-4 p-7 md:p-8", i === 3 && "bg-ink-surface text-ink-surface-foreground ring-0")}>
@@ -189,7 +227,7 @@ export default function DeveloperPage() {
 
       {/* Education */}
       <section aria-labelledby="education" className="mt-24 flex flex-col gap-10 md:mt-32">
-        <SectionHeading id="education" index={6} title="Education" />
+        <SectionHeading id="education" index={7} title="Education" />
         <div className="grid gap-3 md:grid-cols-2">
           {resume.education.map((edu, i) => (
             <Tile key={edu.institution} order={i} className="gap-3 p-7">

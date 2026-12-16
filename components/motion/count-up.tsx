@@ -6,13 +6,13 @@ import { useBooted } from "@/hooks/use-boot";
 import { EASE_OUT_EXPO } from "./reveal";
 
 /** Counts from 0 to `value` once it scrolls into view. Screen readers get the final value. */
-export function CountUp({ value, pad = 0, delay = 0.3 }: { value: number; pad?: number; delay?: number }) {
+export function CountUp({ value, pad = 0, delay = 0.3, grouped = false }: { value: number; pad?: number; delay?: number; /** 1,066 rather than 1066. */ grouped?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const booted = useBooted();
   const reduce = useReducedMotion();
   const mv = useMotionValue(0);
-  const text = useTransform(mv, (v) => String(Math.round(v)).padStart(pad, "0"));
+  const text = useTransform(mv, (v) => (grouped ? Math.round(v).toLocaleString("en-GB") : String(Math.round(v)).padStart(pad, "0")));
 
   useEffect(() => {
     if (!inView || !booted) return;
