@@ -24,16 +24,16 @@ export const site = {
   avatar: undefined as string | undefined,
   /** What's on the desk right now. Shown on the home seal tile and the about page. */
   now: [
-    { label: "Building", value: "An AI-assisted CRM for field sales teams" }, // sample
-    { label: "Learning", value: "Kubernetes and platform engineering" }, // sample
+    { label: "Building", value: "SmartLedger.AI, AI-native accounting" },
+    { label: "Writing", value: "Essays on building with AI" },
     { label: "Playing", value: "The Blood of Dawnwalker" },
   ],
   /** Player-card achievements on the home page. Keep them in step with lib/resume.ts. */
   achievements: [
-    { id: "fullstack", title: "Full Stack", detail: "Shipped mobile, web and backend for the same product", tier: "legendary", icon: "layers", unlocked: true }, // sample
-    { id: "cloud", title: "Cloud Native", detail: "Runs production on AWS: ECS, Lambda, RDS, S3", tier: "epic", icon: "cloud", unlocked: true }, // sample
-    { id: "pipeline", title: "Green Pipeline", detail: "Cut CI time from 18 to 7 minutes", tier: "epic", icon: "gauge", unlocked: true }, // sample
-    { id: "ai", title: "AI Pilot", detail: "Ships with LLMs and agents in the loop", tier: "rare", icon: "sparkles", unlocked: true }, // sample
+    { id: "fullstack", title: "Full Stack", detail: "Shipped mobile, web and backend for the same product", tier: "legendary", icon: "layers", unlocked: true },
+    { id: "cloud", title: "Cloud Native", detail: "Runs production on AWS, built with Terraform", tier: "epic", icon: "cloud", unlocked: true },
+    { id: "a11y", title: "Accessible by Default", detail: "Built accessibility into Fabric, for every product", tier: "epic", icon: "accessibility", unlocked: true },
+    { id: "ai", title: "AI Pilot", detail: "Ships with LLMs and agents in the loop", tier: "rare", icon: "sparkles", unlocked: true },
     { id: "oss", title: "Maintainer", detail: "Next: maintain an open-source library", tier: "legendary", icon: "git", unlocked: false },
   ] as {
     id: string;

@@ -5,9 +5,8 @@ import { site, socialLinks } from "@/lib/site";
  *
  * Renders /resume, feeds /developer and /resume.json (JSON Resume v1 schema).
  *
- * REPLACE BEFORE PUBLISHING: entries marked `// sample` are realistic placeholders
- * written around the original site content. Swap them for your real achievements;
- * keep bullets outcome-first ("Cut X by Y by doing Z").
+ * Every highlight comes from a project write-up in content/works, so the two never disagree.
+ * When adding one, lead with what shipped and why it mattered; add a figure only if it's measured.
  */
 
 export type YearMonth = `${number}` | `${number}-${string}`; // "2019" or "2023-03"
@@ -89,7 +88,7 @@ const YEARS = yearsOfExperience();
 export const resume: Resume = {
   basics: {
     name: site.name,
-    label: "Senior Software Engineer · Full-stack", // sample: set to your current title
+    label: "Lead Full-Stack Engineer",
     summary:
       `Full-stack software engineer with ${YEARS}+ years shipping production software across the whole workflow: mobile apps, CRM and business platforms, APIs and data models, AWS infrastructure, and the CI/CD and testing that keep it releasable. An engineer at heart, trained in Electronics & Communication, who knows a product only succeeds when every stage of the workflow does. I work AI-native, pairing with models and agents to build and test faster while the judgement stays human.`,
     email: site.email,
@@ -110,50 +109,50 @@ export const resume: Resume = {
   work: [
     {
       company: "Progton Software Pvt. Ltd.",
-      role: "Senior Software Engineer", // sample: set to your title
-      location: "Bengaluru · Hybrid", // sample
+      role: "Lead Full-Stack Engineer",
+      location: "Bengaluru, India",
       type: "Full-time",
       start: "2021",
       summary:
         "Own products end to end across mobile, web, backend and cloud: from the requirement and the data model to the AWS infrastructure, the CI pipeline and the release.",
       highlights: [
-        "Led MinuteCRM end to end: web, mobile, a multi-tenant API and AI that drafts visit notes for reps to approve.", // sample
-        "Shipped a React Native companion app for iOS and Android on a shared TypeScript API, reaching 40k installs in its first year.", // sample
-        "Moved services from EC2 to ECS Fargate with Terraform, cutting hosting costs by about 30% and deploys to under 10 minutes.", // sample
-        "Built an LLM-powered triage assistant inside the support CRM that drafts replies and routes tickets, saving each agent ~6 hours a week.", // sample
-        "Mentor engineers through a weekly engineering guild and a shared code-review rubric.", // sample
+        "Lead full-stack engineer on SmartLedger.AI, AI-native accounting for firms in India: statement ingestion, AI categorisation that learns from each firm’s corrections, the review queues accountants work from, and the AWS infrastructure under it.",
+        "Led Parseus, AI document parsing: the ingestion pipeline, extraction on language and vision models, the review interface and the API other products call.",
+        "Led MinuteCRM end to end for field sales teams: the web app, the mobile app reps carry, the APIs and data model, and AI that drafts visit notes and suggests follow-ups.",
+        "Led OpNex across the stack: the dispatch dashboard, a field app that works without signal, and the event pipeline that keeps the two in sync.",
+        "Led the engineering of Fabric, the design system every web and mobile product is built from: tokens, React and React Native components, docs and releases.",
+        "Led the Raya mobile app and its real-time chat, and built the storefront and seller tools for Naaksh, a marketplace for Indian artisans.",
       ],
-      stack: ["TypeScript", "React Native", "Next.js", "Laravel", "Node.js", "AWS", "Terraform", "GitHub Actions", "OpenAI API"],
+      stack: ["TypeScript", "Next.js", "React Native", "Python", "Node.js", "Laravel", "PostgreSQL", "AWS", "Terraform", "GitHub Actions", "OpenAI API"],
     },
     {
       company: "Cognitive Clouds",
-      role: "Software Engineer", // sample: set to your title
-      location: "Bengaluru", // sample
+      role: "Mobile & Full-Stack Engineer",
+      location: "Bengaluru, India",
       type: "Full-time",
       start: "2020",
       end: "2021",
-      summary:
-        "Built full-stack features for client products in a product-engineering team, from API contract to shipped screen.", // sample
+      summary: "Built mobile apps and web platforms for client products, from the app in someone’s hand to the services and pipelines behind it.",
       highlights: [
-        "Introduced typed API contracts and a shared validation layer, removing a whole class of client/server mismatches.", // sample
-        "Shipped a real-time notification service on Node.js and WebSockets used by ~3,000 daily active users.", // sample
-        "Cut CI time from 18 to 7 minutes by parallelising tests and caching dependencies.", // sample
+        "Built the participant app and upload pipeline for mindswarms, a video survey platform: answers are saved on the phone first and uploaded in resumable chunks, so a dropped connection never loses one.",
+        "Ran the queue that transcodes and transcribes each clip, with every job tracked to completion and alerts on any that stall.",
+        "Built event schedules, athlete profiles and live results for World Long Drive, kept fast for the moment an event goes live and every fan arrives at once.",
       ],
-      stack: ["React", "Node.js", "PostgreSQL", "Redis", "Docker"],
+      stack: ["React Native", "iOS", "Android", "Node.js", "Next.js", "PostgreSQL", "AWS"],
     },
     {
       company: "Progton Technologies",
-      role: "Software Developer", // sample: set to your title
-      location: "India", // sample
+      role: "Full-Stack & Mobile Developer",
+      location: "Bengaluru, India",
       type: "Full-time",
       start: "2019",
       end: "2020",
-      summary: "Designed, built and deployed web applications and storefronts for business clients.", // sample
+      summary: "Built consumer fintech on web and mobile, where a bug could cost someone real money.",
       highlights: [
-        "Delivered 12 web apps and storefronts with a 95+ median Lighthouse performance score.", // sample
-        "Set up hosting, analytics and content workflows so clients could run their sites without a developer.", // sample
+        "Built the web and Android clients and services for PocketBits, crypto trading in India, on a double-entry ledger with idempotent money movement.",
+        "Built the Personfinan mobile app and its sync service: budgets, goals and spending insights, with privacy treated as part of the product.",
       ],
-      stack: ["PHP", "JavaScript", "MySQL", "Tailwind CSS"],
+      stack: ["React", "React Native", "Android", "Node.js", "PostgreSQL", "MongoDB", "Docker", "AWS"],
     },
   ],
 
@@ -288,7 +287,7 @@ export const resume: Resume = {
     { name: "Writing", detail: "Essays, articles and the long-form pieces in /blog" },
   ],
 
-  languages: [{ language: "English", fluency: "Professional working proficiency" }], // sample
+  languages: [{ language: "English", fluency: "Professional working proficiency" }],
 
   interests: [
     "RPGs: Skyrim, The Witcher, Oblivion, The Blood of Dawnwalker",

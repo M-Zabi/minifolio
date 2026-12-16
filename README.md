@@ -34,18 +34,18 @@ Most engineers specialize in a slice and throw tickets over a wall. **I own prod
 - 🧠 **Engineer at heart:** Trained in **Electronics & Communication Engineering (BE)** — physics taught me that a perspective only counts once it makes the system measurable.
 - 🚀 **Full-workflow ownership:** **9+ years** shipping production software across fintech, AI accounting, field-sales CRM, qualitative research, commerce, and sport.
 - 🤖 **Pragmatically AI-native:** I pair with models and agents daily to explore faster and write deeper tests — while keeping architecture, security boundaries, and the final read strictly human.
-- 🤝 **High-trust collaborator:** Clear technical writer, mentor via weekly engineering guilds, calm on production pagers, and comfortable overlapping daily with **Europe and US-East** teams from Bengaluru (IST).
+- 🤝 **High-trust collaborator:** Clear technical writer and calm on production pagers, working from Bengaluru (IST).
 
-### 📊 Production Impact at a Glance
+### 📊 Selected Work at a Glance
 
-| Metric | Outcome Delivered | Domain |
+| Project | What shipped | Domain |
 | :--- | :--- | :--- |
-| 📱 **40,000+ Installs** | Shipped iOS & Android React Native companion app on a shared TypeScript API in year one | Field-Sales CRM |
-| ☁️ **~30% Cloud Savings** | Migrated services from EC2 to **ECS Fargate + Terraform**, cutting deploys to **< 10 min** | AWS & DevOps |
-| ⚡ **18m → 7m CI** | Parallelised test suites & dependency caching so pipelines stay fast enough to respect | Quality & CI/CD |
-| 🤖 **~6 hrs / agent / wk saved** | Built human-in-the-loop LLM ticket triage & draft summaries with schema validation + evals | AI Engineering |
-| 📡 **~3,000 DAU Real-Time** | Architected Node.js + WebSockets notification layer with typed client/server contracts | Backend & APIs |
-| 🏆 **95+ Median Lighthouse** | Delivered 12 production business web apps & storefronts end to end | Web & Performance |
+| 🧾 **SmartLedger.AI** | AI categorisation that learns from each firm's corrections, with every entry approved by an accountant | AI accounting |
+| 📄 **Parseus** | Documents in, structured data out, on language and vision models with a person checking uncertain fields | AI engineering |
+| 📱 **MinuteCRM** | Web and mobile CRM for field sales, with AI that drafts visit notes | Field-sales CRM |
+| 🛰️ **OpNex** | Dispatch dashboard and a field app that works without signal, kept in sync by an event pipeline | Field operations |
+| 🧵 **Fabric** | One design system and component library for every web and mobile product | Platform |
+| 🎥 **mindswarms** | Resumable video uploads that never lose a participant's answer | Research |
 
 ---
 
@@ -130,7 +130,7 @@ Every tool below earned its spot in production — not on a weekend tutorial.
 | Product | Role | Stack | What Made It Hard *(and How It Shipped)* |
 | :--- | :--- | :--- | :--- |
 | **[SmartLedger.AI](https://zabicode.com/works/smartledger-ai)** | Lead Full-Stack Engineer | `Next.js` · `Python` · `PostgreSQL` · `AWS` · `OpenAI` | AI-native accounting & GST compliance: bank feeds in, categorised books out — every AI suggestion auditable & human-approved. |
-| **[MinuteCRM](https://zabicode.com/works/minutecrm)** | Full-Stack Lead | `Next.js` · `React Native` · `Laravel` · `PostgreSQL` | Multi-tenant field-sales CRM across web & mobile (40k+ installs) with LLM visit-note drafting & support triage. |
+| **[MinuteCRM](https://zabicode.com/works/minutecrm)** | Full-Stack Lead | `Next.js` · `React Native` · `Laravel` · `PostgreSQL` | Multi-tenant field-sales CRM across web & mobile with LLM visit-note drafting & support triage. |
 | **[mindswarms](https://zabicode.com/works/mindswarms)** | Mobile & Backend Engineer | `React Native` · `Node.js` · `AWS` | Mobile qualitative video research with fault-tolerant resumable uploads that never drop a participant's answer. |
 | **[PocketBits](https://zabicode.com/works/pocketbits)** | Full-Stack Developer | `React` · `Android` · `Node.js` · `PostgreSQL` | Web & Android crypto trading platform built on a double-entry ledger and idempotent money movement. |
 

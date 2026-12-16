@@ -1,4 +1,4 @@
-/** Copy for /contact. Edit freely; entries marked `// sample` are starting points in Zabi's voice. */
+/** Copy for /contact, in Zabi's voice. */
 
 export const contact = {
   reasons: [
@@ -16,15 +16,15 @@ export const contact = {
   faq: [
     {
       q: "What roles are you open to?",
-      a: "Senior or staff full-stack, platform and mobile roles. Remote or hybrid from Bengaluru, with daily overlap for teams in Europe and US-East mornings.", // sample
+      a: "Senior and lead full-stack roles across mobile, web, cloud and AI. I'm based in Bengaluru.",
     },
     {
       q: "Do you take contracts and freelance projects?",
-      a: "Yes, selectively: fixed-scope builds, rescue missions and retainers. Most start with a short, paid discovery week so we both know exactly what we're building.", // sample
+      a: "Yes, when the scope is clear. I've built sites and products for clients since 2018, so tell me what you need and by when.",
     },
     {
       q: "Which time zones do you work with?",
-      a: "I'm on IST (UTC+5:30) and keep a few hours of overlap with Europe every day. For US-based teams I shift my day to cover your mornings.", // sample
+      a: "I'm on IST (UTC+5:30), which overlaps with the working day in Europe and the Middle East. With teams further west, we agree the overlap hours up front.",
     },
     {
       q: "What should a first message include?",
