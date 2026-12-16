@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeftIcon, ArrowRightIcon, MailIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -123,6 +124,22 @@ export function ProjectBody({ work, onTech }: { work: WorkItem; onTech?: (id: st
       </SheetItem>
       {onTech && (
         <>
+          {work.shots?.map((shot) => (
+            <SheetItem key={shot.src}>
+              <figure className="flex flex-col gap-3">
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  quality={85}
+                  sizes="(min-width: 640px) 40rem, 100vw"
+                  className="h-auto w-full rounded-xl ring-1 ring-foreground/10"
+                />
+                <figcaption className="text-sm text-muted-foreground">{shot.caption}</figcaption>
+              </figure>
+            </SheetItem>
+          ))}
           <SheetItem className="flex flex-col gap-4">
             <p className="eyebrow">The brief</p>
             <ul className="flex flex-col gap-2.5">

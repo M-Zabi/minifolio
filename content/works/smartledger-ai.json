@@ -8,6 +8,15 @@
   "accent": "#fd752d",
   "logo": "/brands/smartledger-ai.svg",
   "scene": "ledger",
+  "shots": [
+    {
+      "src": "/works/smartledger-sign-in.webp",
+      "alt": "SmartLedger.AI's sign-in page. On the left, a form for email and password; on the right, the line “Accounting automation, reimagined.” above the product's dashboard, with bank balance, receivables, company health, income against expenses, and cash flow.",
+      "caption": "The sign-in page, with the dashboard it opens onto. The figures are the product’s own demo data.",
+      "width": 2550,
+      "height": 1308
+    }
+  ],
   "start": 2025,
   "end": 2026,
   "ongoing": true,

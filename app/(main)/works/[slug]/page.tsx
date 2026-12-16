@@ -14,6 +14,7 @@ import { TechChip, TechSheetProvider } from "@/components/stack/tech-sheet";
 import { ArchitectureFlow, CareRegister, LessonTiles, SkillsUnlocked } from "@/components/works/project-parts";
 import { WorkVisual } from "@/components/works/work-cover";
 import { WorkLogo, WorkName } from "@/components/works/work-logo";
+import { WorkShots } from "@/components/works/work-shots";
 import { buildPageMetadata, serializeJsonLd, workDetailJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getWork, getWorks, worksByTech } from "@/lib/works";
@@ -157,6 +158,8 @@ export default async function WorkPage({ params }: Params) {
             </Tile>
           </div>
         </section>
+
+        {work.shots && <WorkShots name={work.title} shots={work.shots} className="mt-16 md:mt-24" />}
 
         {/* 02 · How it was built */}
         <section aria-labelledby="built" className="mt-24 flex flex-col gap-10 md:mt-32">
