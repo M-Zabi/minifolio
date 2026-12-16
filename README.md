@@ -229,6 +229,7 @@ yarn build      # 52/52 static & SSG routes
 ### Deploy (Cloudflare Workers + OpenNext)
 - **Automatic:** Connect GitHub in Cloudflare Workers & Pages with build command `npx opennextjs-cloudflare build` and deploy command `npx opennextjs-cloudflare deploy` (`wrangler.jsonc` name: `minifolio`).
 - **Manual:** `yarn deploy` *(uses WSL / Linux for OpenNext builds)*.
+- **Contact inbox:** the contact form and the assistant's notes are stored by `app/api/messages/route.ts` in the `MESSAGES` KV namespace. The first deploy creates it as `minifolio-messages`; read it in the Cloudflare dashboard under **Storage & databases → KV**. Locally, messages go to `.wrangler/state`.
 
 ### Key Content & Config Paths
 | Area | Location |
@@ -238,6 +239,8 @@ yarn build      # 52/52 static & SSG routes
 | SEO metadata builders, Schema.org JSON-LD & static OG renderer | `lib/seo.ts`, `lib/og.tsx` |
 | 25 curated mythical artifact plates | `public/artifacts/`, `lib/artifacts.ts` |
 | 13 project case studies | `content/works/*.json` |
+| Blot, the assistant: its questions and its jokes (a written script, not an LLM) | `lib/assistant.ts`, `lib/wit.ts` |
+| The commit graph on `/developer` (a year on the work account) | `lib/commit-year.ts` |
 | Engineering essays | `content/blog/*.md` |
 | 33 original 404 developer memes | `lib/memes.ts`, `components/site/meme-card.tsx` |
 

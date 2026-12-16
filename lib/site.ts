@@ -58,20 +58,18 @@ export const site = {
     coordinates: [12.9716, 77.5946] as [number, number],
   },
   social: {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
+    github: "https://github.com/M-Zabi",
+    linkedin: "https://www.linkedin.com/in/mohammed-zabiullah-834975157",
     x: "https://x.com",
     instagram: "https://instagram.com",
   },
-  /** Formspree endpoint used by the contact form. */
-  contactFormEndpoint: "https://formspree.io/f/mnqwezpn",
 } as const;
 
 export type SocialKey = keyof typeof site.social;
 
 export const socialLinks: { key: SocialKey; label: string; href: string; handle: string }[] = [
-  { key: "github", label: "GitHub", href: site.social.github, handle: "@zabi" },
-  { key: "linkedin", label: "LinkedIn", href: site.social.linkedin, handle: "in/zabi" },
+  { key: "github", label: "GitHub", href: site.social.github, handle: "@M-Zabi" },
+  { key: "linkedin", label: "LinkedIn", href: site.social.linkedin, handle: "in/mohammed-zabiullah-834975157" },
   { key: "x", label: "X", href: site.social.x, handle: "@zabi" },
   { key: "instagram", label: "Instagram", href: site.social.instagram, handle: "@zabi" },
 ];

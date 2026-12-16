@@ -106,6 +106,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Decides before first paint whether the first-visit boot sequence shows. */}
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        {/* TinyAnalytics. Follows in-app navigation by itself. */}
+        <script src="https://dash.tinyanalytics.io/script.js?siteId=323" defer></script>
       </head>
       <body>
         <a
