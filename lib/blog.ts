@@ -43,7 +43,8 @@ export function getAllBlogPosts(): BlogPost[] {
   return getBlogSlugs()
     .map(getBlogPost)
     .filter((p): p is BlogPost => p !== null)
-    .sort((a, b) => (b.date > a.date ? 1 : -1));
+    // Newest first; essays of a series published together keep their order, the last part on top.
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.part ?? 0) - (a.part ?? 0) || a.slug.localeCompare(b.slug));
 }
 
 /** Essays in a series, in reading order. */

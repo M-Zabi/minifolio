@@ -7,17 +7,24 @@ export const writing = {
   eyebrow: "Writing",
   /** Wrap words in *asterisks* for the italic, proof-marked emphasis. */
   title: "Notes, *written slowly.*",
-  lead: "Essays on building software with care: the craft, the tools, and the quiet work of thinking clearly. Lately, mostly about working alongside AI.",
+  lead: "Essays on building software with care: the craft, the tools, and the quiet work of thinking clearly. Lately, about working with AI and designing the systems it lives in.",
   epigraph: {
     text: "I write to find out what I think, then rewrite until it is true.",
     attribution: "A note in the margin",
   },
-  /** The series featured at the top of /blog; must match a post's `series` frontmatter. */
-  featuredSeries: {
-    name: "Working with AI",
-    blurb:
-      "Three notes on bringing models and agents into the whole software workflow: how a day is shaped, how trust is earned, and how AI reaches the product people use.",
-  },
+  /** The series featured on /blog, newest first; each name must match a post's `series` frontmatter. */
+  series: [
+    {
+      name: "Designing for the AI era",
+      blurb:
+        "Three notes on system design when part of the system is a model: a deterministic shell around a probabilistic core, context as a data problem, and agents as distributed systems.",
+    },
+    {
+      name: "Working with AI",
+      blurb:
+        "Three notes on bringing models and agents into the whole software workflow: how a day is shaped, how trust is earned, and how AI reaches the product people use.",
+    },
+  ],
   /** A short verse on drafting, revealed a line at a time. Stanzas are arrays of lines. */
   verse: {
     title: "On drafts",

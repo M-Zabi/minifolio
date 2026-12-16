@@ -72,7 +72,10 @@ function Epigraph() {
 export default function WritingPage() {
   const posts = getAllBlogPosts();
   const latest = posts[0];
-  const series = getSeries(writing.featuredSeries.name);
+  // When a series lands in one day, "the latest" starts at its first part.
+  const start = latest?.series ? (getSeries(latest.series).find((p) => p.date === latest.date) ?? latest) : latest;
+  const series = writing.series.map((s) => ({ ...s, posts: getSeries(s.name) })).filter((s) => s.posts.length > 0);
+  const inSeries = series.reduce((n, s) => n + s.posts.length, 0);
   const minutes = posts.reduce((n, p) => n + p.readingMinutes, 0);
   const archiveHall = getArtifact("city-library-ruins");
 
@@ -103,9 +106,9 @@ export default function WritingPage() {
         lead={writing.lead}
         actions={
           <>
-            {latest && (
+            {start && (
               <Button asChild size="lg">
-                <Link href={`/blog/${latest.slug}`}>
+                <Link href={`/blog/${start.slug}`}>
                   Read the latest
                   <ArrowRightIcon data-icon="inline-end" />
                 </Link>
@@ -128,25 +131,25 @@ export default function WritingPage() {
           { label: "Essays", value: posts.length, pad: 2, caption: "Published so far, newest first" },
           { label: "Reading", value: minutes, caption: "Minutes, if you read every word" },
           { label: "Latest", value: latest ? shortDate.format(new Date(latest.date)) : "—", caption: latest?.title },
-          { label: "In a series", value: series.length, pad: 2, caption: writing.featuredSeries.name, ink: true },
+          { label: "In a series", value: inSeries, pad: 2, caption: series.length === 1 ? series[0].name : `Across ${series.length} series`, ink: true },
         ]}
       />
 
-      {series.length > 0 && (
-        <section aria-labelledby="series" className="mt-24 flex flex-col gap-10 md:mt-32">
-          <SectionHeading id="series" index={2} title={writing.featuredSeries.name} description={writing.featuredSeries.blurb} />
-          <SeriesTiles posts={series} />
+      {series.map((s, i) => (
+        <section key={s.name} aria-labelledby={`series-${i + 1}`} className="mt-24 flex flex-col gap-10 md:mt-32">
+          <SectionHeading id={`series-${i + 1}`} index={2 + i} title={s.name} description={s.blurb} />
+          <SeriesTiles posts={s.posts} />
         </section>
-      )}
+      ))}
 
       <section aria-labelledby="essays" className="mt-24 flex flex-col gap-10 md:mt-32">
-        <SectionHeading id="essays" index={3} title="Every essay" description="Hover or focus a title to read its opening." />
+        <SectionHeading id="essays" index={2 + series.length} title="Every essay" description="Hover or focus a title to read its opening." />
         <EssayList essays={essays} />
       </section>
 
       <section aria-labelledby="verse" className="mt-24 grid gap-10 md:mt-32 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
         <div className="flex flex-col gap-8 lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading id="verse" index={4} title={writing.verse.title} description="Why I write before I build." />
+          <SectionHeading id="verse" index={3 + series.length} title={writing.verse.title} description="Why I write before I build." />
           <Reveal delay={0.2} className="hidden lg:block">
             <figure className="overflow-hidden rounded-2xl bg-ink-surface shadow-paper ring-1 ring-foreground/[0.08] dark:ring-white/[0.08]">
               <div className="relative aspect-[3/4] w-full bg-[#060607]">
@@ -178,7 +181,7 @@ export default function WritingPage() {
       </section>
 
       <section id="correspondence" aria-labelledby="correspondence-title" className="mt-24 flex scroll-mt-28 flex-col gap-10 md:mt-32">
-        <SectionHeading id="correspondence-title" index={5} title="Correspondence" description="Every letter gets an answer." />
+        <SectionHeading id="correspondence-title" index={4 + series.length} title="Correspondence" description="Every letter gets an answer." />
         <Letter />
       </section>
     </Container>

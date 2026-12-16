@@ -84,4 +84,4 @@ I trained as an engineer before I wrote software for a living, and the disciplin
 
 So I build them in the way I would want them built for me. Narrow, measured, reversible, and always with a person who can say no.
 
-This is the last of three notes. If you have read this far, thank you. The [first](/blog/the-shape-of-an-ai-native-day) and [second](/blog/trust-but-run-the-tests) are waiting if you missed them, and I would love to hear how you work.
+This is the last of three notes. If you have read this far, thank you. The [first](/blog/the-shape-of-an-ai-native-day) and [second](/blog/trust-but-run-the-tests) are waiting if you missed them, and I would love to hear how you work. What these notes leave out, how to design the systems themselves, is the subject of the next series, starting with [a deterministic shell around a probabilistic core](/blog/a-deterministic-shell-around-a-probabilistic-core).
