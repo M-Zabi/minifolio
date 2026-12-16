@@ -72,7 +72,7 @@ I sweat the details — typography, performance, accessibility, structured SEO, 
       <sub>One click from anywhere. Prints cleanly to A4/Letter PDF and serves a machine-readable JSON Resume v1 feed.</sub>
     </td>
     <td width="50%">
-      <img src="./docs/screenshots/works-case-study.jpg" alt="Smartledger.AI engineering case study showing role, platforms, architecture, risks and safeguards" width="100%" />
+      <img src="./docs/screenshots/works-case-study.jpg" alt="SmartLedger.AI engineering case study showing role, platforms, architecture, risks and safeguards" width="100%" />
       <br />
       <strong>🏗️ 13 Architectural Case Studies (<code>/works</code>)</strong><br />
       <sub>Not gallery thumbnails — real briefs, architecture flows, trade-offs, risk safeguards, and lessons carried forward.</sub>
@@ -129,7 +129,7 @@ Every tool below earned its spot in production — not on a weekend tutorial.
 
 | Product | Role | Stack | What Made It Hard *(and How It Shipped)* |
 | :--- | :--- | :--- | :--- |
-| **[Smartledger.AI](https://zabicode.com/works/smartledger-ai)** | Lead Full-Stack Engineer | `Next.js` · `Python` · `PostgreSQL` · `AWS` · `OpenAI` | AI-native accounting & GST compliance: bank feeds in, categorised books out — every AI suggestion auditable & human-approved. |
+| **[SmartLedger.AI](https://zabicode.com/works/smartledger-ai)** | Lead Full-Stack Engineer | `Next.js` · `Python` · `PostgreSQL` · `AWS` · `OpenAI` | AI-native accounting & GST compliance: bank feeds in, categorised books out — every AI suggestion auditable & human-approved. |
 | **[MinuteCRM](https://zabicode.com/works/minutecrm)** | Full-Stack Lead | `Next.js` · `React Native` · `Laravel` · `PostgreSQL` | Multi-tenant field-sales CRM across web & mobile (40k+ installs) with LLM visit-note drafting & support triage. |
 | **[mindswarms](https://zabicode.com/works/mindswarms)** | Mobile & Backend Engineer | `React Native` · `Node.js` · `AWS` | Mobile qualitative video research with fault-tolerant resumable uploads that never drop a participant's answer. |
 | **[PocketBits](https://zabicode.com/works/pocketbits)** | Full-Stack Developer | `React` · `Android` · `Node.js` · `PostgreSQL` | Web & Android crypto trading platform built on a double-entry ledger and idempotent money movement. |

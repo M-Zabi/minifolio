@@ -14,7 +14,7 @@ export default async function Image() {
     title: `${works.length} shipped products, end to end.`,
     subtitle: "Deep architectural case studies across fintech, AI accounting, field-sales CRM, mobile research, commerce and cloud infrastructure.",
     badge: `${yearsOfExperience()}+ Years Shipping`,
-    tags: ["Smartledger.AI", "MinuteCRM", "mindswarms", "PocketBits", "Parseus", "Opnex"],
+    tags: ["SmartLedger.AI", "MinuteCRM", "mindswarms", "PocketBits", "Parseus", "Opnex"],
     stats: [
       { label: "Case Studies", value: `${works.length} Projects` },
       { label: "Platforms", value: "iOS · Android · Web · Cloud" },

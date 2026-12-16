@@ -159,7 +159,7 @@ export const resume: Resume = {
 
   projects: [
     {
-      name: "Smartledger.AI",
+      name: "SmartLedger.AI",
       href: "/works/smartledger-ai",
       role: "Lead full-stack engineer",
       year: "2025",
