@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRightIcon, MailIcon, MenuIcon } from "lucide-react";
+import { AssistantHost } from "@/components/assistant/assistant-host";
 import { Button } from "@/components/ui/button";
 import { ContactLink, ContactSheet, openContactSheet } from "@/components/contact/contact-sheet";
 import { PaperSheet, SheetItem } from "@/components/site/paper-sheet";
@@ -197,6 +198,7 @@ export function Header({ projects = [] }: { projects?: ProjectLink[] }) {
         </div>
       </nav>
       <ContactSheet />
+      <AssistantHost />
     </motion.header>
   );
 }

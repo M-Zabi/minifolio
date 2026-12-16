@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRightIcon, CheckIcon, ChevronDownIcon, LoaderCircleIcon, RotateCcwIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, ChevronDownIcon, LoaderCircleIcon, MessageCircleIcon, RotateCcwIcon } from "lucide-react";
+import { openAssistant, preloadAssistant } from "@/components/assistant/assistant-host";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -18,8 +20,14 @@ import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { Tile } from "@/components/home/tile";
 import { useIsMac } from "@/hooks/use-client";
 import { contact, type ReasonId } from "@/lib/contact";
+import { postToInbox } from "@/lib/inbox";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+const AssistantInvite = dynamic(() => import("@/components/assistant/assistant-invite"), {
+  ssr: false,
+  loading: () => <div className="h-40 w-full border-t border-rule" />,
+});
 
 const MAX = 2000;
 const DRAFT_KEY = "zk-contact-draft";
@@ -120,7 +128,7 @@ function CountRing({ count }: { count: number }) {
 
 /** Card on the contact page; edge-to-edge (no card) inside a sheet. */
 function Shell({ bare, children }: { bare: boolean; children: React.ReactNode }) {
-  if (bare) return <div className="-mx-6 border-y border-rule sm:-mx-8">{children}</div>;
+  if (bare) return <div className="-mx-5 border-y border-rule min-[400px]:-mx-6 sm:-mx-8">{children}</div>;
   return (
     <Tile aria-label="Write to me" className="gap-0 p-0">
       {children}
@@ -128,7 +136,14 @@ function Shell({ bare, children }: { bare: boolean; children: React.ReactNode })
   );
 }
 
-export default function ContactForm({ bare = false }: { bare?: boolean }) {
+export default function ContactForm({
+  bare = false,
+  onLeave,
+}: {
+  bare?: boolean;
+  /** Closes the surrounding sheet, if there is one, before the assistant opens. */
+  onLeave?: () => void;
+}) {
   const uid = useId();
   const isMac = useIsMac();
   const formRef = useRef<HTMLFormElement>(null);
@@ -138,6 +153,8 @@ export default function ContactForm({ bare = false }: { bare?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [savedAt, setSavedAt] = useState<Date | null>(null);
+  /** Id of the stored message, so the assistant's notes can be filed next to it. */
+  const [sentId, setSentId] = useState("");
   const ids = (f: string) => `${uid}-${f}`;
 
   useEffect(() => () => window.clearTimeout(saveTimer.current), []);
@@ -169,18 +186,19 @@ export default function ContactForm({ bare = false }: { bare?: boolean }) {
       document.getElementById(ids(first))?.focus();
       return;
     }
-    const data = new FormData();
-    data.set("name", draft.name.trim());
-    data.set("email", draft.email.trim());
-    data.set("company", draft.company.trim());
-    data.set("reason", reason.label);
-    if (needsTimeline && draft.timeline) data.set("timeline", draft.timeline);
-    data.set("message", draft.message.trim());
-    data.set("_gotcha", honeypot.current?.value ?? "");
     setStatus("sending");
     try {
-      const res = await fetch(site.contactFormEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(String(res.status));
+      const id = await postToInbox({
+        kind: "message",
+        name: draft.name.trim(),
+        email: draft.email.trim(),
+        company: draft.company.trim(),
+        reason: reason.id,
+        timeline: needsTimeline ? draft.timeline : "",
+        message: draft.message.trim(),
+        website: honeypot.current?.value ?? "",
+      });
+      setSentId(id);
       setStatus("sent");
       try {
         localStorage.removeItem(DRAFT_KEY);
@@ -189,6 +207,24 @@ export default function ContactForm({ bare = false }: { bare?: boolean }) {
       setStatus("error");
     }
   }
+
+  /** After sending, the chat is about that message. Before, it starts from whatever is filled in. */
+  const chat = (id: string) => {
+    onLeave?.();
+    const email = draft.email.trim(), message = draft.message.trim();
+    const started = message.length >= 10;
+    const visitor = {
+      id,
+      name: draft.name.trim(),
+      email: EMAIL_RE.test(email) ? email : "",
+      // The form starts on "a full-time role"; on its own that doesn't mean anyone chose it.
+      reason: id || started || draft.reason !== EMPTY.reason ? reason.id : ("" as const),
+      timeline: needsTimeline ? draft.timeline : "",
+      message: started ? message : "",
+    };
+    // Let the contact sheet leave first; two sheets never overlap.
+    window.setTimeout(() => openAssistant(visitor), onLeave ? 320 : 0);
+  };
 
   const onKeyDown = (e: KeyboardEvent<HTMLFormElement>) => {
     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
@@ -214,13 +250,15 @@ export default function ContactForm({ bare = false }: { bare?: boolean }) {
               <motion.circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" strokeWidth="1.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8, ease: EASE_OUT_EXPO }} />
               <motion.path d="M20 33l8 8 16-18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: 0.55, ease: EASE_OUT_EXPO }} />
             </svg>
-            <h2 className="font-serif text-[clamp(2rem,1.5rem+1.6vw,2.75rem)] leading-tight">Message received.</h2>
+            <h2 className="font-serif text-[clamp(2rem,1.5rem+1.6vw,2.75rem)] leading-tight">Message sent.</h2>
             <p className="max-w-[42ch] font-serif text-xl leading-relaxed text-muted-foreground">
-              Thank you, {draft.name.trim().split(" ")[0] || "friend"}. We’ll talk about {reason.phrase}. I’ll reply to{" "}
-              <span className="text-foreground">{draft.email.trim()}</span> within two working days.
+              Thank you, {draft.name.trim().split(" ")[0] || "friend"}. It’s in my inbox, and I’ll reach out to{" "}
+              <span className="break-words text-foreground">{draft.email.trim()}</span> within two working days.
             </p>
+            <AssistantInvite onOpen={() => chat(sentId)} />
             <Button
-              variant="outline"
+              variant="ghost"
+              className="-ml-2.5 text-muted-foreground"
               onClick={() => {
                 setDraft(EMPTY);
                 setErrors({});
@@ -389,7 +427,7 @@ export default function ContactForm({ bare = false }: { bare?: boolean }) {
                 )}
               </AnimatePresence>
 
-              <input ref={honeypot} type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+              <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
               <AnimatePresence initial={false}>
                 {status === "error" && (
@@ -411,7 +449,7 @@ export default function ContactForm({ bare = false }: { bare?: boolean }) {
               </AnimatePresence>
             </div>
 
-            <div className="flex flex-col-reverse items-start justify-between gap-4 border-t border-rule px-6 py-5 sm:flex-row sm:items-center sm:px-8">
+            <div className="flex flex-col-reverse items-start justify-between gap-x-6 gap-y-4 border-t border-rule px-6 py-5 sm:flex-row sm:flex-wrap sm:items-center sm:px-8">
               <p className="flex items-center gap-2 text-xs text-muted-foreground">
                 <KbdGroup>
                   <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
@@ -419,19 +457,32 @@ export default function ContactForm({ bare = false }: { bare?: boolean }) {
                 </KbdGroup>
                 to send · used only to reply to you
               </p>
-              <Button type="submit" size="lg" disabled={status === "sending"} className="min-w-40">
-                {status === "sending" ? (
-                  <>
-                    <LoaderCircleIcon data-icon="inline-start" className="animate-spin" />
-                    Sending…
-                  </>
-                ) : (
-                  <>
-                    Send the letter
-                    <ArrowRightIcon data-icon="inline-end" />
-                  </>
-                )}
-              </Button>
+              <div className="flex w-full flex-col-reverse gap-2 sm:ml-auto sm:w-auto sm:flex-row">
+                <Button
+                  type="button"
+                  size="lg"
+                  variant="outline"
+                  onPointerEnter={preloadAssistant}
+                  onFocus={preloadAssistant}
+                  onClick={() => chat("")}
+                >
+                  <MessageCircleIcon data-icon="inline-start" />
+                  I’d rather talk to a bot
+                </Button>
+                <Button type="submit" size="lg" disabled={status === "sending"} className="min-w-40">
+                  {status === "sending" ? (
+                    <>
+                      <LoaderCircleIcon data-icon="inline-start" className="animate-spin" />
+                      Sending…
+                    </>
+                  ) : (
+                    <>
+                      Send the letter
+                      <ArrowRightIcon data-icon="inline-end" />
+                    </>
+                  )}
+                </Button>
+              </div>
             </div>
           </motion.form>
         )}

@@ -81,7 +81,7 @@ export function ContactSheet() {
         </SheetItem>
 
         <SheetItem>
-          <ContactFormLoader bare />
+          <ContactFormLoader bare onLeave={() => setOpen(false)} />
         </SheetItem>
 
         <SheetItem className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-6">

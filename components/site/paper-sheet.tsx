@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, type ReactNode, type Ref } from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { AnimatePresence, motion, useDragControls, type PanInfo, type Variants } from "motion/react";
 import { XIcon } from "lucide-react";
@@ -48,6 +48,12 @@ type PaperSheetProps = {
   size?: keyof typeof WIDTHS;
   tone?: "paper" | "ink";
   footer?: ReactNode;
+  /** Sits between the title and the close button (the assistant's mascot lives here). */
+  aside?: ReactNode;
+  /** What the corner button says and shows, when leaving isn't simply closing. */
+  dismiss?: { label: string; icon: ReactNode };
+  /** The scrolling body, for content that manages its own scroll position. */
+  bodyRef?: Ref<HTMLDivElement>;
   children: ReactNode;
   className?: string;
 };
@@ -67,6 +73,9 @@ export function PaperSheet({
   size = "md",
   tone = "paper",
   footer,
+  aside,
+  dismiss = { label: "Close", icon: <XIcon /> },
+  bodyRef,
   children,
   className,
 }: PaperSheetProps) {
@@ -136,7 +145,7 @@ export function PaperSheet({
 
                 {/* Header */}
                 <div
-                  className="relative shrink-0 touch-none px-6 pt-3 sm:touch-auto sm:px-8 sm:pt-7"
+                  className="relative shrink-0 touch-none px-5 pt-3 min-[400px]:px-6 sm:touch-auto sm:px-8 sm:pt-7"
                   onPointerDown={(e) => {
                     if (!desktop) drag.start(e);
                   }}
@@ -152,14 +161,15 @@ export function PaperSheet({
                         {description ?? "Details"}
                       </DialogPrimitive.Description>
                     </div>
+                    {aside}
                     <DialogPrimitive.Close asChild>
                       <Button
                         variant="ghost"
                         size="icon"
-                        aria-label="Close"
-                        className={cn("-mt-1 -mr-2 shrink-0 rounded-full", ink && "text-inherit hover:bg-[oklch(1_0_0/0.1)] hover:text-inherit")}
+                        aria-label={dismiss.label}
+                        className={cn("-mt-1.5 -mr-2.5 size-11 shrink-0 rounded-full sm:-mt-1 sm:-mr-2 sm:size-8", ink && "text-inherit hover:bg-[oklch(1_0_0/0.1)] hover:text-inherit")}
                       >
-                        <XIcon />
+                        {dismiss.icon}
                       </Button>
                     </DialogPrimitive.Close>
                   </div>
@@ -174,7 +184,11 @@ export function PaperSheet({
 
                 {/* Body */}
                 <motion.div
-                  className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-6 sm:px-8 sm:py-8"
+                  ref={bodyRef}
+                  className={cn(
+                    "min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 min-[400px]:px-6 sm:px-8 sm:py-8",
+                    !footer && "pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+                  )}
                   variants={body}
                   initial="hidden"
                   animate="show"
@@ -186,7 +200,9 @@ export function PaperSheet({
                 {footer && (
                   <motion.div
                     className={cn(
-                      "flex shrink-0 flex-wrap items-center justify-between gap-3 border-t px-6 py-4 sm:px-8",
+                      "flex shrink-0 flex-wrap items-center justify-between gap-3 border-t px-5 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] min-[400px]:px-6 sm:px-8 sm:py-4",
+                      // Thumb-sized buttons on phones.
+                      "max-sm:[&_[data-size=icon]]:size-11 max-sm:[&_[data-slot=button]:not([data-size^=icon])]:h-11 max-sm:[&_[data-slot=button]:not([data-size^=icon])]:px-4",
                       ink ? "border-[oklch(1_0_0/0.12)]" : "border-rule"
                     )}
                     initial={{ opacity: 0, y: 10 }}
