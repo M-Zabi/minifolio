@@ -10,10 +10,10 @@ let cachedFonts: { regular: Buffer; bold: Buffer } | null = null;
 
 async function loadFonts() {
   if (cachedFonts) return cachedFonts;
-  const dir = path.join(process.cwd(), "public", "brownstd");
+  const dir = path.join(process.cwd(), "assets", "fonts");
   const [regular, bold] = await Promise.all([
-    readFile(path.join(dir, "BrownStd-Regular.ttf")),
-    readFile(path.join(dir, "BrownStd-Bold.ttf")),
+    readFile(path.join(dir, "RedditSans-Regular.ttf")),
+    readFile(path.join(dir, "RedditSans-Bold.ttf")),
   ]);
   cachedFonts = { regular, bold };
   return cachedFonts;
@@ -64,7 +64,7 @@ export async function renderOgCard({
           justifyContent: "space-between",
           backgroundColor: bg,
           color: fg,
-          fontFamily: "BrownStd",
+          fontFamily: "Reddit Sans",
           padding: "56px 68px",
           position: "relative",
         }}
@@ -217,8 +217,8 @@ export async function renderOgCard({
     {
       ...OG_SIZE,
       fonts: [
-        { name: "BrownStd", data: regular, style: "normal", weight: 400 },
-        { name: "BrownStd", data: bold, style: "normal", weight: 700 },
+        { name: "Reddit Sans", data: regular, style: "normal", weight: 400 },
+        { name: "Reddit Sans", data: bold, style: "normal", weight: 700 },
       ],
     }
   );

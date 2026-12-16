@@ -1,42 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from "lucide-react";
+import { LoaderCircleIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from "lucide-react";
+import { CreditsButton } from "@/components/site/credits";
 import { Button } from "@/components/ui/button";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { Tile, TileHeader } from "@/components/home/tile";
+import { loadSpotify, type SpotifyController } from "@/lib/spotify";
+import { spotifyUrl, tracks } from "@/lib/tracks";
 import { cn } from "@/lib/utils";
-
-const TRACKS = [
-  { id: "sh-1", title: "Song 1", artist: "SoundHelix", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
-  { id: "sh-2", title: "Song 2", artist: "SoundHelix", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
-  { id: "sh-3", title: "Song 3", artist: "SoundHelix", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
-  {
-    id: "viper",
-    title: "Viper",
-    artist: "MDN demo",
-    url: "https://mdn.github.io/learning-area/html/multimedia-and-embedding/video-and-audio-content/viper.mp3",
-  },
-] as const;
-
-const BARS = 54;
-
-/** Deterministic, smoothed pseudo-waveform per track (stable across renders and SSR). */
-function waveform(seed: string) {
-  let h = 2166136261;
-  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  const rand = () => {
-    h = Math.imul(h ^ (h >>> 15), 2246822507);
-    h = Math.imul(h ^ (h >>> 13), 3266489909);
-    return ((h ^= h >>> 16) >>> 0) / 4294967295;
-  };
-  const raw = Array.from({ length: BARS }, (_, i) => 0.25 + rand() * 0.75 * (0.55 + 0.45 * Math.sin((i / BARS) * Math.PI)));
-  return raw.map((v, i) => (v + (raw[i - 1] ?? v) + (raw[i + 1] ?? v)) / 3);
-}
-
-const WAVES: Record<string, number[]> = Object.fromEntries(TRACKS.map((t) => [t.id, waveform(t.id)]));
 
 function clock(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -90,7 +63,7 @@ function RecordLabel() {
 
 function Turntable({ spinning }: { spinning: boolean }) {
   return (
-    <div className="relative mx-auto aspect-square w-40 xl:w-44">
+    <div className="relative mx-auto aspect-square w-36 xl:w-40">
       <div
         className={cn(
           "absolute inset-0 animate-record rounded-full shadow-[0_18px_40px_-18px_oklch(0.2_0_0/0.55)] dark:shadow-[0_0_0_1px_oklch(1_0_0/0.09),0_18px_40px_-18px_oklch(0_0_0/0.8)]",
@@ -123,74 +96,88 @@ function Turntable({ spinning }: { spinning: boolean }) {
   );
 }
 
-function Waveform({
-  bars,
-  progress,
-  trackId,
-}: {
-  bars: number[];
-  progress: number;
-  trackId: string;
-}) {
-  return (
-    <div className="flex h-10 items-center gap-[2px]" aria-hidden>
-      {bars.map((v, i) => {
-        const played = i / bars.length < progress;
-        return (
-          <motion.span
-            key={`${trackId}-${i}`}
-            className={cn(
-              "w-full origin-center rounded-full transition-colors duration-300",
-              played ? "bg-foreground" : "bg-foreground/15 group-hover/seek:bg-foreground/25"
-            )}
-            style={{ height: `${Math.round(v * 100)}%` }}
-            initial={{ scaleY: 0.15 }}
-            animate={{ scaleY: 1 }}
-            transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: i * 0.006 }}
-          />
-        );
-      })}
-    </div>
-  );
-}
+type Status = "off" | "loading" | "on" | "failed";
 
+/**
+ * A turntable for five pieces of game music. The records are Spotify's: pressing play loads its
+ * official player into the tile, and these controls drive it. Until then nothing contacts Spotify.
+ */
 export function MusicTile() {
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const slot = useRef<HTMLDivElement>(null);
+  const controller = useRef<SpotifyController | null>(null);
   const [index, setIndex] = useState(0);
+  const [status, setStatus] = useState<Status>("off");
   const [playing, setPlaying] = useState(false);
-  const [buffering, setBuffering] = useState(false);
-  const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const track = TRACKS[index];
-  const progress = duration ? time / duration : 0;
+  const [clockAt, setClockAt] = useState({ position: 0, duration: 0 });
+  /** The track that should be playing; the player may still be getting there. */
+  const wanted = useRef(0);
+  const gone = useRef(false);
+  const track = tracks[index];
 
-  /** Swap the source synchronously so play() runs inside the user gesture. */
+  useEffect(() => {
+    gone.current = false;
+    return () => {
+      gone.current = true;
+      controller.current?.destroy();
+      controller.current = null;
+    };
+  }, []);
+
+  const uri = (i: number) => `spotify:track:${tracks[i].id}`;
+
   const select = (next: number) => {
-    const target = (next + TRACKS.length) % TRACKS.length;
-    flushSync(() => {
-      setIndex(target);
-      setTime(0);
-      setDuration(0);
-    });
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.currentTime = 0;
-    void audio.play().catch(() => setPlaying(false));
+    const target = (next + tracks.length) % tracks.length;
+    wanted.current = target;
+    setIndex(target);
+    setClockAt({ position: 0, duration: 0 });
+    if (controller.current) {
+      controller.current.loadEntity(uri(target));
+      controller.current.play();
+    } else if (status !== "loading") {
+      void connect();
+    }
+  };
+
+  const connect = async () => {
+    setStatus("loading");
+    try {
+      const api = await loadSpotify();
+      if (gone.current || !slot.current) return;
+      // Spotify replaces the element it's given, so hand it one React doesn't own.
+      const mount = document.createElement("div");
+      slot.current.replaceChildren(mount);
+      api.createController(mount, { uri: uri(wanted.current), width: "100%", height: 80 }, (player) => {
+        if (gone.current) return player.destroy();
+        controller.current = player;
+        player.addListener("ready", () => {
+          setStatus("on");
+          player.play();
+        });
+        player.addListener("playback_update", ({ data }) => {
+          setPlaying(!data.isPaused && !data.isBuffering);
+          setClockAt({ position: data.position / 1000, duration: data.duration / 1000 });
+          // A finished side: put the next one on.
+          if (data.isPaused && data.duration > 0 && data.position >= data.duration - 250) select(wanted.current + 1);
+        });
+      });
+    } catch {
+      setStatus("failed");
+    }
   };
 
   const toggle = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.paused) void audio.play().catch(() => setPlaying(false));
-    else audio.pause();
+    if (!controller.current) {
+      if (status !== "loading") void connect();
+    } else if (playing) controller.current.pause();
+    else controller.current.resume();
   };
 
   return (
     <Tile area="music" order={6} aria-label="Music player" className="p-5 sm:p-6">
-      <div className="flex h-full flex-col gap-6">
+      <div className="flex h-full flex-col gap-5">
         <TileHeader label={playing ? "Now playing" : "On the desk"} aside={<Equalizer active={playing} />} />
 
-        <div className="pt-2">
+        <div className="pt-1">
           <Turntable spinning={playing} />
         </div>
 
@@ -200,31 +187,34 @@ export function MusicTile() {
               <p className="truncate font-serif text-xl leading-tight" aria-live="polite">
                 {track.title}
               </p>
-              <p className="truncate text-sm text-muted-foreground">{track.artist}</p>
+              <p className="truncate text-sm text-muted-foreground">
+                {track.composer} · {track.game}
+              </p>
             </div>
             <p className="shrink-0 text-[0.6875rem] text-muted-foreground numerals">
-              {clock(time)} / {duration ? clock(duration) : buffering ? "…" : "--:--"}
+              {clockAt.duration ? `${clock(clockAt.position)} / ${clock(clockAt.duration)}` : track.length}
             </p>
           </div>
 
-          <div className="group/seek relative rounded-md has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50">
-            <Waveform bars={WAVES[track.id] ?? []} progress={progress} trackId={track.id} />
-            <input
-              type="range"
-              min={0}
-              max={duration || 0}
-              step={0.1}
-              value={Math.min(time, duration || 0)}
-              disabled={!duration}
-              aria-label="Seek"
-              aria-valuetext={`${clock(time)} of ${clock(duration)}`}
-              onChange={(e) => {
-                const value = Number(e.target.value);
-                if (audioRef.current) audioRef.current.currentTime = value;
-                setTime(value);
-              }}
-              className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-default"
-            />
+          {/* Spotify's player needs to stay visible, whole and at least 280px wide. */}
+          <div className="relative -mx-2 h-20">
+            <div ref={slot} className={cn("h-full transition-opacity duration-500 [&_iframe]:block", status !== "on" && "opacity-0")} />
+            {status !== "on" && (
+              <p className="absolute inset-0 grid place-items-center rounded-xl bg-paper-shade px-4 text-center text-xs leading-relaxed text-muted-foreground ring-1 ring-foreground/[0.06]" role="status">
+                {status === "loading" ? (
+                  "Fetching the record from Spotify…"
+                ) : status === "failed" ? (
+                  <span>
+                    Spotify’s player didn’t load.{" "}
+                    <a href={spotifyUrl(track)} target="_blank" rel="noopener noreferrer" className="link-ink text-foreground">
+                      Listen on Spotify
+                    </a>
+                  </span>
+                ) : (
+                  "Press play to load Spotify’s player here."
+                )}
+              </p>
+            )}
           </div>
 
           <div className="flex items-center justify-center gap-2">
@@ -232,7 +222,13 @@ export function MusicTile() {
               <SkipBackIcon />
             </Button>
             <Button size="icon-lg" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="size-12 rounded-full">
-              {playing ? <PauseIcon className="size-5" /> : <PlayIcon className="size-5 translate-x-px" />}
+              {status === "loading" ? (
+                <LoaderCircleIcon className="size-5 animate-spin" />
+              ) : playing ? (
+                <PauseIcon className="size-5" />
+              ) : (
+                <PlayIcon className="size-5 translate-x-px" />
+              )}
             </Button>
             <Button variant="ghost" size="icon-lg" onClick={() => select(index + 1)} aria-label="Next track">
               <SkipForwardIcon />
@@ -241,41 +237,28 @@ export function MusicTile() {
         </div>
 
         <ol className="mt-auto flex flex-col border-t border-rule pt-3" aria-label="Queue">
-          {TRACKS.map((t, i) => (
+          {tracks.map((t, i) => (
             <li key={t.id}>
               <button
                 type="button"
                 onClick={() => select(i)}
                 aria-current={i === index ? "true" : undefined}
                 className={cn(
-                  "flex w-full items-baseline gap-3 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-muted",
+                  "flex w-full items-baseline gap-3 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-muted max-sm:py-2.5",
                   i === index ? "text-foreground" : "text-muted-foreground"
                 )}
               >
-                <span className={cn("w-4 font-serif text-xs italic numerals", i === index && "text-vermilion")}>
-                  {i + 1}
-                </span>
+                <span className={cn("w-4 font-serif text-xs italic numerals", i === index && "text-vermilion")}>{i + 1}</span>
                 <span className="flex-1 truncate">{t.title}</span>
-                <span className="truncate text-xs text-muted-foreground">{t.artist}</span>
+                <span className="text-xs text-muted-foreground numerals">{t.length}</span>
               </button>
             </li>
           ))}
         </ol>
+        <p className="-mt-2 px-2 text-xs text-muted-foreground">
+          Streamed by Spotify, not hosted here. <CreditsButton>Credits</CreditsButton>
+        </p>
       </div>
-
-      <audio
-        ref={audioRef}
-        src={track.url}
-        preload="none"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onWaiting={() => setBuffering(true)}
-        onPlaying={() => setBuffering(false)}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onEnded={() => select(index + 1)}
-        className="hidden"
-      />
     </Tile>
   );
 }

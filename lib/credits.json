@@ -1,0 +1,157 @@
+{
+  "shipped": 204,
+  "libraries": [
+    {
+      "name": "@tabler/icons-react",
+      "version": "3.57.0",
+      "licence": "MIT",
+      "url": "https://github.com/tabler/tabler-icons"
+    },
+    {
+      "name": "class-variance-authority",
+      "version": "0.7.1",
+      "licence": "Apache-2.0",
+      "url": "https://github.com/joe-bell/cva"
+    },
+    {
+      "name": "cmdk",
+      "version": "1.1.1",
+      "licence": "MIT",
+      "url": "https://github.com/pacocoursey/cmdk"
+    },
+    {
+      "name": "cn",
+      "version": "0.5.2",
+      "licence": "MIT",
+      "url": "https://github.com/shadcn-ui/cn"
+    },
+    {
+      "name": "cobe",
+      "version": "2.2.0",
+      "licence": "MIT",
+      "url": "https://github.com/shuding/cobe"
+    },
+    {
+      "name": "embla-carousel-react",
+      "version": "8.6.0",
+      "licence": "MIT",
+      "url": "https://github.com/davidjerleke/embla-carousel"
+    },
+    {
+      "name": "gray-matter",
+      "version": "4.0.3",
+      "licence": "MIT",
+      "url": "https://github.com/jonschlinkert/gray-matter"
+    },
+    {
+      "name": "lucide-react",
+      "version": "1.90.0",
+      "licence": "ISC",
+      "url": "https://github.com/lucide-icons/lucide"
+    },
+    {
+      "name": "motion",
+      "version": "15.0.2",
+      "licence": "MIT",
+      "url": "https://github.com/motiondivision/motion"
+    },
+    {
+      "name": "next",
+      "version": "16.5.1",
+      "licence": "MIT",
+      "url": "https://github.com/vercel/next.js"
+    },
+    {
+      "name": "next-themes",
+      "version": "0.4.6",
+      "licence": "MIT",
+      "url": "https://github.com/pacocoursey/next-themes"
+    },
+    {
+      "name": "radix-ui",
+      "version": "1.8.4",
+      "licence": "MIT",
+      "url": "https://github.com/radix-ui/primitives"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "licence": "MIT",
+      "url": "https://github.com/react/react"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "licence": "MIT",
+      "url": "https://github.com/react/react"
+    },
+    {
+      "name": "react-markdown",
+      "version": "10.1.0",
+      "licence": "MIT",
+      "url": "https://github.com/remarkjs/react-markdown"
+    },
+    {
+      "name": "remark-gfm",
+      "version": "4.0.1",
+      "licence": "MIT",
+      "url": "https://github.com/remarkjs/remark-gfm"
+    }
+  ],
+  "tools": [
+    {
+      "name": "@opennextjs/cloudflare",
+      "version": "1.21.0",
+      "licence": "MIT",
+      "url": "https://github.com/opennextjs/opennextjs-cloudflare"
+    },
+    {
+      "name": "@tailwindcss/postcss",
+      "version": "4.3.5",
+      "licence": "MIT",
+      "url": "https://github.com/tailwindlabs/tailwindcss"
+    },
+    {
+      "name": "eslint",
+      "version": "10.16.0",
+      "licence": "MIT",
+      "url": "https://github.com/eslint/eslint"
+    },
+    {
+      "name": "eslint-config-next",
+      "version": "16.5.1",
+      "licence": "MIT",
+      "url": "https://github.com/vercel/next.js"
+    },
+    {
+      "name": "shadcn",
+      "version": "4.24.1",
+      "licence": "MIT",
+      "url": "https://github.com/shadcn-ui/ui"
+    },
+    {
+      "name": "tailwindcss",
+      "version": "4.3.5",
+      "licence": "MIT",
+      "url": "https://github.com/tailwindlabs/tailwindcss"
+    },
+    {
+      "name": "tw-animate-css",
+      "version": "1.4.0",
+      "licence": "MIT",
+      "url": "https://github.com/Wombosvideo/tw-animate-css"
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.3",
+      "licence": "Apache-2.0",
+      "url": "https://github.com/microsoft/TypeScript"
+    },
+    {
+      "name": "wrangler",
+      "version": "4.173.1",
+      "licence": "MIT OR Apache-2.0",
+      "url": "https://github.com/cloudflare/workers-sdk"
+    }
+  ]
+}

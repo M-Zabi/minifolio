@@ -7,12 +7,14 @@ import {
   CopyIcon,
   CornerDownLeftIcon,
   FileTextIcon,
+  HeartHandshakeIcon,
   MonitorIcon,
   MoonIcon,
   SearchIcon,
   SunIcon,
   TerminalIcon,
 } from "lucide-react";
+import { openCredits } from "@/components/site/credits";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -145,6 +147,10 @@ export function CommandMenu({ projects = [] }: { projects?: { slug: string; titl
               <CommandItem value="resume cv download pdf print" onSelect={() => run(() => router.push("/resume"))}>
                 <FileTextIcon />
                 Open résumé (printable PDF)
+              </CommandItem>
+              <CommandItem value="credits licences licenses libraries fonts music" onSelect={() => run(openCredits)}>
+                <HeartHandshakeIcon />
+                Credits and licences
               </CommandItem>
               <CommandItem value="terminal shell intermini" onSelect={() => run(() => router.push("/intermini"))}>
                 <TerminalIcon />
