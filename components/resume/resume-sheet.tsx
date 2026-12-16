@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { GlobeIcon, MailIcon, MapPinIcon } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
+import { Fold } from "@/components/resume/fold";
 import { emphasizeMetrics } from "@/components/resume/metrics";
 import { brandIcons } from "@/components/site/primitives";
 import { Tricolor } from "@/components/site/tricolor";
@@ -113,35 +114,40 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
         </Section>
 
         <Section id="experience" label="Experience">
-          <ol className="flex flex-col gap-10 print:gap-5">
+          <ol className="-mt-3 -mb-4 flex flex-col divide-y divide-rule print:my-0">
             {resume.work.map((job, i) => (
-              <li key={`${job.company}-${job.start}`} className="break-inside-avoid">
+              <li key={`${job.company}-${job.start}`}>
                 <Reveal delay={i * 0.05}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <h3 className="font-serif text-[1.375rem] leading-tight tracking-tight print:text-[1.1875rem]">
-                      {job.role}
-                      <span className="text-muted-foreground italic"> at </span>
-                      {job.url ? (
-                        <a href={job.url} className="link-ink">
+                  <Fold
+                    title={
+                      <>
+                        <span className="block font-serif text-[1.3125rem] leading-tight tracking-tight print:text-[1.1875rem]">{job.role}</span>
+                        <span className="mt-0.5 block text-sm text-muted-foreground">
                           {job.company}
-                        </a>
-                      ) : (
-                        job.company
+                          <span className="numerals sm:hidden"> · {formatRange(job.start, job.end)}</span>
+                        </span>
+                      </>
+                    }
+                    aside={<span className="text-sm whitespace-nowrap text-muted-foreground numerals max-sm:hidden">{formatRange(job.start, job.end)}</span>}
+                  >
+                    <p className="text-xs text-muted-foreground">
+                      {job.location} · {job.type} · <span className="numerals">{formatDuration(job.start, job.end)}</span>
+                      {job.url && (
+                        <>
+                          {" · "}
+                          <a href={job.url} className="link-ink">
+                            {hostOf(job.url)}
+                          </a>
+                        </>
                       )}
-                    </h3>
-                    <p className="text-sm whitespace-nowrap text-muted-foreground numerals">
-                      {formatRange(job.start, job.end)}
                     </p>
-                  </div>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {job.location} · {job.type} · <span className="numerals">{formatDuration(job.start, job.end)}</span>
-                  </p>
-                  <p className="mt-3 max-w-[64ch] leading-relaxed">{job.summary}</p>
-                  <Bullets items={job.highlights} />
-                  <p className="mt-4 text-xs text-muted-foreground">
-                    <span className="sr-only">Stack: </span>
-                    {job.stack.join("  ·  ")}
-                  </p>
+                    <p className="mt-3 max-w-[64ch] leading-relaxed">{job.summary}</p>
+                    <Bullets items={job.highlights} />
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      <span className="sr-only">Stack: </span>
+                      {job.stack.join("  ·  ")}
+                    </p>
+                  </Fold>
                 </Reveal>
               </li>
             ))}
@@ -199,30 +205,36 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
         </Section>
 
         <Section id="education" label="Education">
-          <ol className="flex flex-col gap-7 print:gap-4">
+          <ol className="-mt-3 -mb-4 flex flex-col divide-y divide-rule print:my-0">
             {resume.education.map((edu) => (
-              <li key={edu.institution} className="break-inside-avoid">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="font-serif text-lg leading-tight">
-                    {edu.area}
-                    <span className="text-muted-foreground italic"> · {edu.studyType}</span>
-                  </h3>
-                  {edu.start && (
-                    <p className="text-sm whitespace-nowrap text-muted-foreground numerals">{formatRange(edu.start, edu.end)}</p>
+              <li key={edu.institution}>
+                <Fold
+                  title={
+                    <>
+                      <span className="block font-serif text-lg leading-tight">
+                        {edu.area}
+                        <span className="text-muted-foreground italic"> · {edu.studyType}</span>
+                      </span>
+                      <span className="mt-0.5 block text-sm text-muted-foreground">
+                        {edu.institution}
+                        {edu.start && <span className="numerals sm:hidden"> · {formatRange(edu.start, edu.end)}</span>}
+                      </span>
+                    </>
+                  }
+                  aside={edu.start && <span className="text-sm whitespace-nowrap text-muted-foreground numerals max-sm:hidden">{formatRange(edu.start, edu.end)}</span>}
+                >
+                  <p className="max-w-[64ch] leading-relaxed text-muted-foreground">{edu.summary}</p>
+                  {edu.highlights && edu.highlights.length > 0 && (
+                    <ul className="mt-2.5 flex flex-col gap-1.5">
+                      {edu.highlights.map((h) => (
+                        <li key={h} className="relative pl-5 leading-relaxed text-pretty text-muted-foreground">
+                          <span aria-hidden className="absolute top-[0.7em] left-0 h-px w-2.5 bg-vermilion" />
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                </div>
-                <p className="mt-0.5 text-sm">{edu.institution}</p>
-                <p className="mt-2 max-w-[64ch] leading-relaxed text-muted-foreground">{edu.summary}</p>
-                {edu.highlights && edu.highlights.length > 0 && (
-                  <ul className="mt-2.5 flex flex-col gap-1.5">
-                    {edu.highlights.map((h) => (
-                      <li key={h} className="relative pl-5 leading-relaxed text-pretty text-muted-foreground">
-                        <span aria-hidden className="absolute top-[0.7em] left-0 h-px w-2.5 bg-vermilion" />
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                </Fold>
               </li>
             ))}
           </ol>
