@@ -3,6 +3,7 @@
  * its contribution calendar. The colours are exact; the calendar doesn't say how many
  * contributions each day had, so nothing here claims to know.
  *
+ * The site shows it undated, by week and weekday. START only lines the squares up with real weekdays.
  * To show a newer year, replace START, TOTAL and WEEKS together.
  */
 

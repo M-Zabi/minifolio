@@ -188,7 +188,7 @@ export default function DeveloperPage() {
           id="commits"
           index={4}
           title="A working year in commits"
-          description="August 2021 to August 2022, from my work GitHub account. It’s company code, so it doesn’t show on my public profile."
+          description="One working year, from my work GitHub account. It’s company code, so it doesn’t show on my public profile."
         />
         <CommitGraph year={commitYear} />
       </section>

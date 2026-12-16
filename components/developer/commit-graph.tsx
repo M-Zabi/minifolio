@@ -1,16 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { motion, useInView } from "motion/react";
 import { CountUp } from "@/components/motion/count-up";
 import { useBooted } from "@/hooks/use-boot";
 import type { CommitDay, CommitYear } from "@/lib/commit-year";
 import { cn } from "@/lib/utils";
 
-const dayFormat = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const shortFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-const monthFormat = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
-const utc = (date: string) => new Date(`${date}T00:00:00Z`);
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+/** The year is shown undated: a square is placed by its week and weekday. */
+const whenOf = (index: number) => `${WEEKDAYS[index % 7]}, week ${Math.floor(index / 7) + 1}`;
 /** The calendar shows how busy a day was, not a count, so the labels don't invent one. */
 const LEVELS = ["No contributions", "A light day", "A steady day", "A busy day", "One of the busiest days"];
 
@@ -41,16 +40,6 @@ export function CommitGraph({ year }: { year: CommitYear }) {
   /** The day under the pointer, and where its square is inside the card. */
   const [hover, setHover] = useState<{ index: number; x: number; y: number } | null>(null);
   const [focus, setFocus] = useState<Span | null>(null);
-
-  const months = useMemo(() => {
-    const labels: { week: number; label: string }[] = [];
-    for (let week = 0; week < weeks; week++) {
-      const first = days[week * 7];
-      const label = monthFormat.format(utc(first.date));
-      if (utc(first.date).getUTCDate() <= 7 && labels.at(-1)?.label !== label) labels.push({ week, label });
-    }
-    return labels;
-  }, [days, weeks]);
 
   // On narrow screens the year scrolls sideways; start at its end.
   useEffect(() => {
@@ -95,7 +84,7 @@ export function CommitGraph({ year }: { year: CommitYear }) {
 
   const facts = [
     { label: "Weekdays with commits", value: `${activeWeekdays} of ${weekdays}`, detail: `${Math.round((activeWeekdays / weekdays) * 100)}% of the working year`, span: null },
-    { label: "Longest run", value: `${longestRun.weekdays} weekdays`, detail: `${shortFormat.format(utc(longestRun.from))} to ${shortFormat.format(utc(longestRun.to))}, no gaps`, span: longestRun },
+    { label: "Longest run", value: `${longestRun.weekdays} weekdays`, detail: `About ${Math.round(longestRun.weekdays / 5)} working weeks, no gaps`, span: longestRun },
     { label: "Weeks with commits", value: `${activeWeeks} of ${weeks}`, detail: "All year round", span: null },
   ];
 
@@ -126,19 +115,11 @@ export function CommitGraph({ year }: { year: CommitYear }) {
       <div
         ref={scroller}
         role="img"
-        aria-label={`Contribution calendar, ${dayFormat.format(utc(days[0].date))} to ${dayFormat.format(utc(days[days.length - 1].date))}: ${total.toLocaleString("en-GB")} contributions, on ${activeWeekdays} of ${weekdays} weekdays.`}
+        aria-label={`Contribution calendar for one working year: ${total.toLocaleString("en-GB")} contributions, on ${activeWeekdays} of ${weekdays} weekdays.`}
         onScroll={onLeave}
         className="-mx-6 -mb-3 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:-mx-8 md:px-8"
       >
         <div className="grid min-w-[46rem] grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2" aria-hidden>
-          <span />
-          <div className="relative h-4 text-[0.6875rem] text-muted-foreground">
-            {months.map(({ week, label }) => (
-              <span key={`${label}-${week}`} className="absolute" style={{ left: `${(week / weeks) * 100}%` }}>
-                {label}
-              </span>
-            ))}
-          </div>
           <div className="grid grid-rows-7 text-[0.6875rem] leading-none text-muted-foreground">
             {["", "Mon", "", "Wed", "", "Fri", ""].map((label, i) => (
               <span key={i} className="flex items-center">
@@ -177,7 +158,7 @@ export function CommitGraph({ year }: { year: CommitYear }) {
           style={{ left: `clamp(7.5rem, ${hover.x}px, calc(100% - 7.5rem))`, top: hover.y - 8 }}
         >
           <span className="font-medium">{LEVELS[day.level]}</span>
-          <span className="opacity-70 numerals"> · {dayFormat.format(utc(day.date))}</span>
+          <span className="opacity-70 numerals"> · {whenOf(hover.index)}</span>
         </p>
       )}
 
