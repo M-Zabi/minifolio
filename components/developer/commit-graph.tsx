@@ -38,7 +38,8 @@ export function CommitGraph({ year }: { year: CommitYear }) {
   const lifted = useRef<number[]>([]);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const inked = useBooted() && inView;
-  const [hover, setHover] = useState<number | null>(null);
+  /** The day under the pointer, and where its square is inside the card. */
+  const [hover, setHover] = useState<{ index: number; x: number; y: number } | null>(null);
   const [focus, setFocus] = useState<Span | null>(null);
 
   const months = useMemo(() => {
@@ -66,7 +67,12 @@ export function CommitGraph({ year }: { year: CommitYear }) {
     const x = ((e.clientX - box.left) / box.width) * weeks - 0.5;
     const y = ((e.clientY - box.top) / box.height) * 7 - 0.5;
     const at = Math.round(x) * 7 + Math.round(y);
-    setHover(Math.round(y) >= 0 && Math.round(y) < 7 && days[at] ? at : null);
+    const square = Math.round(y) >= 0 && Math.round(y) < 7 ? cells.current[at]?.parentElement : null;
+    const card = ref.current?.getBoundingClientRect();
+    if (square && card) {
+      const spot = square.getBoundingClientRect();
+      setHover({ index: at, x: spot.left + spot.width / 2 - card.left, y: spot.top - card.top });
+    } else setHover(null);
     settle();
     if (e.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     for (let week = Math.floor(x - REACH); week <= x + REACH + 1; week++) {
@@ -85,8 +91,7 @@ export function CommitGraph({ year }: { year: CommitYear }) {
     setHover(null);
   };
 
-  const day = hover === null ? null : days[hover];
-  const week = hover === null ? 0 : Math.floor(hover / 7);
+  const day = hover && days[hover.index];
 
   const facts = [
     { label: "Weekdays with commits", value: `${activeWeekdays} of ${weekdays}`, detail: `${Math.round((activeWeekdays / weekdays) * 100)}% of the working year`, span: null },
@@ -95,7 +100,7 @@ export function CommitGraph({ year }: { year: CommitYear }) {
   ];
 
   return (
-    <div ref={ref} className="flex flex-col gap-8 rounded-2xl bg-card p-6 shadow-paper ring-1 ring-foreground/[0.07] md:p-8">
+    <div ref={ref} className="relative flex flex-col gap-8 rounded-2xl bg-card p-6 shadow-paper ring-1 ring-foreground/[0.07] md:p-8">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <p className="flex items-end gap-3">
           <span className="font-serif text-[4rem] leading-[0.82] tracking-tight numerals">
@@ -122,7 +127,8 @@ export function CommitGraph({ year }: { year: CommitYear }) {
         ref={scroller}
         role="img"
         aria-label={`Contribution calendar, ${dayFormat.format(utc(days[0].date))} to ${dayFormat.format(utc(days[days.length - 1].date))}: ${total.toLocaleString("en-GB")} contributions, on ${activeWeekdays} of ${weekdays} weekdays.`}
-        className="-mx-6 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:-mx-8 md:px-8"
+        onScroll={onLeave}
+        className="-mx-6 -mb-3 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:-mx-8 md:px-8"
       >
         <div className="grid min-w-[46rem] grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2" aria-hidden>
           <span />
@@ -154,26 +160,26 @@ export function CommitGraph({ year }: { year: CommitYear }) {
                     ref={(el) => {
                       cells.current[i] = el;
                     }}
-                    className={cn("relative block size-full transition-transform duration-200 ease-out-quart", CELL, INK[d.level], hover === i && "z-10 outline-1 outline-offset-1 outline-foreground/70")}
+                    className={cn("relative block size-full transition-transform duration-200 ease-out-quart", CELL, INK[d.level], hover?.index === i && "z-10 outline-1 outline-offset-1 outline-foreground/70")}
                   />
                 </motion.span>
               ))}
             </div>
-            {day && (
-              <p
-                className="pointer-events-none absolute z-20 -mt-2 -translate-y-full rounded-md bg-foreground px-2.5 py-1.5 text-xs whitespace-nowrap text-background shadow-lift"
-                style={{
-                  top: `${((hover! % 7) / 7) * 100}%`,
-                  ...(week < weeks / 2 ? { left: `${(week / weeks) * 100}%` } : { right: `${(1 - (week + 1) / weeks) * 100}%` }),
-                }}
-              >
-                <span className="font-medium">{LEVELS[day.level]}</span>
-                <span className="opacity-70 numerals"> · {dayFormat.format(utc(day.date))}</span>
-              </p>
-            )}
           </div>
         </div>
       </div>
+
+      {/* Outside the scrolling area, which would cut it off above the top row. */}
+      {hover && day && (
+        <p
+          aria-hidden
+          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-md bg-foreground px-2.5 py-1.5 text-xs whitespace-nowrap text-background shadow-lift"
+          style={{ left: `clamp(7.5rem, ${hover.x}px, calc(100% - 7.5rem))`, top: hover.y - 8 }}
+        >
+          <span className="font-medium">{LEVELS[day.level]}</span>
+          <span className="opacity-70 numerals"> · {dayFormat.format(utc(day.date))}</span>
+        </p>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-rule pt-5 text-xs text-muted-foreground">
         <p>The stronger the red, the busier the day.</p>
