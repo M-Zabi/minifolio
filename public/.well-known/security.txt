@@ -1,0 +1,5 @@
+# Found a security problem on this site? Thank you. Please write before sharing it publicly.
+Contact: mailto:mzabi37.acro@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://zabicode.com/.well-known/security.txt

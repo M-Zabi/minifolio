@@ -17,7 +17,25 @@ const MAX_BODY = 40_000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ID = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}_[a-z0-9-]{1,32}_[0-9a-f]{8}$/;
 
-const fail = (status: number, error: string) => Response.json({ error }, { status });
+const NO_STORE = { "Cache-Control": "no-store" };
+const fail = (status: number, error: string) => Response.json({ error }, { status, headers: NO_STORE });
+
+/**
+ * Only this site's own pages may post. Browsers always say where a request came from; a page
+ * on another site trying to fill the inbox is refused. Scripts that send no Origin still meet
+ * the validation and the rate limit below.
+ */
+function fromThisSite(request: Request) {
+  if (request.headers.get("sec-fetch-site") === "cross-site") return false;
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  try {
+    const from = new URL(origin).host;
+    return from === new URL(request.url).host || from === request.headers.get("host");
+  } catch {
+    return false;
+  }
+}
 
 /** A trimmed string within limits, or null. */
 function text(value: unknown, min: number, max: number) {
@@ -79,7 +97,10 @@ function toEntry(body: Record<string, unknown>, now: Date): { id: string; key: s
 }
 
 export async function POST(request: Request) {
+  if (!fromThisSite(request)) return fail(403, "Send messages from zabicode.com.");
   if (!request.headers.get("content-type")?.startsWith("application/json")) return fail(415, "Send JSON.");
+  // Refuse an oversized body before reading it, when its size is declared.
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return fail(413, "Too long.");
   const raw = await request.text();
   if (raw.length > MAX_BODY) return fail(413, "Too long.");
 
@@ -95,7 +116,7 @@ export async function POST(request: Request) {
   const item = toEntry(body, new Date());
   if (!item) return fail(422, "Invalid message.");
   // A filled-in honeypot is a bot: it gets a normal-looking answer and nothing is stored.
-  if (body.website) return Response.json({ id: item.id }, { status: 201 });
+  if (body.website) return Response.json({ id: item.id }, { status: 201, headers: NO_STORE });
 
   try {
     const { env } = await getCloudflareContext({ async: true });
@@ -110,5 +131,5 @@ export async function POST(request: Request) {
     console.error("Could not store a message:", error);
     return fail(503, "The inbox is unavailable.");
   }
-  return Response.json({ id: item.id }, { status: 201 });
+  return Response.json({ id: item.id }, { status: 201, headers: NO_STORE });
 }

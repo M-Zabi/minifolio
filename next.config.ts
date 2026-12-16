@@ -1,10 +1,44 @@
 import type { NextConfig } from "next";
 
+const dev = process.env.NODE_ENV !== "production";
+
+/**
+ * Where the page may load things from. Everything is first-party except two services, each
+ * loaded only after the visitor asks: TinyAnalytics (after cookie consent) and Spotify's player,
+ * whose loader on open.spotify.com fetches the player script from embed-cdn.spotifycdn.com.
+ * Scripts keep 'unsafe-inline' because Next.js streams its page data in inline scripts, and nonces
+ * would force every page to render per request instead of from the static cache.
+ *
+ * Spotify's player script evaluates strings, so the home page, the only page with the player,
+ * allows eval; every other page doesn't. The two policies never overlap: browsers enforce every
+ * CSP header they get, so a second, looser one could only ever make things stricter.
+ */
+const csp = ({ evalAllowed }: { evalAllowed: boolean }) =>
+  [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${dev || evalAllowed ? " 'unsafe-eval'" : ""} https://dash.tinyanalytics.io https://open.spotify.com https://embed-cdn.spotifycdn.com`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    `connect-src 'self' https://dash.tinyanalytics.io wss://dash.tinyanalytics.io${dev ? " ws: http://localhost:*" : ""}`,
+    "frame-src https://open.spotify.com",
+    "media-src 'self'",
+    "worker-src 'self' blob:",
+    "manifest-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    ...(dev ? [] : ["upgrade-insecure-requests"]),
+  ].join("; ");
+
 const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
 ];
 
 const imageCacheHeader = [
@@ -28,6 +62,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      { source: "/", headers: [{ key: "Content-Security-Policy", value: csp({ evalAllowed: true }) }] },
+      { source: "/:path+", headers: [{ key: "Content-Security-Policy", value: csp({ evalAllowed: false }) }] },
       { source: "/artifacts/:path*", headers: imageCacheHeader },
       { source: "/designer/:path*", headers: imageCacheHeader },
       { source: "/memes/:path*", headers: imageCacheHeader },
