@@ -34,6 +34,14 @@ export interface WorkItem {
   kind: WorkKind;
   /** Any CSS colour: the project's accent on its cover and page. */
   accent: string;
+  /** Text on the accent, when white would be too faint. */
+  onAccent?: string;
+  /** The product's real logo: a square SVG under /public/brands. */
+  logo?: string;
+  /** A cover drawn after the real product, in place of the one for its kind. */
+  scene?: "ledger" | "survey" | "weave";
+  /** Real screens of the product, shown on its page. */
+  shots?: { src: string; alt: string; caption: string; width: number; height: number }[];
   start: number;
   end?: number;
   ongoing?: boolean;

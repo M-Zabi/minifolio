@@ -16,6 +16,9 @@ function validate(file: string, v: Record<string, unknown>): string[] {
     if (typeof v[k] !== "string") problems.push(`${k} must be a string`);
   }
   if (typeof v.start !== "number") problems.push("start must be a year");
+  if (v.logo !== undefined && !/^\/brands\/[\w-]+\.svg$/.test(String(v.logo))) problems.push("logo must be an SVG in /brands");
+  if (v.scene !== undefined && !["ledger", "survey", "weave"].includes(String(v.scene))) problems.push(`unknown scene "${v.scene}"`);
+  if (v.shots !== undefined && !isObjects(v.shots, ["src", "alt", "caption"])) problems.push("shots need src, alt and caption");
   for (const k of ["platforms", "tags", "stack", "brief", "skills"]) if (!isStrings(v[k])) problems.push(`${k} must be a list of strings`);
   if (!isObjects(v.architecture, ["label", "detail"])) problems.push("architecture needs label and detail");
   if (!isObjects(v.decisions, ["title", "body"])) problems.push("decisions need title and body");

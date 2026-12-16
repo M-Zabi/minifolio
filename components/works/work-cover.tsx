@@ -1,15 +1,26 @@
 "use client";
 
-import { useRef, type CSSProperties, type ReactNode } from "react";
+import { useRef, type CSSProperties } from "react";
 import { motion, useInView } from "motion/react";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { RevealImage } from "@/components/motion/reveal-image";
+import { LedgerScene, SurveyScene, WeaveScene } from "@/components/works/brand-scenes";
+import { ACCENT, Bar, Browser, Float, Icon, Mark, ON_ACCENT, Phone, Sparkline, type CoverWork, type SceneProps } from "@/components/works/cover-parts";
 import { cn } from "@/lib/utils";
 import type { WorkItem } from "@/types/content";
 
-export type CoverWork = Pick<WorkItem, "title" | "kind" | "accent" | "screen" | "image">;
+/** Covers drawn after a real product. */
+const BRANDED = { ledger: LedgerScene, survey: SurveyScene, weave: WeaveScene } as const;
 
-type SceneProps = { work: CoverWork; live: boolean; seen: boolean };
+/** Covers drawn for a kind of product. */
+const GENERIC: Record<WorkItem["kind"], (props: SceneProps) => React.ReactNode> = {
+  mobile: MobileScene,
+  web: AppScene,
+  dashboard: DashboardScene,
+  commerce: CommerceScene,
+  sites: SitesScene,
+  system: SystemScene,
+};
 
 /**
  * A drawn cover for a project without screenshots: a small product scene in the project's accent.
@@ -32,14 +43,15 @@ export function WorkCover({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-5% 0px -5% 0px" });
   const seen = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const props: SceneProps = { work, live: inView && !still, seen: seen || still };
+  const Scene = work.scene ? BRANDED[work.scene] : GENERIC[work.kind];
+  const props: SceneProps = { work, live: inView && !still, seen: seen || still, mark };
 
   return (
     <div
       ref={ref}
       aria-hidden
       className={cn("@container relative isolate overflow-hidden bg-paper-shade select-none", className)}
-      style={{ "--accent": work.accent } as CSSProperties}
+      style={{ "--accent": work.accent, "--on-accent": work.onAccent } as CSSProperties}
     >
       <div
         className="absolute inset-0 -z-10"
@@ -56,13 +68,8 @@ export function WorkCover({
           maskImage: "linear-gradient(to bottom, black, transparent 85%)",
         }}
       />
-      {mark && <Mark title={work.title} />}
-      {work.kind === "mobile" && <MobileScene {...props} />}
-      {work.kind === "web" && <AppScene {...props} />}
-      {work.kind === "dashboard" && <DashboardScene {...props} />}
-      {work.kind === "commerce" && <CommerceScene {...props} />}
-      {work.kind === "sites" && <SitesScene {...props} />}
-      {work.kind === "system" && <SystemScene {...props} />}
+      {mark && work.scene !== "ledger" && <Mark work={work} />}
+      <Scene {...props} />
     </div>
   );
 }
@@ -89,106 +96,6 @@ export function WorkVisual({
     return <RevealImage src={work.image} alt="" sizes={sizes} priority={priority} className={className} imgClassName={imgClassName} />;
   }
   return <WorkCover work={work} className={className} still={still} mark={mark} />;
-}
-
-/* ---------------------------------------------------------------------------
- * Shared parts
- * ------------------------------------------------------------------------- */
-
-const ACCENT = "bg-[var(--accent)]";
-const ON_ACCENT = "text-[oklch(0.99_0_0)]";
-
-function Mark({ title }: { title: string }) {
-  return (
-    <div className="absolute top-[5%] left-[4%] z-10 flex items-center gap-[1cqw]">
-      <span className={cn("grid size-[4.4cqw] place-items-center rounded-[1.2cqw] font-serif text-[2.4cqw] italic shadow-sm", ACCENT, ON_ACCENT)}>
-        {title.charAt(0)}
-      </span>
-      <span className="text-[1.6cqw] font-medium tracking-tight">{title}</span>
-    </div>
-  );
-}
-
-/** Drifts gently while on screen; still otherwise (and under reduced motion, via MotionConfig). */
-function Float({
-  live,
-  delay = 0,
-  className,
-  style,
-  children,
-}: {
-  live: boolean;
-  delay?: number;
-  className?: string;
-  style?: CSSProperties;
-  children: ReactNode;
-}) {
-  return (
-    <motion.div
-      className={className}
-      style={style}
-      animate={live ? { y: ["0%", "-2.5%", "0%"] } : { y: "0%" }}
-      transition={live ? { duration: 7, repeat: Infinity, ease: "easeInOut", delay } : { duration: 0.8, ease: EASE_OUT_EXPO }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function Bar({ w, className }: { w: string; className?: string }) {
-  return <span className={cn("block h-[0.9cqw] rounded-full bg-foreground/12", className)} style={{ width: w }} />;
-}
-
-function Phone({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn("aspect-[9/19] rounded-[3.6cqw] bg-[oklch(0.17_0_0)] p-[0.6cqw] shadow-[0_2.4cqw_5cqw_-2cqw_oklch(0_0_0/0.45)]", className)}>
-      <div className="relative flex h-full flex-col gap-[1.2cqw] overflow-hidden rounded-[3.1cqw] bg-card px-[1.6cqw] pt-[1.4cqw] pb-[1cqw]">
-        <div className="flex items-center justify-between text-[1.05cqw] font-medium numerals">
-          <span>9:41</span>
-          <span className="h-[1.4cqw] w-[6cqw] rounded-full bg-[oklch(0.17_0_0)]" />
-          <span className="flex gap-[0.3cqw]">
-            <span className="size-[0.7cqw] rounded-full bg-foreground/70" />
-            <span className="size-[0.7cqw] rounded-full bg-foreground/40" />
-          </span>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function Browser({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
-  return (
-    <div className={cn("flex flex-col overflow-hidden rounded-[1.6cqw] bg-card shadow-[0_2.4cqw_6cqw_-2.5cqw_oklch(0_0_0/0.4)] ring-1 ring-foreground/10", className)}>
-      <div className="flex items-center gap-[0.6cqw] border-b border-foreground/8 bg-paper-shade/70 px-[1.4cqw] py-[1cqw]">
-        <span className="size-[0.9cqw] rounded-full bg-[oklch(0.7_0.17_25)]" />
-        <span className="size-[0.9cqw] rounded-full bg-[oklch(0.8_0.15_85)]" />
-        <span className="size-[0.9cqw] rounded-full bg-[oklch(0.72_0.16_145)]" />
-        <span className="mx-auto rounded-full bg-foreground/6 px-[3cqw] py-[0.35cqw] text-[1cqw] text-muted-foreground">{title}</span>
-      </div>
-      {children}
-    </div>
-  );
-}
-
-function Sparkline({ seen, className, area = false }: { seen: boolean; className?: string; area?: boolean }) {
-  const d = "M0 30 C 12 26, 18 12, 30 16 S 48 28, 58 18 S 78 4, 100 8";
-  return (
-    <svg viewBox="0 0 100 34" preserveAspectRatio="none" className={className}>
-      {area && <path d={`${d} L100 34 L0 34 Z`} fill="currentColor" opacity={0.14} />}
-      <motion.path
-        d={d}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: seen ? 1 : 0 }}
-        transition={{ duration: 1.6, ease: EASE_OUT_EXPO, delay: 0.2 }}
-      />
-    </svg>
-  );
 }
 
 /* ---------------------------------------------------------------------------
@@ -244,9 +151,7 @@ function MobileScene({ work, live, seen }: SceneProps) {
       </Float>
       <Float live={live} delay={0.6} className="absolute top-[60%] left-[5%] w-[23cqw]">
         <div className="flex items-center gap-[1cqw] rounded-[1.6cqw] bg-card/95 p-[1.2cqw] shadow-[0_1.6cqw_4cqw_-1.6cqw_oklch(0_0_0/0.35)] ring-1 ring-foreground/8 backdrop-blur">
-          <span className={cn("grid size-[3cqw] shrink-0 place-items-center rounded-[0.9cqw] font-serif text-[1.5cqw] italic", ACCENT, ON_ACCENT)}>
-            {work.title.charAt(0)}
-          </span>
+          <Icon work={work} className="size-[3cqw]" monogram="rounded-[0.9cqw] text-[1.5cqw]" />
           <span className="flex min-w-0 flex-col gap-[0.3cqw]">
             <span className="truncate text-[1.15cqw] font-medium">{items[1] ?? heading}</span>
             <span className="text-[0.95cqw] text-muted-foreground">now</span>

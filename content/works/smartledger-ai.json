@@ -1,11 +1,13 @@
 {
   "slug": "smartledger-ai",
   "order": 1,
-  "title": "Smartledger.AI",
+  "title": "SmartLedger.AI",
   "description": "AI-native accounting and compliance for firms in India: bank feeds in, categorised books and reports out.",
   "category": "Fintech · AI accounting",
   "kind": "dashboard",
-  "accent": "oklch(0.56 0.15 255)",
+  "accent": "#fd752d",
+  "logo": "/brands/smartledger-ai.svg",
+  "scene": "ledger",
   "start": 2025,
   "end": 2026,
   "ongoing": true,
@@ -30,16 +32,16 @@
     "terraform"
   ],
   "screen": {
-    "heading": "Review queue",
-    "metric": "92%",
+    "heading": "Total bank balance",
+    "metric": "₹20,000.00",
     "items": [
-      "Office supplies",
-      "Travel",
-      "GST input"
+      "Dashboard",
+      "SmartAuditor",
+      "SmartUploads"
     ]
   },
   "brief": [
-    "Accountants spend a surprising share of their week on work a machine should do: reading bank statements, categorising transactions and chasing the same documents every month. Smartledger.AI takes that work on, so firms can spend their time on judgement and clients.",
+    "Accountants spend a surprising share of their week on work a machine should do: reading bank statements, categorising transactions and chasing the same documents every month. SmartLedger.AI takes that work on, so firms can spend their time on judgement and clients.",
     "I worked across the platform: statement ingestion, the AI categorisation that learns from each firm’s corrections, the review queues accountants work from, and the AWS infrastructure under it all."
   ],
   "architecture": [

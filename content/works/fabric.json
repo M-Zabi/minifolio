@@ -5,7 +5,10 @@
   "description": "A shared design system and component library, so every product looks, behaves and scales the same way.",
   "category": "Platform · Design system",
   "kind": "system",
-  "accent": "oklch(0.45 0.03 260)",
+  "accent": "#00aeef",
+  "onAccent": "#231f20",
+  "logo": "/brands/fabric.svg",
+  "scene": "weave",
   "start": 2022,
   "end": 2023,
   "company": "Progton Software",
@@ -30,12 +33,12 @@
     "actions"
   ],
   "screen": {
-    "heading": "Tokens",
+    "heading": "Design tokens",
     "metric": "Aa",
     "items": [
       "Primary",
-      "Surface",
-      "Accent"
+      "Dark",
+      "Outline"
     ]
   },
   "brief": [
