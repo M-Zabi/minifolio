@@ -2,7 +2,7 @@
 
 import { useId, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { cn } from "@/lib/utils";
+import { cn, round2 } from "@/lib/utils";
 
 /**
  * The Eye of Horus (wedjat) in polished gold with lapis enamel: an original drawing of the
@@ -118,10 +118,10 @@ export function HorusEye({ className, show }: { className?: string; show: boolea
             return (
               <line
                 key={i}
-                x1={IRIS.cx + Math.cos(a) * 7.5}
-                y1={IRIS.cy + Math.sin(a) * 7.5}
-                x2={IRIS.cx + Math.cos(a) * (IRIS.r - 1.5)}
-                y2={IRIS.cy + Math.sin(a) * (IRIS.r - 1.5)}
+                x1={round2(IRIS.cx + Math.cos(a) * 7.5)}
+                y1={round2(IRIS.cy + Math.sin(a) * 7.5)}
+                x2={round2(IRIS.cx + Math.cos(a) * (IRIS.r - 1.5))}
+                y2={round2(IRIS.cy + Math.sin(a) * (IRIS.r - 1.5))}
                 stroke="#9cc0ff"
                 strokeWidth={0.45}
                 opacity={0.28}

@@ -35,7 +35,7 @@ import { Tricolor } from "@/components/site/tricolor";
 import { useBooted } from "@/hooks/use-boot";
 import { useNow } from "@/hooks/use-client";
 import { site, socialLinks } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { cn, round2 } from "@/lib/utils";
 
 const MotionCard = motion.create(Card);
 
@@ -196,10 +196,10 @@ function Avatar({ level, xp, show }: { level: number; xp: number | null; show: b
           return (
             <line
               key={i}
-              x1={50 + (RING - 4.5) * Math.cos(a)}
-              y1={50 + (RING - 4.5) * Math.sin(a)}
-              x2={50 + (RING - 3) * Math.cos(a)}
-              y2={50 + (RING - 3) * Math.sin(a)}
+              x1={round2(50 + (RING - 4.5) * Math.cos(a))}
+              y1={round2(50 + (RING - 4.5) * Math.sin(a))}
+              x2={round2(50 + (RING - 3) * Math.cos(a))}
+              y2={round2(50 + (RING - 3) * Math.sin(a))}
               stroke="oklch(1 0 0 / 0.22)"
               strokeWidth="0.8"
               strokeLinecap="round"

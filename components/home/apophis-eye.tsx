@@ -4,7 +4,7 @@ import { useId, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { BANDS, IRIS as BASE_IRIS, SCLERA, TEAR, TEAR_TIP, type Band } from "@/components/home/horus-eye";
 import { add, frameAt, mul, ribbon, rot, smoothClosed, smoothOpen, type P } from "@/lib/svg-geometry";
-import { cn } from "@/lib/utils";
+import { cn, round2 } from "@/lib/utils";
 
 /**
  * The dark-mode emblem: the wedjat eye in obsidian and molten ember, with Apophis, the serpent
@@ -176,10 +176,10 @@ export function ApophisEye({ className, show }: { className?: string; show: bool
           return (
             <line
               key={i}
-              x1={IRIS.cx + Math.cos(a) * 5}
-              y1={IRIS.cy + Math.sin(a) * 5}
-              x2={IRIS.cx + Math.cos(a) * (IRIS.r - 1)}
-              y2={IRIS.cy + Math.sin(a) * (IRIS.r - 1)}
+              x1={round2(IRIS.cx + Math.cos(a) * 5)}
+              y1={round2(IRIS.cy + Math.sin(a) * 5)}
+              x2={round2(IRIS.cx + Math.cos(a) * (IRIS.r - 1))}
+              y2={round2(IRIS.cy + Math.sin(a) * (IRIS.r - 1))}
               stroke="#8a2408"
               strokeWidth={0.35}
               opacity={0.22}
