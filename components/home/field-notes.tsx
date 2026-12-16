@@ -67,7 +67,7 @@ export function FieldNotes() {
               alt={plate.alt}
               width={plate.width}
               height={plate.height}
-              quality={90}
+              quality={85}
               sizes="(min-width: 1024px) 24rem, 50vw"
               className="h-auto w-full scale-[1.01] object-cover transition-transform duration-[1.4s] ease-out-expo group-hover/photo:scale-[1.045]"
             />

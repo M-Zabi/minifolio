@@ -171,7 +171,7 @@ export default async function EssayPage({ params }: Params) {
                         src={post.relic}
                         alt={post.relicAlt ?? post.title}
                         fill
-                        quality={90}
+                        quality={85}
                         sizes="15rem"
                         className="object-cover"
                       />

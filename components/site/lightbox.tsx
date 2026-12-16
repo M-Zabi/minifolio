@@ -295,7 +295,9 @@ function Viewer({ items, index, onIndexChange, origin }: { items: LightboxItem[]
         <div aria-hidden className="pointer-events-none fixed size-px overflow-hidden opacity-0">
           {[index - 1, index + 1].map((i) => {
             const n = items[(i + items.length) % items.length];
-            return n && n !== item ? <Image key={i} src={n.src} alt="" width={n.width} height={n.height} sizes="90vw" loading="eager" /> : null;
+            return n && n !== item ? (
+              <Image key={i} src={n.src} alt="" width={n.width} height={n.height} quality={85} sizes={`${Math.ceil(frame.fw)}px`} loading="eager" />
+            ) : null;
           })}
         </div>
 
@@ -722,9 +724,9 @@ function Slide({ item, frame, dir, zoomed, reduce, flight, apiRef, onZoom, onSwi
                   alt={item.alt}
                   fill
                   draggable={false}
-                  quality={90}
-                  sizes={`${Math.ceil(frame.fw * 2)}px`}
-                  priority
+                  quality={85}
+                  sizes={`${Math.ceil(frame.fw)}px`}
+                  preload
                   onLoad={() => setLoaded(true)}
                   className={cn("object-contain transition-opacity duration-500", loaded ? "opacity-100" : "opacity-0")}
                 />

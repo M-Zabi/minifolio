@@ -64,7 +64,7 @@ export function PhotoStack() {
               src={artifact.src}
               alt={artifact.alt}
               fill
-              quality={90}
+              quality={85}
               sizes="17rem"
               className="object-cover"
               preload={i === STACK.length - 1}

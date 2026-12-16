@@ -24,7 +24,7 @@ export function SeriesTiles({ posts, current }: { posts: SeriesPost[]; current?:
                     src={p.cover}
                     alt={p.coverAlt ?? p.title}
                     fill
-                    quality={90}
+                    quality={85}
                     sizes="(min-width: 768px) 24rem, 100vw"
                     className="object-cover transition-transform duration-700 ease-out-expo group-hover/tile:scale-[1.045]"
                   />

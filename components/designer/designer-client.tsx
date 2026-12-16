@@ -27,16 +27,16 @@ import { cn } from "@/lib/utils";
 
 const MOSAIC = [
   [
-    { seed: "des-poster", h: "h-64 md:h-80" },
-    { seed: "des-type", h: "h-44 md:h-56" },
+    { src: "/designer/specimen.webp", h: "h-64 md:h-80" },
+    { src: "/designer/components.webp", h: "h-44 md:h-56" },
   ],
   [
-    { seed: "des-app", h: "h-48 md:h-60" },
-    { seed: "des-brand", h: "h-64 md:h-80" },
+    { src: "/designer/dashboard.webp", h: "h-48 md:h-60" },
+    { src: "/designer/editorial.webp", h: "h-64 md:h-80" },
   ],
   [
-    { seed: "des-motion", h: "h-56 md:h-72" },
-    { seed: "des-icons", h: "h-48 md:h-56" },
+    { src: "/designer/motion.webp", h: "h-56 md:h-72" },
+    { src: "/designer/spot.webp", h: "h-48 md:h-56" },
   ],
 ];
 
@@ -55,18 +55,19 @@ export function ParallaxMosaic() {
         <motion.div key={c} style={{ y: ys[c] }} className={cn("flex flex-col gap-3 md:gap-5", c === 1 && "pt-12")}>
           {column.map((img, i) => (
             <motion.div
-              key={img.seed}
-              className={cn("relative overflow-hidden rounded-2xl shadow-paper", img.h)}
+              key={img.src}
+              className={cn("relative overflow-hidden rounded-2xl shadow-paper ring-1 ring-foreground/[0.06]", img.h)}
               initial={{ opacity: 0, scale: 0.94 }}
               animate={booted ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 1.1, ease: EASE_OUT_EXPO, delay: 0.25 + (c * 2 + i) * 0.07 }}
             >
               <RevealImage
-                src={`https://picsum.photos/seed/${img.seed}/700/900`}
+                src={img.src}
                 alt=""
                 curtain={false}
                 priority={c === 0 && i === 0}
-                sizes="(min-width: 768px) 28rem, 33vw"
+                quality={75}
+                sizes="(min-width: 768px) 24rem, 33vw"
                 className="absolute inset-0"
               />
             </motion.div>
@@ -206,18 +207,83 @@ type Item = {
   year: number;
   feature?: boolean;
   blurb: string;
+  alt: string;
 };
 
 const ITEMS: Item[] = [
-  { id: "dashboard", title: "Operations dashboard", category: "ui", year: 2026, feature: true, blurb: "A dense, calm control room for a logistics CRM: tables that scan, alerts that rank, keyboard-first." },
-  { id: "brand", title: "Brand system", category: "type", year: 2025, blurb: "Identity, type pairing and a token set that ships to web, mobile and print from one source." },
-  { id: "icons", title: "Line icon set", category: "illustration", year: 2024, blurb: "Sixty icons on a 24 px grid with optical corrections for small sizes." },
-  { id: "landing", title: "Product landing page", category: "ui", year: 2025, blurb: "Narrative scroll for a developer tool, with motion that explains the product instead of decorating it." },
-  { id: "specimen", title: "Type specimen", category: "type", year: 2023, blurb: "A printable specimen exploring a variable serif across weights and optical sizes." },
-  { id: "spot", title: "Spot illustrations", category: "illustration", year: 2023, blurb: "Empty states and onboarding scenes in a single-line style." },
-  { id: "components", title: "Component library", category: "ui", year: 2024, blurb: "Sixty-plus accessible components with documented states, built in Figma and React in lockstep." },
-  { id: "motion", title: "Motion studies", category: "ui", year: 2026, blurb: "Easing, choreography and reduced-motion fallbacks for a mobile banking app." },
-  { id: "editorial", title: "Editorial layouts", category: "type", year: 2024, blurb: "Grids and rhythm for a long-form publication, from print to responsive web." },
+  {
+    id: "dashboard",
+    title: "Operations dashboard",
+    category: "ui",
+    year: 2026,
+    feature: true,
+    blurb: "A dense, calm control room for a logistics CRM: tables that scan, alerts that rank, keyboard-first.",
+    alt: "Matte-obsidian tablet resting on warm stone paper beside a brass pen, displaying a Swiss-grid logistics operations control room UI with proportional gauges and a vermilion alert pill",
+  },
+  {
+    id: "brand",
+    title: "Brand system",
+    category: "type",
+    year: 2025,
+    blurb: "Identity, type pairing and a token set that ships to web, mobile and print from one source.",
+    alt: "Overhead flat-lay of embossed monogram letterpress stationery, fanned warm-cream to obsidian and vermilion colour swatches, a black cloth pocket notebook, and a brushed steel ruler",
+  },
+  {
+    id: "icons",
+    title: "Line icon set",
+    category: "illustration",
+    year: 2024,
+    blurb: "Sixty icons on a 24 px grid with optical corrections for small sizes.",
+    alt: "Macro view of a cream engineering graph-paper drafting sheet showing six geometric UI line icons constructed inside 24-unit keyline circles with vermilion alignment ticks beside a technical pen and brass dividers",
+  },
+  {
+    id: "landing",
+    title: "Product landing page",
+    category: "ui",
+    year: 2025,
+    blurb: "Narrative scroll for a developer tool, with motion that explains the product instead of decorating it.",
+    alt: "Matte-black laptop angled on pale limestone in window light, displaying a calm warm-paper developer-tool editorial homepage with serif display typography, structural line art, and a vermilion CTA pill",
+  },
+  {
+    id: "specimen",
+    title: "Type specimen",
+    category: "type",
+    year: 2023,
+    blurb: "A printable specimen exploring a variable serif across weights and optical sizes.",
+    alt: "Open fine-press variable-serif type specimen booklet on warm cotton paper featuring a sculptural black serif Aa with vermilion metric guides alongside weight stripes and numerals",
+  },
+  {
+    id: "spot",
+    title: "Spot illustrations",
+    category: "illustration",
+    year: 2023,
+    blurb: "Empty states and onboarding scenes in a single-line style.",
+    alt: "Archival flat-lay on textured cream rag paper showing four single-line obsidian-ink spot illustrations of a compass, hourglass, paper boat, and coffee cup each accented with a single vermilion dot",
+  },
+  {
+    id: "components",
+    title: "Component library",
+    category: "ui",
+    year: 2024,
+    blurb: "Sixty-plus accessible components with documented states, built in Figma and React in lockstep.",
+    alt: "Modular UI design-system specimen board on warm alabaster paper displaying tabs, toggles with one vermilion active state, inputs, checkboxes, elevation steps, and spacing scales on an 8pt grid",
+  },
+  {
+    id: "motion",
+    title: "Motion studies",
+    category: "ui",
+    year: 2026,
+    blurb: "Easing, choreography and reduced-motion fallbacks for a mobile banking app.",
+    alt: "Dark-ink charcoal studio study plotting a luminous vermilion cubic-bezier ease-out curve across warm-ivory hairlines with stepped translucent card silhouettes and brass timing ticks",
+  },
+  {
+    id: "editorial",
+    title: "Editorial layouts",
+    category: "type",
+    year: 2024,
+    blurb: "Grids and rhythm for a long-form publication, from print to responsive web.",
+    alt: "Open printed monograph book spread on warm sandstone illustrating a 12-column baseline grid, drop-cap serif layout, hand-drawn vermilion underline, and Van de Graaf page proportion canon",
+  },
 ];
 
 type Sort = "newest" | "oldest" | "az";
@@ -227,7 +293,7 @@ const SORTS: { id: Sort; label: string }[] = [
   { id: "az", label: "A to Z" },
 ];
 
-const imageFor = (id: string, w = 1000, h = 800) => `https://picsum.photos/seed/dz-${id}/${w}/${h}`;
+const imageFor = (id: string) => `/designer/${id}.webp`;
 const labelFor = (id: string) => CATEGORIES.find((c) => c.id === id)?.label ?? id;
 
 export function DesignGallery() {
@@ -248,10 +314,10 @@ export function DesignGallery() {
   const photos = useMemo<LightboxItem[]>(
     () =>
       items.map((item) => ({
-        src: imageFor(item.id, 1600, 1280),
-        alt: item.title,
-        width: 1600,
-        height: 1280,
+        src: imageFor(item.id),
+        alt: item.alt,
+        width: 1280,
+        height: 960,
         title: item.title,
         caption: item.blurb,
         meta: [
@@ -362,17 +428,22 @@ export function DesignGallery() {
                       aria-label={`Open ${item.title}`}
                       className="group/item relative block size-full overflow-hidden rounded-2xl text-left shadow-paper outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
                     >
-                      <div className="absolute inset-0 overflow-hidden rounded-2xl bg-muted">
+                      <div className="absolute inset-0 overflow-hidden rounded-2xl bg-muted ring-1 ring-foreground/[0.06]">
                         <RevealImage
                           src={imageFor(item.id)}
-                          alt=""
+                          alt={item.alt}
                           curtain={false}
-                          sizes="(min-width: 1024px) 36rem, (min-width: 640px) 50vw, 100vw"
+                          quality={85}
+                          sizes={
+                            item.feature && category === "all" && !q
+                              ? "(min-width: 1024px) 48rem, 100vw"
+                              : "(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+                          }
                           className="absolute inset-0"
                           imgClassName="group-hover/item:scale-[1.05] duration-[1.2s]"
                         />
                       </div>
-                      <span className="absolute inset-0 bg-[linear-gradient(to_top,oklch(0.14_0_0/0.78),transparent_55%)]" />
+                      <span className="absolute inset-0 bg-[linear-gradient(to_top,oklch(0.11_0_0/0.82)_0%,oklch(0.11_0_0/0.35)_36%,transparent_64%)]" />
                       <span className="absolute top-4 right-4 translate-y-1 rounded-full bg-[oklch(1_0_0/0.16)] px-3 py-1 text-xs text-[oklch(0.97_0_0)] opacity-0 backdrop-blur-md transition-all duration-500 ease-out-expo group-hover/item:translate-y-0 group-hover/item:opacity-100">
                         View
                       </span>

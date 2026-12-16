@@ -39,7 +39,7 @@ function Epigraph() {
             alt={codex.alt}
             fill
             preload
-            quality={90}
+            quality={85}
             sizes="(min-width: 1024px) 24rem, 100vw"
             className="object-cover transition-transform duration-700 ease-out-expo group-hover/tile:scale-[1.04]"
           />
@@ -154,7 +154,7 @@ export default function WritingPage() {
                   src={archiveHall.src}
                   alt={archiveHall.alt}
                   fill
-                  quality={90}
+                  quality={85}
                   sizes="18rem"
                   className="object-cover"
                 />

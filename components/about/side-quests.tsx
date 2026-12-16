@@ -107,7 +107,7 @@ export function SideQuests() {
                     src={relic.src}
                     alt={relic.alt}
                     fill
-                    quality={90}
+                    quality={85}
                     sizes="(min-width: 1280px) 18rem, (min-width: 640px) 45vw, 90vw"
                     className="object-cover transition-transform duration-700 ease-out-expo group-hover/tile:scale-[1.05]"
                   />

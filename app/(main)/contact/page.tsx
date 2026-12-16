@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { EmailTile, NextSteps, SocialTiles } from "@/components/contact/channels";
 import { ContactFormLoader } from "@/components/contact/contact-form-loader";
@@ -8,6 +9,7 @@ import { FactGrid } from "@/components/site/fact-grid";
 import { LocalTime } from "@/components/site/islands";
 import { PageHeader } from "@/components/site/page-header";
 import { Container, SectionHeading } from "@/components/site/primitives";
+import { getArtifact } from "@/lib/artifacts";
 import { contact } from "@/lib/contact";
 import { buildPageMetadata, contactFaqJsonLd, recruiterKeywords, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -20,6 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ContactPage() {
+  const messenger = getArtifact("relic-messengers-desk");
   return (
     <Container>
       <script
@@ -63,10 +66,36 @@ export default function ContactPage() {
       </div>
 
       <section aria-labelledby="before" className="mt-24 grid gap-10 md:mt-32 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)] lg:gap-16">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="before" index={2} title="Before you write" />
           <Reveal className="max-w-[40ch] text-muted-foreground">
             The questions people usually ask first. If yours isn’t here, it belongs in the letter.
+          </Reveal>
+          <Reveal delay={0.15} className="hidden lg:block">
+            <figure className="overflow-hidden rounded-2xl bg-ink-surface shadow-paper ring-1 ring-foreground/[0.08] dark:ring-white/[0.08]">
+              <div className="relative aspect-[4/4.6] w-full bg-[#060607]">
+                <Image
+                  src={messenger.src}
+                  alt={messenger.alt}
+                  fill
+                  quality={85}
+                  sizes="26rem"
+                  className="object-cover"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(95%_95%_at_50%_45%,transparent_55%,oklch(0.06_0_0/0.6)_100%)]"
+                />
+              </div>
+              <figcaption className="flex flex-col gap-1 border-t border-white/10 px-4 py-3 text-ink-surface-foreground">
+                <span className="text-[0.625rem] font-medium tracking-[0.16em] text-vermilion uppercase">
+                  {messenger.plate} · {messenger.title}
+                </span>
+                <span className="font-serif text-xs italic text-[oklch(0.92_0_0/0.72)]">
+                  {messenger.note}
+                </span>
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
         <Tile className="p-2 sm:p-3">

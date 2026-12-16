@@ -16,8 +16,8 @@ export interface ArtifactItem {
 }
 
 /**
- * Curated archive of 25 ancient syncretic artifacts, monoliths, subterranean caverns
- * and ruined sanctuaries stored under /public/artifacts for About, Writing and future essays.
+ * Curated archive of 27 ancient syncretic artifacts, monoliths, subterranean caverns
+ * and ruined sanctuaries stored under /public/artifacts for About, Developer, Contact and Writing.
  */
 export const artifacts: readonly ArtifactItem[] = [
   {
@@ -344,6 +344,32 @@ export const artifacts: readonly ArtifactItem[] = [
     provenance: "Bog-iron dragon pillars · Scalloped lotus bronze · Golden sand",
     note: "Smoked crystal cradled between forged iron serpents, measuring each finite hour in desert ochre.",
     alt: "Isolated ancient sand-chronometer hourglass framed by hammered iron dragon-serpent pillars, scalloped bronze lotus caps, winged solar waist band with cinnabar traces, and trickling golden sand on an obsidian void",
+  },
+  {
+    id: "monolith-clockwork-foundry",
+    src: "/artifacts/monolith-clockwork-foundry.jpg",
+    plate: "Plate XXVI",
+    title: "The Clockwork Foundry",
+    category: "monolith",
+    orientation: "landscape",
+    width: 1344,
+    height: 756,
+    provenance: "Sandstone viaduct · Volcanic basalt piers · Interlocking bronze gears",
+    note: "Colossal gearwheels and concentric conduit rings turning steadily across canyon waters—every layer coupled end to end.",
+    alt: "Vast ancient engineering sanctuary carved into a misty volcanic canyon at golden dusk with sandstone aqueduct arches, dark basalt piers, colossal interlocking patinated-bronze gearwheels, cascading waterfalls, crimson foliage, and a hooded architect inspecting a glowing brass compass",
+  },
+  {
+    id: "relic-messengers-desk",
+    src: "/artifacts/relic-messengers-desk.jpg",
+    plate: "Plate XXVII",
+    title: "The Messenger’s Seal",
+    category: "relic",
+    orientation: "portrait",
+    width: 864,
+    height: 1152,
+    provenance: "Deckle-edge parchment · Vermilion wax · Brass dip pen · Basalt slab",
+    note: "A letter folded and sealed in red wax beside compass and inkwell—correspondence answered by the same hand that builds.",
+    alt: "Chiaroscuro overhead still-life on dark volcanic basalt stone showing a folded deckle-edge cream parchment letter sealed with glossy vermilion red wax stamped with a compass star, beside a tarnished bronze dip pen, blackened iron inkwell, architectural scroll, and brass pocket compass",
   },
 ] as const;
 

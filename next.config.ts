@@ -7,16 +7,16 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+const imageCacheHeader = [
+  { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 90],
-    remotePatterns: [
-      { protocol: "https", hostname: "picsum.photos", pathname: "/**" },
-      { protocol: "https", hostname: "fastly.picsum.photos", pathname: "/**" },
-      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
-    ],
+    qualities: [75, 85],
+    minimumCacheTTL: 2678400,
   },
   // Case studies became the project pages under /works.
   async redirects() {
@@ -26,7 +26,12 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/artifacts/:path*", headers: imageCacheHeader },
+      { source: "/designer/:path*", headers: imageCacheHeader },
+      { source: "/memes/:path*", headers: imageCacheHeader },
+    ];
   },
 };
 

@@ -18,7 +18,7 @@ export type Meme =
   | { format: "fine"; text: string }
   | { format: "feature"; thing: string }
   | { format: "dialog"; lines: { who: string; says: string }[] }
-  | { format: "image"; src: string; alt: string; credit?: string };
+  | { format: "image"; src: string; alt: string; width: number; height: number; credit?: string };
 
 export const memes: Meme[] = [
   { format: "approve", no: "Reading the error message", yes: "Pasting it into a search bar and hoping" },
@@ -116,5 +116,30 @@ export const memes: Meme[] = [
       { who: "Ops", says: "Great. Then we’ll ship your machine." },
       { who: "Docker", says: "Say no more." },
     ],
+  },
+
+  {
+    format: "image",
+    src: "/memes/meme-404-cartographer.webp",
+    width: 1200,
+    height: 900,
+    alt: "Editorial comic: Me: Checking where that link went — a bearded software engineer holding coffee and an unrolled parchment map with a jagged hole through the center stamped 404 in red",
+    credit: "Original editorial illustration · 404 archive",
+  },
+  {
+    format: "image",
+    src: "/memes/meme-friday-deploy.webp",
+    width: 1200,
+    height: 900,
+    alt: "Editorial comic: Friday 5:59 PM deploy (tests green, rollback ready) — a calm engineer sipping steaming coffee beside a brass clock at 5:59 looking out at a viaduct bridge lit with green signal lanterns",
+    credit: "Original editorial illustration · CI/CD field notes",
+  },
+  {
+    format: "image",
+    src: "/memes/meme-fullstack-yes.webp",
+    width: 1280,
+    height: 720,
+    alt: "Editorial comic: Recruiter: Are you frontend or backend? Me: Yes — a bearded engineer crossing a sandstone viaduct carrying stacked trunks labelled Mobile Apps, CRM & APIs, AWS + Terraform, CI/CD, and AI Agents",
+    credit: "Original editorial illustration · Full-stack spectrum",
   },
 ];

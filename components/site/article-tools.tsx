@@ -66,7 +66,7 @@ export function CurtainImage({
             alt={alt}
             fill
             preload={preload}
-            quality={90}
+            quality={85}
             sizes="(min-width: 1152px) 72rem, 100vw"
             className="object-cover"
           />

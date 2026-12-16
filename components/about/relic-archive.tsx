@@ -86,7 +86,7 @@ export function RelicArchive() {
                   src={current.src}
                   alt={current.alt}
                   fill
-                  quality={90}
+                  quality={85}
                   sizes="(min-width: 1024px) 52rem, 100vw"
                   className={cn(current.orientation === "portrait" ? "object-contain p-3 sm:p-6" : "object-cover")}
                 />

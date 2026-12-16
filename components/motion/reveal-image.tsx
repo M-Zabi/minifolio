@@ -14,6 +14,8 @@ type RevealImageProps = {
   className?: string;
   imgClassName?: string;
   priority?: boolean;
+  /** Image quality passed to next/image (must be listed in next.config.ts images.qualities). */
+  quality?: number;
   /** Curtain-reveal when scrolled into view. */
   curtain?: boolean;
   delay?: number;
@@ -30,6 +32,7 @@ export function RevealImage({
   className,
   imgClassName,
   priority = false,
+  quality = 85,
   curtain = true,
   delay = 0,
 }: RevealImageProps) {
@@ -58,7 +61,7 @@ export function RevealImage({
         fill
         sizes={sizes}
         preload={priority}
-        quality={90}
+        quality={quality}
         onLoad={() => setLoaded(true)}
         className={cn(
           "object-cover transition-[opacity,scale] duration-[1.2s] ease-out-expo",

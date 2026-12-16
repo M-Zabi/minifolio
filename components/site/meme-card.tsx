@@ -325,9 +325,17 @@ function MemeBody({ meme }: { meme: Meme }) {
       );
     case "image":
       return (
-        <div className="flex flex-col gap-2">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-paper-shade">
-            <Image src={meme.src} alt={meme.alt} fill sizes="40rem" className="object-contain" />
+        <div className="flex flex-col gap-2.5">
+          <div className="relative overflow-hidden rounded-xl bg-paper-shade ring-1 ring-foreground/[0.08]">
+            <Image
+              src={meme.src}
+              alt={meme.alt}
+              width={meme.width}
+              height={meme.height}
+              quality={85}
+              sizes="(min-width: 1024px) 44rem, 100vw"
+              className="h-auto w-full object-cover"
+            />
           </div>
           {meme.credit && <p className="text-xs text-muted-foreground">{meme.credit}</p>}
         </div>
