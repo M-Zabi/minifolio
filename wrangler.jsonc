@@ -20,6 +20,21 @@
     // next/image optimisation through Cloudflare Images.
     "binding": "IMAGES"
   },
+  "kv_namespaces": [
+    {
+      // The contact inbox. With no id, the first deploy creates "minifolio-messages"
+      // and later deploys keep using it. Read it in the dashboard under Storage & databases > KV.
+      "binding": "MESSAGES"
+    }
+  ],
+  "ratelimits": [
+    {
+      // At most 6 messages a minute from one address.
+      "name": "MESSAGE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 6, "period": 60 }
+    }
+  ],
   "observability": {
     "enabled": true
   }
