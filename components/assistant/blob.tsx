@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
-import { FRAGMENT, VERTEX } from "@/components/assistant/blob-shader";
+import { FRAGMENT } from "@/components/assistant/blob-shader";
 import { cn } from "@/lib/utils";
+import { createProgram, isReady, releaseContext } from "@/lib/webgl";
 
 export type Mood = "idle" | "listening" | "thinking" | "talking" | "happy";
 
@@ -34,22 +35,6 @@ const UNIFORMS = ["uRes", "uTime", "uLook", "uEnergy", "uOrbit", "uHeat", "uLid"
 
 const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
 
-function createProgram(gl: WebGL2RenderingContext) {
-  const program = gl.createProgram();
-  const shaders = ([
-    [gl.VERTEX_SHADER, VERTEX],
-    [gl.FRAGMENT_SHADER, FRAGMENT],
-  ] as const).map(([type, source]) => {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-    return shader;
-  });
-  gl.linkProgram(program);
-  return { program, shaders };
-}
-
 /**
  * Blot, the assistant's mascot: half cat, half ink blot. Decorative: it never carries information that isn't also in text.
  * Until the shader is ready (or if WebGL 2 is missing) a flat ink drawing stands in.
@@ -78,8 +63,7 @@ export function Blob({ mood = "idle", small = false, className }: { mood?: Mood;
     if (!gl) return;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const parallel = gl.getExtension("KHR_parallel_shader_compile");
-    const { program, shaders } = createProgram(gl);
+    const program = createProgram(gl, FRAGMENT);
     const at: Partial<Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>> = {};
 
     const pose: Pose = { ...POSES[moodRef.current] };
@@ -210,11 +194,12 @@ export function Blob({ mood = "idle", small = false, className }: { mood?: Mood;
     // Let the driver compile in the background where it can, so opening the sheet stays smooth.
     let poll = 0;
     const whenLinked = () => {
-      if (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+      const linked = isReady(gl, program);
+      if (linked === null) {
         poll = window.setTimeout(whenLinked, 40);
         return;
       }
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return; // the ink drawing stays
+      if (!linked) return; // the ink drawing stays
       gl.useProgram(program);
       for (const name of UNIFORMS) at[name] = gl.getUniformLocation(program, name);
       ready = true;
@@ -263,11 +248,9 @@ export function Blob({ mood = "idle", small = false, className }: { mood?: Mood;
       host.removeEventListener("pointerdown", onPoke);
       document.removeEventListener("visibilitychange", sync);
       canvas.removeEventListener("webglcontextlost", onLost);
-      shaders.forEach((shader) => gl.deleteShader(shader));
       gl.deleteProgram(program);
       delete host.dataset.live;
-      // Browsers allow only a handful of live WebGL contexts, so hand this one back once it's really gone.
-      window.setTimeout(() => !canvas.isConnected && gl.getExtension("WEBGL_lose_context")?.loseContext(), 0);
+      releaseContext(gl, canvas);
     };
   }, [small]);
 
