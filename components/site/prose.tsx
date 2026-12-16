@@ -38,6 +38,12 @@ export function Prose({ content, dropCap = false, className }: { content: string
           },
           h1: ({ children }) => <h2 id={slugify(textOf(children))}>{children}</h2>,
           h2: ({ children }) => <h2 id={slugify(textOf(children))}>{children}</h2>,
+          // Wide tables scroll inside their own frame instead of the page.
+          table: ({ children }) => (
+            <div className="prose-table" role="region" aria-label="Table" tabIndex={0}>
+              <table>{children}</table>
+            </div>
+          ),
         }}
       >
         {content}
