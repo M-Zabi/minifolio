@@ -8,6 +8,7 @@ import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { openContactSheet } from "@/components/contact/contact-sheet";
 import { PaperSheet, SheetItem } from "@/components/site/paper-sheet";
 import { WorkVisual } from "@/components/works/work-cover";
+import { WorkName } from "@/components/works/work-logo";
 import { stackItems } from "@/lib/stack";
 import type { WorkItem } from "@/types/content";
 
@@ -28,7 +29,7 @@ export function ProjectSheet({ works, index, onIndexChange }: ProjectSheetProps)
       onOpenChange={(o) => !o && onIndexChange(null)}
       size="lg"
       eyebrow={work ? `Project ${String((index ?? 0) + 1).padStart(2, "0")} of ${String(works.length).padStart(2, "0")}` : ""}
-      title={work?.title ?? ""}
+      title={work ? <WorkName work={work} /> : ""}
       description={work?.description}
       footer={
         work && (

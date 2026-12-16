@@ -13,6 +13,7 @@ import { Container, SectionHeading } from "@/components/site/primitives";
 import { TechChip, TechSheetProvider } from "@/components/stack/tech-sheet";
 import { ArchitectureFlow, CareRegister, LessonTiles, SkillsUnlocked } from "@/components/works/project-parts";
 import { WorkVisual } from "@/components/works/work-cover";
+import { WorkLogo, WorkName } from "@/components/works/work-logo";
 import { buildPageMetadata, serializeJsonLd, workDetailJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getWork, getWorks, worksByTech } from "@/lib/works";
@@ -96,7 +97,7 @@ export default async function WorkPage({ params }: Params) {
         <header className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
           <div className="flex flex-col gap-6">
             <Reveal immediate y={8} className="flex items-center gap-3">
-              <span aria-hidden className="size-2 rounded-full" style={{ background: work.accent }} />
+              {work.logo ? <WorkLogo work={work} className="mr-1 size-14 md:size-16" /> : <span aria-hidden className="size-2 rounded-full" style={{ background: work.accent }} />}
               <span className="eyebrow">{work.category}</span>
               <span aria-hidden className="hairline max-w-24" />
             </Reveal>
@@ -231,7 +232,9 @@ export default async function WorkPage({ params }: Params) {
                 <ArrowLeftIcon className="size-3.5 transition-transform duration-300 ease-out-expo group-hover/prev:-translate-x-0.5" />
                 Previous project
               </span>
-              <span className="font-serif text-title text-balance transition-colors group-hover/prev:text-vermilion">{prev.title}</span>
+              <span className="font-serif text-title text-balance transition-colors group-hover/prev:text-vermilion">
+                <WorkName work={prev} />
+              </span>
             </Link>
           </Tile>
           <Tile className="p-0">
@@ -241,7 +244,9 @@ export default async function WorkPage({ params }: Params) {
                   Next project
                   <ArrowRightIcon className="size-3.5 transition-transform duration-300 ease-out-expo group-hover/next:translate-x-0.5" />
                 </span>
-                <span className="font-serif text-title text-balance transition-colors group-hover/next:text-vermilion">{next.title}</span>
+                <span className="font-serif text-title text-balance transition-colors group-hover/next:text-vermilion">
+                  <WorkName work={next} />
+                </span>
                 <span className="text-sm text-pretty text-muted-foreground">{next.description}</span>
               </span>
               <WorkVisual work={next} still mark={false} sizes="24rem" className="aspect-[16/10] rounded-xl transition-transform duration-700 ease-out-expo group-hover/next:scale-[1.01]" />

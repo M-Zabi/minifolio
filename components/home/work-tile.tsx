@@ -9,6 +9,7 @@ import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { SheetLink, useHomeSheets } from "@/components/home/home-sheets";
 import { Tile } from "@/components/home/tile";
 import { WorkVisual } from "@/components/works/work-cover";
+import { WorkName } from "@/components/works/work-logo";
 import { cn } from "@/lib/utils";
 import type { WorkItem } from "@/types/content";
 
@@ -163,7 +164,7 @@ export function WorkTile({ works }: { works: WorkItem[] }) {
                 view={project}
                 className="group/title inline-flex w-fit items-baseline gap-2 font-serif text-[clamp(2rem,1.3rem+1.9vw,3.25rem)] leading-none tracking-[-0.02em]"
               >
-                {current.title}
+                <WorkName work={current} />
                 <ArrowUpRightIcon className="size-6 opacity-50 transition-all duration-300 ease-out-expo group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 group-hover/title:text-vermilion group-hover/title:opacity-100" />
               </SheetLink>
               <p className={cn("max-w-[52ch] text-sm leading-relaxed", onInk)}>{current.description}</p>

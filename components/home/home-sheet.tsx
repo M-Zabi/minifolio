@@ -13,6 +13,7 @@ import { TechBody } from "@/components/stack/tech-sheet";
 import { Button } from "@/components/ui/button";
 import { ProjectBody } from "@/components/works/project-sheet";
 import { WorkVisual } from "@/components/works/work-cover";
+import { WorkName } from "@/components/works/work-logo";
 import { formatDate, formatDuration, formatRange, pad, toRoman } from "@/lib/format";
 import { CAREER_START, resume, yearsOfExperience } from "@/lib/resume";
 import { stackGroups, stackItems } from "@/lib/stack";
@@ -52,7 +53,9 @@ function Works({ data, nav }: { data: SheetData; nav: SheetNav }) {
                 <span className="text-xs text-muted-foreground numerals">
                   <span className="font-serif text-vermilion italic">{pad(i + 1)}</span> · {work.year}
                 </span>
-                <span className="font-serif text-xl leading-tight sm:text-2xl">{work.title}</span>
+                <span className="font-serif text-xl leading-tight sm:text-2xl">
+                  <WorkName work={work} />
+                </span>
                 <span className="line-clamp-2 text-sm text-muted-foreground max-sm:text-[0.8125rem] max-sm:leading-snug">{work.description}</span>
               </span>
               <ChevronRightIcon className={CHEVRON} aria-hidden />
@@ -249,7 +252,7 @@ function frameOf(view: View, data: SheetData, nav: SheetNav): Frame | null {
       return {
         name: work.title,
         eyebrow: `Project ${pad(index + 1)} of ${pad(data.works.length)}`,
-        title: work.title,
+        title: <WorkName work={work} />,
         body: <ProjectBody work={work} onTech={(id) => nav.open({ kind: "tech", id })} />,
         actions: (
           <>

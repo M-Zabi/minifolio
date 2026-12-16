@@ -5,6 +5,7 @@ import { Marquee } from "@/components/motion/marquee";
 import { SplitText } from "@/components/motion/split-text";
 import { Tile, TileHeader } from "@/components/home/tile";
 import { WorkVisual } from "@/components/works/work-cover";
+import { WorkLogo } from "@/components/works/work-logo";
 import type { WorkItem } from "@/types/content";
 
 /** The lead project, set like a magazine opener: image left, typeset caption right. */
@@ -24,6 +25,7 @@ export function FeaturedWork({ work }: { work: WorkItem }) {
         <div className="flex flex-col justify-between gap-10 p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col gap-5">
             <TileHeader label="Featured project" folio={1} />
+            <WorkLogo work={work} className="size-14 self-start sm:size-16" />
             <p className="text-sm text-muted-foreground numerals">
               {work.category} · {work.year} · {work.role}
             </p>

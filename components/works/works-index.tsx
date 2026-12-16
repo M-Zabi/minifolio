@@ -8,6 +8,7 @@ import { ArrowUpRightIcon, EyeIcon } from "lucide-react";
 import { EASE_OUT_EXPO, fadeUp, RevealGroup } from "@/components/motion/reveal";
 import { ProjectSheet } from "@/components/works/project-sheet";
 import { WorkVisual } from "@/components/works/work-cover";
+import { WorkName } from "@/components/works/work-logo";
 import { useMounted } from "@/hooks/use-client";
 import { cn } from "@/lib/utils";
 import type { WorkItem } from "@/types/content";
@@ -86,7 +87,7 @@ export function WorksIndex({ works }: { works: WorkItem[] }) {
             const stretched = "after:absolute after:inset-0 after:content-['']";
             const title = (
               <span className="flex items-baseline gap-3">
-                {work.title}
+                <WorkName work={work} />
                 <ArrowUpRightIcon className="size-6 shrink-0 -translate-x-2 text-vermilion opacity-0 transition-all duration-500 ease-out-expo group-hover/row:translate-x-0 group-hover/row:opacity-100" />
               </span>
             );

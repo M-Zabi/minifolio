@@ -28,6 +28,14 @@ export interface OgCardProps {
   tags?: string[];
   accent?: string;
   dark?: boolean;
+  /** A square SVG in /brands, set above the title. */
+  logo?: string;
+}
+
+/** An SVG as a data URI, which is the only way the card renderer takes one. */
+async function loadLogo(logo: string) {
+  const svg = await readFile(path.join(process.cwd(), "public", "brands", path.basename(logo)));
+  return `data:image/svg+xml;base64,${svg.toString("base64")}`;
 }
 
 /**
@@ -43,7 +51,9 @@ export async function renderOgCard({
   tags = [],
   accent = "#c84b31",
   dark = false,
+  logo,
 }: OgCardProps) {
+  const mark = logo && (await loadLogo(logo));
   const { regular, bold } = await loadFonts();
 
   const bg = dark ? "#141312" : "#f7f4ee";
@@ -114,6 +124,8 @@ export async function renderOgCard({
 
         {/* Main headline block */}
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 980 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- drawn into a PNG, not a page */}
+          {mark && <img src={mark} width={92} height={92} />}
           <div
             style={{
               fontSize: title.length > 42 ? 52 : 66,

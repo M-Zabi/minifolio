@@ -28,6 +28,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     subtitle: work.description,
     badge: `${work.year} · ${work.status}`,
     tags: work.tags,
+    logo: work.logo,
     stats: [
       { label: "Role", value: work.role },
       { label: "Platforms", value: work.platforms.slice(0, 3).join(" · ") },
