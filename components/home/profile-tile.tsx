@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   animate,
   motion,
@@ -28,6 +27,8 @@ import {
 import { Card } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
+import { GlyphWall } from "@/components/home/glyph-wall";
+import { SheetLink } from "@/components/home/home-sheets";
 import { BrandMark } from "@/components/site/brand-mark";
 import { brandIcons } from "@/components/site/primitives";
 import { Tricolor } from "@/components/site/tricolor";
@@ -457,6 +458,7 @@ export function ProfileTile({ level, careerStart, projects, tools, log }: Profil
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const booted = useBooted();
+  const [hovered, setHovered] = useState(false);
   const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
   const show = booted && inView;
   const now = useNow(60_000);
@@ -488,7 +490,7 @@ export function ProfileTile({ level, careerStart, projects, tools, log }: Profil
   ];
 
   return (
-    <div ref={ref} style={{ gridArea: "profile" }} onPointerMove={onMove} className="group/player relative">
+    <div ref={ref} style={{ gridArea: "profile" }} onPointerEnter={() => setHovered(true)} onPointerMove={onMove} className="group/player relative">
       <MotionCard
         role="region"
         aria-label="Player profile"
@@ -522,6 +524,9 @@ export function ProfileTile({ level, careerStart, projects, tools, log }: Profil
           className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover/player:opacity-100"
           style={{ background: light }}
         />
+        <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-1000 ease-out-expo group-hover/player:opacity-100">
+          {hovered && <GlyphWall script="starship" tone="ink" />}
+        </span>
 
         <motion.div
           className="relative flex h-full flex-col justify-between gap-4 p-5 sm:p-6"
@@ -690,13 +695,14 @@ export function ProfileTile({ level, careerStart, projects, tools, log }: Profil
                 );
               })}
             </ul>
-            <Link
+            <SheetLink
               href="/resume"
+              view={{ kind: "resume" }}
               className="group/cv inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.965_0_0)] px-3.5 py-1.5 text-xs font-medium text-[oklch(0.15_0_0)] transition-[transform,background-color] duration-300 ease-out-expo outline-none hover:-translate-y-0.5 hover:bg-white focus-visible:ring-2 focus-visible:ring-[oklch(0.86_0.11_82/0.8)]"
             >
               Résumé
               <ArrowUpRightIcon className="size-3.5 transition-transform duration-300 ease-out-expo group-hover/cv:translate-x-px group-hover/cv:-translate-y-px" />
-            </Link>
+            </SheetLink>
           </motion.div>
         </motion.div>
       </MotionCard>

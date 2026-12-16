@@ -1,14 +1,12 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowUpRightIcon, BracesIcon, EyeIcon, PrinterIcon } from "lucide-react";
+import { BracesIcon, EyeIcon, PrinterIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
-import { PaperSheet, SheetItem } from "@/components/site/paper-sheet";
 import { StatusDot } from "@/components/site/primitives";
+import { SheetLink, TileSheetLink, useHomeSheets } from "@/components/home/home-sheets";
 import { Tile, TileHeader } from "@/components/home/tile";
 import { cn } from "@/lib/utils";
 
@@ -32,10 +30,11 @@ export function CareerTile({
   years: number;
   education?: string;
 }) {
+  const sheets = useHomeSheets();
   return (
-    <Tile area="career" order={5} aria-label="Career" className="p-5 sm:p-6">
+    <Tile area="career" order={5} glyphs="binary" onOpen={() => sheets?.open({ kind: "career" })} aria-label="Career" className="p-5 sm:p-6">
       <div className="flex h-full flex-col gap-6">
-        <TileHeader label="Career" href="/resume#experience" hrefLabel="Experience in the résumé" />
+        <TileHeader label="Career" aside={<TileSheetLink href="/developer" view={{ kind: "career" }} aria-label="Open the career timeline" />} />
 
         <div className="flex items-end gap-3 border-b border-rule pb-5">
           <p className="font-serif text-[3.5rem] leading-[0.85] tracking-tight numerals">
@@ -140,21 +139,19 @@ export function ResumeTile({
   name,
   updated,
   pages,
-  preview,
 }: {
   name: string;
   updated: string;
   pages: number;
-  /** The real résumé sheet, rendered on the server and slid out in a sheet. */
-  preview?: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
+  const sheets = useHomeSheets();
+  const open = () => sheets?.open({ kind: "resume" });
   return (
-    <Tile area="resume" order={7} aria-label="Résumé" className="p-5 sm:p-6">
+    <Tile area="resume" order={7} glyphs="cuneiform" onOpen={open} aria-label="Résumé" className="p-5 sm:p-6">
       <div className="group/resume flex h-full items-stretch gap-6">
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={open}
           aria-label="Preview the résumé"
           className="relative w-24 shrink-0 cursor-zoom-in rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:w-28 2xl:w-32"
         >
@@ -178,15 +175,17 @@ export function ResumeTile({
             </p>
           </div>
           <div className="flex items-center gap-1.5">
-            <Button onClick={() => setOpen(true)}>
-              <EyeIcon data-icon="inline-start" />
-              Preview
+            <Button asChild>
+              <SheetLink href="/resume" view={{ kind: "resume" }}>
+                <EyeIcon data-icon="inline-start" />
+                Preview
+              </SheetLink>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/resume?print=1">
+              <a href="/resume?print=1" target="_blank" rel="noopener">
                 <PrinterIcon data-icon="inline-start" />
                 PDF
-              </Link>
+              </a>
             </Button>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -201,43 +200,6 @@ export function ResumeTile({
           </div>
         </div>
       </div>
-
-      <PaperSheet
-        open={open}
-        onOpenChange={setOpen}
-        size="xl"
-        eyebrow={`Résumé · updated ${updated}`}
-        title={
-          <>
-            {name}
-            <span className="text-vermilion">.</span> <span className="text-muted-foreground italic">on paper</span>
-          </>
-        }
-        description={`${pages} pages, typeset for A4 and US Letter.`}
-        footer={
-          <>
-            <Link href="/resume" onClick={() => setOpen(false)} className="link-ink inline-flex items-center gap-1 text-sm">
-              Open the full page
-              <ArrowUpRightIcon className="size-3.5" />
-            </Link>
-            <div className="flex items-center gap-1.5">
-              <Button asChild variant="ghost" size="icon" aria-label="JSON Resume">
-                <a href="/resume.json">
-                  <BracesIcon />
-                </a>
-              </Button>
-              <Button asChild>
-                <Link href="/resume?print=1" onClick={() => setOpen(false)}>
-                  <PrinterIcon data-icon="inline-start" />
-                  Download PDF
-                </Link>
-              </Button>
-            </div>
-          </>
-        }
-      >
-        <SheetItem className="rounded-xl bg-paper-shade p-3 sm:p-6">{preview}</SheetItem>
-      </PaperSheet>
     </Tile>
   );
 }

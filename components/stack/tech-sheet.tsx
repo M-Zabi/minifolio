@@ -80,7 +80,7 @@ export function TechSheetProvider({ children, builtWith }: { children: ReactNode
   );
 }
 
-function TechBody({ entry, onPick }: { entry: TechEntry; onPick: (id: string) => void }) {
+export function TechBody({ entry, onPick }: { entry: TechEntry; onPick: (id: string) => void }) {
   const { Icon, note } = entry;
   const kin = entry.group.items.filter((i) => i.id !== entry.id);
 

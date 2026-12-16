@@ -8,6 +8,7 @@ import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { openContactSheet } from "@/components/contact/contact-sheet";
 import { PaperSheet, SheetItem } from "@/components/site/paper-sheet";
 import { WorkVisual } from "@/components/works/work-cover";
+import { stackItems } from "@/lib/stack";
 import type { WorkItem } from "@/types/content";
 
 type ProjectSheetProps = {
@@ -64,55 +65,110 @@ export function ProjectSheet({ works, index, onIndexChange }: ProjectSheetProps)
     >
       {work && (
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={work.slug}
-            variants={{
-              hidden: { opacity: 0, x: 24 },
-              show: {
-                opacity: 1,
-                x: 0,
-                transition: { duration: 0.45, ease: EASE_OUT_EXPO, staggerChildren: 0.06, delayChildren: 0.05 },
-              },
-            }}
-            initial="hidden"
-            animate="show"
-            exit={{ opacity: 0, x: -24, transition: { duration: 0.25 } }}
-            className="flex flex-col gap-8"
-          >
-            <SheetItem>
-              <WorkVisual work={work} sizes="(min-width: 640px) 40rem, 100vw" className="aspect-[16/10] rounded-xl" />
-            </SheetItem>
-            <SheetItem>
-              <dl className="grid grid-cols-3 gap-4 border-y border-rule py-4 text-sm">
-                <div className="flex flex-col gap-1">
-                  <dt className="text-xs text-muted-foreground">Year</dt>
-                  <dd className="font-serif text-xl numerals">{work.year}</dd>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <dt className="text-xs text-muted-foreground">Role</dt>
-                  <dd>{work.role}</dd>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <dt className="text-xs text-muted-foreground">Built at</dt>
-                  <dd>{work.company}</dd>
-                </div>
-              </dl>
-            </SheetItem>
-            <SheetItem className="flex flex-col gap-3">
-              <p className="eyebrow">{work.category}</p>
-              <p className="max-w-[52ch] font-serif text-[1.375rem] leading-[1.5]">{work.description}</p>
-              <p className="max-w-[56ch] text-pretty text-muted-foreground">{work.outcome}</p>
-            </SheetItem>
-            <SheetItem className="flex flex-wrap gap-1.5">
-              {work.tags.map((t) => (
-                <span key={t} className="rounded-full bg-paper-shade px-3 py-1 text-xs text-muted-foreground ring-1 ring-foreground/[0.06]">
-                  {t}
-                </span>
-              ))}
-            </SheetItem>
-          </motion.div>
+          <ProjectBody key={work.slug} work={work} />
         </AnimatePresence>
       )}
     </PaperSheet>
+  );
+}
+
+/** A project in a sheet. With `onTech` it tells the longer story, and its stack opens tool by tool. */
+export function ProjectBody({ work, onTech }: { work: WorkItem; onTech?: (id: string) => void }) {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, x: 24 },
+        show: {
+          opacity: 1,
+          x: 0,
+          transition: { duration: 0.45, ease: EASE_OUT_EXPO, staggerChildren: 0.06, delayChildren: 0.05 },
+        },
+      }}
+      initial="hidden"
+      animate="show"
+      exit={{ opacity: 0, x: -24, transition: { duration: 0.25 } }}
+      className="flex flex-col gap-8"
+    >
+      <SheetItem>
+        <WorkVisual work={work} sizes="(min-width: 640px) 40rem, 100vw" className="aspect-[16/10] rounded-xl" />
+      </SheetItem>
+      <SheetItem>
+        <dl className="grid grid-cols-3 gap-4 border-y border-rule py-4 text-sm">
+          <div className="flex flex-col gap-1">
+            <dt className="text-xs text-muted-foreground">Year</dt>
+            <dd className="font-serif text-xl numerals">{work.year}</dd>
+          </div>
+          <div className="flex flex-col gap-1">
+            <dt className="text-xs text-muted-foreground">Role</dt>
+            <dd>{work.role}</dd>
+          </div>
+          <div className="flex flex-col gap-1">
+            <dt className="text-xs text-muted-foreground">Built at</dt>
+            <dd>{work.company}</dd>
+          </div>
+        </dl>
+      </SheetItem>
+      <SheetItem className="flex flex-col gap-3">
+        <p className="eyebrow">{work.category}</p>
+        <p className="max-w-[52ch] font-serif text-[1.375rem] leading-[1.5]">{work.description}</p>
+        <p className="max-w-[56ch] text-pretty text-muted-foreground">{work.outcome}</p>
+      </SheetItem>
+      <SheetItem className="flex flex-wrap gap-1.5">
+        {work.tags.map((t) => (
+          <span key={t} className="rounded-full bg-paper-shade px-3 py-1 text-xs text-muted-foreground ring-1 ring-foreground/[0.06]">
+            {t}
+          </span>
+        ))}
+      </SheetItem>
+      {onTech && (
+        <>
+          <SheetItem className="flex flex-col gap-4">
+            <p className="eyebrow">The brief</p>
+            <ul className="flex flex-col gap-2.5">
+              {work.brief.map((line) => (
+                <li key={line} className="relative pl-5 leading-relaxed text-pretty">
+                  <span aria-hidden className="absolute top-[0.8em] left-0 h-px w-2.5 bg-vermilion" />
+                  {line}
+                </li>
+              ))}
+            </ul>
+          </SheetItem>
+          <SheetItem className="flex flex-col gap-1">
+            <p className="eyebrow mb-3">Decisions that mattered</p>
+            {work.decisions.map((decision, i) => (
+              <div key={decision.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-1 border-t border-rule py-4">
+                <span className="pt-0.5 font-serif text-sm text-vermilion italic numerals">{String(i + 1).padStart(2, "0")}</span>
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-serif text-lg leading-snug">{decision.title}</h3>
+                  <p className="max-w-[56ch] text-pretty text-muted-foreground">{decision.body}</p>
+                </div>
+              </div>
+            ))}
+          </SheetItem>
+          <SheetItem className="flex flex-col gap-3">
+            <p className="eyebrow">Built with</p>
+            <ul className="flex flex-wrap gap-2">
+              {work.stack.map((id) => {
+                const tool = stackItems.find((item) => item.id === id);
+                return (
+                  tool && (
+                    <li key={id}>
+                      <button
+                        type="button"
+                        onClick={() => onTech(id)}
+                        className="inline-flex h-10 items-center gap-2 rounded-full bg-paper-shade pr-4 pl-3 text-sm ring-1 ring-foreground/[0.06] transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:h-9"
+                      >
+                        <tool.Icon className="size-4 text-muted-foreground" stroke={1.5} aria-hidden />
+                        {tool.label}
+                      </button>
+                    </li>
+                  )
+                );
+              })}
+            </ul>
+          </SheetItem>
+        </>
+      )}
+    </motion.div>
   );
 }

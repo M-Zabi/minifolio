@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRightIcon, ArrowUpRightIcon, TerminalIcon } from "lucide-react";
+import { ContactLink, openContactSheet } from "@/components/contact/contact-sheet";
 import { Button } from "@/components/ui/button";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import { Marquee } from "@/components/motion/marquee";
@@ -11,6 +12,7 @@ import { openCommandMenu } from "@/components/site/command-menu";
 import { CopyEmailButton, LocalTime } from "@/components/site/islands";
 import { brandIcons, StatusDot } from "@/components/site/primitives";
 import { themeOptions } from "@/components/site/theme-toggle";
+import { SheetLink, TileSheetLink, useHomeSheets } from "@/components/home/home-sheets";
 import { Tile, TileHeader } from "@/components/home/tile";
 import { useIsMac, useMounted } from "@/hooks/use-client";
 import { useThemeTransition } from "@/hooks/use-theme-transition";
@@ -26,7 +28,7 @@ import type { BlogPost } from "@/types/content";
 
 function StackChip({ item }: { item: StackItem }) {
   return (
-    <span className="group/chip inline-flex h-9 items-center gap-2 rounded-full bg-paper-shade pr-3.5 pl-2.5 text-[0.8125rem] whitespace-nowrap text-muted-foreground ring-1 ring-foreground/[0.06] transition-colors duration-300 hover:text-foreground">
+    <span data-tech={item.id} className="group/chip inline-flex h-9 items-center gap-2 rounded-full bg-paper-shade pr-3.5 pl-2.5 text-[0.8125rem] whitespace-nowrap text-muted-foreground ring-1 ring-foreground/[0.06] transition-colors duration-300 hover:text-foreground">
       <item.Icon className="size-[1.05rem] transition-colors duration-300 group-hover/chip:text-vermilion" stroke={1.5} aria-hidden />
       {item.label}
     </span>
@@ -34,13 +36,25 @@ function StackChip({ item }: { item: StackItem }) {
 }
 
 export function StackTile() {
+  const sheets = useHomeSheets();
   const third = Math.ceil(stackItems.length / 3);
   const rows = [stackItems.slice(0, third), stackItems.slice(third, third * 2), stackItems.slice(third * 2)];
 
   return (
-    <Tile area="stack" order={8} aria-label="Tech stack" className="justify-between gap-5 py-5 sm:py-6">
+    <Tile
+      area="stack"
+      order={8}
+      glyphs="aztec"
+      // Catch a tool as it scrolls by to open that one; anywhere else opens them all.
+      onOpen={(e) => {
+        const id = (e.target as Element).closest<HTMLElement>("[data-tech]")?.dataset.tech;
+        sheets?.open(id ? { kind: "tech", id } : { kind: "stack" });
+      }}
+      aria-label="Tech stack"
+      className="justify-between gap-5 py-5 sm:py-6"
+    >
       <div className="flex flex-col gap-3 px-5 sm:px-6">
-        <TileHeader label="Stack" href="/developer#stack" hrefLabel="See the full stack" />
+        <TileHeader label="Stack" aside={<TileSheetLink href="/developer#stack" view={{ kind: "stack" }} aria-label="Open the toolbelt" />} />
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <p className="font-serif text-[1.375rem] leading-tight">
             <span className="numerals">{stackItems.length}</span> tools, used daily
@@ -73,14 +87,14 @@ export function StackTile() {
 
 export function WritingTile({ post, total }: { post: Omit<BlogPost, "content"> | null; total: number }) {
   return (
-    <Tile area="writing" order={9} aria-label="Latest writing" className="overflow-hidden p-5 sm:p-6">
+    <Tile area="writing" order={9} glyphs="arabic" aria-label="Latest writing" className="overflow-hidden p-5 sm:p-6">
       {/* Folded corner */}
       <span
         aria-hidden
         className="pointer-events-none absolute top-0 right-0 size-9 rounded-bl-lg bg-[linear-gradient(225deg,var(--background)_50%,var(--paper-shade)_50%)] shadow-[-2px_2px_4px_-2px_oklch(0.3_0_0/0.18)] transition-all duration-500 ease-out-expo group-hover/tile:size-11"
       />
       {post ? (
-        <Link href={`/blog/${post.slug}`} className="group/post flex h-full flex-col justify-between gap-5">
+        <SheetLink href={`/blog/${post.slug}`} view={{ kind: "essay", slug: post.slug }} className="group/post flex h-full flex-col justify-between gap-5">
           <div className="flex flex-col gap-3 pr-8">
             <p className="eyebrow flex items-center gap-2">
               Latest writing
@@ -102,7 +116,7 @@ export function WritingTile({ post, total }: { post: Omit<BlogPost, "content"> |
               <ArrowUpRightIcon className="size-3.5 transition-transform duration-300 ease-out-expo group-hover/post:translate-x-0.5 group-hover/post:-translate-y-0.5" />
             </span>
           </div>
-        </Link>
+        </SheetLink>
       ) : (
         <div className="flex h-full flex-col justify-between gap-4">
           <TileHeader label="Writing" />
@@ -122,6 +136,7 @@ export function ContactTile() {
     <Tile
       area="contact"
       order={10}
+      onOpen={openContactSheet}
       aria-label="Contact"
       className="overflow-hidden bg-ink-surface p-5 sm:p-6 text-ink-surface-foreground ring-0"
     >
@@ -160,13 +175,13 @@ export function ContactTile() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button asChild size="lg" className="bg-vermilion text-vermilion-foreground hover:bg-vermilion/90">
-              <Link href="/contact" className="group/cta">
+              <ContactLink className="group/cta">
                 Start a conversation
                 <ArrowRightIcon
                   data-icon="inline-end"
                   className="transition-transform duration-300 ease-out-expo group-hover/cta:translate-x-0.5"
                 />
-              </Link>
+              </ContactLink>
             </Button>
             <ul className="flex items-center">
               {socialLinks.map(({ key, label, href }) => {
@@ -211,7 +226,7 @@ export function ThemeTile() {
   const active = mounted ? theme : null;
 
   return (
-    <Tile area="theme" order={11} aria-label="Appearance" className="p-5 sm:p-6">
+    <Tile area="theme" order={11} glyphs="phoenician" aria-label="Appearance" className="p-5 sm:p-6">
       <div className="flex h-full flex-col justify-between gap-5">
         <TileHeader label="Appearance" aside={<span aria-hidden className="font-serif text-3xl leading-none italic">Aa</span>} />
 

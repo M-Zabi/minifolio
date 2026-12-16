@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
+import { SheetLink, useHomeSheets } from "@/components/home/home-sheets";
 import { Tile } from "@/components/home/tile";
 import { WorkVisual } from "@/components/works/work-cover";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,9 @@ export function WorkTile({ works }: { works: WorkItem[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduceMotion = useReducedMotion();
-  const autoplay = !paused && !reduceMotion && works.length > 1;
+  const sheets = useHomeSheets();
+  // The story waits while someone reads a sheet over it.
+  const autoplay = !paused && !reduceMotion && !sheets?.stack.length && works.length > 1;
 
   useEffect(() => {
     if (!embla) return;
@@ -40,12 +42,14 @@ export function WorkTile({ works }: { works: WorkItem[] }) {
 
   const current = works[index];
   if (!current) return null;
+  const project = { kind: "project", slug: current.slug } as const;
 
   return (
     <Tile
       area="work"
       order={4}
       plain
+      onOpen={() => sheets?.open(project)}
       aria-label="Selected work"
       className="min-h-[30rem] bg-ink-surface p-0 text-ink-surface-foreground ring-0 lg:min-h-0"
     >
@@ -128,13 +132,14 @@ export function WorkTile({ works }: { works: WorkItem[] }) {
           </div>
           <div className="flex items-center justify-between">
             <p className={cn("eyebrow", onInk)}>Selected work</p>
-            <Link
+            <SheetLink
               href="/works"
+              view={{ kind: "works" }}
               className="group/all inline-flex items-center gap-1 rounded-full bg-[oklch(1_0_0/0.12)] px-3 py-1.5 text-xs font-medium backdrop-blur-md transition-colors hover:bg-[oklch(1_0_0/0.2)]"
             >
               All work
               <ArrowUpRightIcon className="size-3.5 transition-transform duration-300 group-hover/all:translate-x-px group-hover/all:-translate-y-px" />
-            </Link>
+            </SheetLink>
           </div>
         </div>
 
@@ -153,13 +158,14 @@ export function WorkTile({ works }: { works: WorkItem[] }) {
                 <span aria-hidden className="h-px w-6 bg-[oklch(1_0_0/0.3)]" />
                 {current.category} · {current.year}
               </p>
-              <Link
+              <SheetLink
                 href={hrefFor(current)}
+                view={project}
                 className="group/title inline-flex w-fit items-baseline gap-2 font-serif text-[clamp(2rem,1.3rem+1.9vw,3.25rem)] leading-none tracking-[-0.02em]"
               >
                 {current.title}
                 <ArrowUpRightIcon className="size-6 opacity-50 transition-all duration-300 ease-out-expo group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 group-hover/title:text-vermilion group-hover/title:opacity-100" />
-              </Link>
+              </SheetLink>
               <p className={cn("max-w-[52ch] text-sm leading-relaxed", onInk)}>{current.description}</p>
               <ul className="flex flex-wrap gap-1.5" aria-label="Stack">
                 {current.tags.map((tag) => (
@@ -175,13 +181,14 @@ export function WorkTile({ works }: { works: WorkItem[] }) {
           </AnimatePresence>
 
           <div className="flex items-center justify-between gap-4 border-t border-[oklch(1_0_0/0.14)] pt-4">
-            <Link
+            <SheetLink
               href={hrefFor(current)}
+              view={project}
               className="group/cta inline-flex items-center gap-2 text-sm font-medium"
             >
               Read the full story
               <ArrowRightIcon className="size-4 transition-transform duration-300 ease-out-expo group-hover/cta:translate-x-1" />
-            </Link>
+            </SheetLink>
             <div className="flex items-center gap-3">
               <p className="font-serif text-sm italic numerals" aria-live="polite">
                 {String(index + 1).padStart(2, "0")}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CareerTile, ResumeTile } from "@/components/home/career-tiles";
 import { FieldNotes } from "@/components/home/field-notes";
 import { GlobeTile } from "@/components/home/globe-tile";
+import { HomeSheets } from "@/components/home/home-sheets";
 import { IntroTile } from "@/components/home/intro-tile";
 import { MusicTile } from "@/components/home/music-tile";
 import { ProfileTile } from "@/components/home/profile-tile";
@@ -47,48 +48,58 @@ export default function HomePage() {
     current: !w.end,
   }));
 
+  const sheets = {
+    works,
+    posts: posts.map(({ slug, title, date, excerpt, readingMinutes, series, part }) => ({ slug, title, date, excerpt, readingMinutes, series, part })),
+    name: resume.basics.name,
+    updated: formatDate(resume.meta.lastUpdated),
+    pages: 2,
+    resume: <ResumeSheet resume={resume} preview />,
+  };
+
   return (
     <Container>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeGraphJsonLd()) }}
       />
-      <div className="bento">
-        <IntroTile years={years} company={currentRole?.company} />
-        <ProfileTile level={years} careerStart={CAREER_START} projects={works.length} tools={stackItems.length} log={shipLog} />
-        <TimeTile />
-        <GlobeTile />
-        <WorkTile works={works} />
-        <CareerTile
-          entries={career}
-          years={years}
-          education={firstEducation ? `${firstEducation.area}, ${firstEducation.institution}` : undefined}
-        />
-        <MusicTile />
-        <ResumeTile
-          name={resume.basics.name}
-          updated={formatDate(resume.meta.lastUpdated)}
-          pages={2}
-          preview={<ResumeSheet resume={resume} preview />}
-        />
-        <StackTile />
-        <WritingTile
-          post={
-            latest
-              ? {
-                  slug: latest.slug,
-                  title: latest.title,
-                  date: latest.date,
-                  excerpt: latest.excerpt,
-                  readingMinutes: latest.readingMinutes,
-                }
-              : null
-          }
-          total={posts.length}
-        />
-        <ContactTile />
-        <ThemeTile />
-      </div>
+      <HomeSheets data={sheets}>
+        <div className="bento">
+          <IntroTile years={years} company={currentRole?.company} />
+          <ProfileTile level={years} careerStart={CAREER_START} projects={works.length} tools={stackItems.length} log={shipLog} />
+          <TimeTile />
+          <GlobeTile />
+          <WorkTile works={works} />
+          <CareerTile
+            entries={career}
+            years={years}
+            education={firstEducation ? `${firstEducation.area}, ${firstEducation.institution}` : undefined}
+          />
+          <MusicTile />
+          <ResumeTile
+            name={resume.basics.name}
+            updated={formatDate(resume.meta.lastUpdated)}
+            pages={2}
+          />
+          <StackTile />
+          <WritingTile
+            post={
+              latest
+                ? {
+                    slug: latest.slug,
+                    title: latest.title,
+                    date: latest.date,
+                    excerpt: latest.excerpt,
+                    readingMinutes: latest.readingMinutes,
+                  }
+                : null
+            }
+            total={posts.length}
+          />
+          <ContactTile />
+          <ThemeTile />
+        </div>
+      </HomeSheets>
       <FieldNotes />
     </Container>
   );

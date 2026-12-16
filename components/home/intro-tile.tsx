@@ -1,7 +1,5 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
-import Link from "next/link";
 import { ArrowRightIcon, FileTextIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +7,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { SplitText } from "@/components/motion/split-text";
 import { StatusDot } from "@/components/site/primitives";
 import { EmberEye } from "@/components/home/ember-eye";
+import { SheetLink } from "@/components/home/home-sheets";
 import { Tile } from "@/components/home/tile";
 import { useNow } from "@/hooks/use-client";
 import { site } from "@/lib/site";
@@ -24,31 +23,13 @@ function greetingFor(date: Date | null) {
   return "Good evening";
 }
 
-/** The wall of hieroglyphs, used as a mask so its colour follows the theme. Fetched on first hover. */
-const WALL: CSSProperties = {
-  maskImage: "url(/hieroglyphs.svg)",
-  WebkitMaskImage: "url(/hieroglyphs.svg)",
-  maskSize: "300px auto",
-  WebkitMaskSize: "300px auto",
-  maskRepeat: "repeat",
-  WebkitMaskRepeat: "repeat",
-};
-
 export function IntroTile({ years, company }: { years: number; company?: string }) {
-  const [wall, setWall] = useState(false);
   const now = useNow(60_000);
   const greeting = greetingFor(now);
 
   return (
-    <Tile area="intro" order={0} aria-label="Introduction" className="p-5 sm:p-6">
-      {/* hieroglyphs carved into the tile, surfacing very faintly on hover */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] opacity-0 transition-opacity duration-1000 ease-out-expo [mask-image:radial-gradient(130%_95%_at_75%_65%,black,transparent_80%)] group-hover/tile:opacity-100"
-      >
-        {wall && <div className="absolute inset-0 bg-[oklch(0.5_0.09_70/0.17)] dark:bg-[oklch(0.75_0.15_50/0.11)]" style={WALL} />}
-      </div>
-      <div className="flex h-full flex-col justify-between gap-10" onPointerEnter={() => setWall(true)}>
+    <Tile area="intro" order={0} glyphs="egyptian" aria-label="Introduction" className="p-5 sm:p-6">
+      <div className="flex h-full flex-col justify-between gap-10">
         <div className="flex flex-col gap-6">
           <div className="flex items-center justify-between gap-3">
             <p className="eyebrow flex items-center gap-2">
@@ -81,19 +62,19 @@ export function IntroTile({ years, company }: { years: number; company?: string 
           </Reveal>
           <Reveal immediate delay={0.85} className="flex flex-wrap items-center gap-2 pt-2">
             <Button asChild size="lg">
-              <Link href="/resume">
+              <SheetLink href="/resume" view={{ kind: "resume" }}>
                 <FileTextIcon data-icon="inline-start" />
                 Read the résumé
-              </Link>
+              </SheetLink>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/works" className="group/cta">
+              <SheetLink href="/works" view={{ kind: "works" }} className="group/cta">
                 Selected work
                 <ArrowRightIcon
                   data-icon="inline-end"
                   className="transition-transform duration-300 ease-out-expo group-hover/cta:translate-x-0.5"
                 />
-              </Link>
+              </SheetLink>
             </Button>
           </Reveal>
         </div>
