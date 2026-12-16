@@ -105,7 +105,7 @@ export function TimeTile() {
   const dayProgress = parts ? (h * 3600 + m * 60 + s) / 86400 : 0;
 
   return (
-    <Tile area="time" order={2} aria-label={`Local time in ${site.location.city}`} className="p-5 sm:p-6">
+    <Tile area="time" order={2} glyphs="kannada" aria-label={`Local time in ${site.location.city}`} className="p-5 sm:p-6">
       <div className="flex h-full flex-col justify-between gap-5">
         <TileHeader
           label="Local time"

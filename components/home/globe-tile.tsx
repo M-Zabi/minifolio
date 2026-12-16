@@ -85,7 +85,7 @@ export function GlobeTile() {
       cancelAnimationFrame(frame);
     };
 
-    const visibility = new IntersectionObserver(([entry]) => (entry?.isIntersecting ? start() : stop()));
+    const visibility = new IntersectionObserver((entries) => (entries.at(-1)?.isIntersecting ? start() : stop()));
     visibility.observe(canvas);
     const resize = new ResizeObserver(() => {
       size = canvas.offsetWidth;
@@ -111,7 +111,7 @@ export function GlobeTile() {
       : "Drag to spin";
 
   return (
-    <Tile area="globe" order={3} plain aria-label={`Based in ${site.location.city}`} className="min-h-72 p-5 sm:p-6 sm:min-h-56">
+    <Tile area="globe" order={3} plain glyphs="devanagari" aria-label={`Based in ${site.location.city}`} className="min-h-72 p-5 sm:p-6 sm:min-h-56">
       <div className="pointer-events-none relative z-10 flex flex-col gap-1.5">
         <TileHeader label="Based in" folio={4} />
         <p className="font-serif text-xl leading-tight">
