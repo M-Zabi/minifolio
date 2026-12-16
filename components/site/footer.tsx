@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 import { SplitText } from "@/components/motion/split-text";
+import { CookieChoiceButton } from "@/components/consent/consent";
 import { CreditsButton, CreditsHost } from "@/components/site/credits";
 import { BackToTop, CopyEmailButton, LocalTime } from "@/components/site/islands";
 import { brandIcons, Container, StatusDot, Wordmark } from "@/components/site/primitives";
@@ -81,7 +82,10 @@ export function Footer() {
                 Built with Next.js, React, Motion and shadcn/ui. It is{" "}
                 <LocalTime className="text-foreground" /> in {site.location.city}.
               </p>
-              <CreditsButton className="self-start" />
+              <p className="flex flex-wrap gap-x-5 gap-y-2">
+                <CreditsButton />
+                <CookieChoiceButton />
+              </p>
             </div>
           </div>
         </div>

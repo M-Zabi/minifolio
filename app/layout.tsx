@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Petrona, Reddit_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { Consent } from "@/components/consent/consent";
 import { BootLoader } from "@/components/site/boot-loader";
 import { RouteProgress } from "@/components/site/route-progress";
 import { bootScript } from "@/lib/boot";
@@ -106,8 +107,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Decides before first paint whether the first-visit boot sequence shows. */}
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        {/* TinyAnalytics. Follows in-app navigation by itself. */}
-        <script src="https://dash.tinyanalytics.io/script.js?siteId=323" defer></script>
       </head>
       <body>
         <a
@@ -120,6 +119,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <BootLoader projects={getWorks().length} />
           <RouteProgress />
           {children}
+          {/* Asks first, then loads TinyAnalytics (see lib/consent.ts). */}
+          <Consent />
         </Providers>
       </body>
     </html>

@@ -19,7 +19,7 @@ const TYPE: Row[] = [
 
 const SERVICES: Row[] = [
   { name: "Cloudflare", detail: "Hosting", note: "Serves the site and keeps the messages you send", url: "https://www.cloudflare.com" },
-  { name: "TinyAnalytics", detail: "Statistics", note: "Counts visits and clicks", url: "https://tinyanalytics.io" },
+  { name: "TinyAnalytics", detail: "Statistics", note: "Counts visits, only if you accept its cookie", url: "https://tinyanalytics.io" },
   { name: "Spotify", detail: "Music", note: "Contacted only once you press play", url: "https://www.spotify.com" },
 ];
 
