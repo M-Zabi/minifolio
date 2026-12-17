@@ -303,8 +303,8 @@ function Viewer({ items, index, onIndexChange, origin }: { items: LightboxItem[]
 
         {/* chrome */}
         <motion.div style={{ opacity: chrome }} className="pointer-events-none fixed inset-0">
-          {/* top bar */}
-          <div className="pointer-events-auto absolute inset-x-0 top-0 flex items-center justify-between gap-3 bg-[linear-gradient(to_bottom,oklch(0.08_0_0/0.7),transparent)] px-3 py-3 md:px-5 md:py-4">
+          {/* top bar: above the details panel, so its tooltips never slide under it */}
+          <div className="pointer-events-auto absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-3 bg-[linear-gradient(to_bottom,oklch(0.08_0_0/0.7),transparent)] px-3 py-3 md:px-5 md:py-4">
             <div className="flex min-w-0 items-center gap-3 pl-1">
               <span className="shrink-0 rounded-full bg-white/[0.08] px-2.5 py-1 text-xs font-medium tabular-nums ring-1 ring-white/10" aria-live="polite">
                 {String(index + 1).padStart(2, "0")}
@@ -337,7 +337,7 @@ function Viewer({ items, index, onIndexChange, origin }: { items: LightboxItem[]
               <ToolButton label="Open original" href={item.src}>
                 <ArrowUpRightIcon />
               </ToolButton>
-              <ToolButton ref={closeRef} label="Close" kbd="Esc" onClick={close}>
+              <ToolButton ref={closeRef} label="Close" kbd="Esc" onClick={close} tipAlign="end">
                 <XIcon />
               </ToolButton>
             </div>
@@ -401,7 +401,7 @@ function Viewer({ items, index, onIndexChange, origin }: { items: LightboxItem[]
             {info && (
               <motion.aside
                 aria-label="Photo details"
-                className="pointer-events-auto absolute top-20 right-4 bottom-36 hidden w-[340px] flex-col gap-5 overflow-y-auto rounded-2xl bg-[oklch(0.16_0_0/0.85)] p-6 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl lg:flex"
+                className="pointer-events-auto absolute top-20 right-4 bottom-36 z-10 hidden w-[340px] flex-col gap-5 overflow-y-auto rounded-2xl bg-[oklch(0.16_0_0/0.85)] p-6 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl lg:flex"
                 initial={{ opacity: 0, x: 24 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 24 }}
@@ -762,10 +762,12 @@ type ToolButtonProps = {
   className?: string;
   children: ReactNode;
   ref?: React.Ref<HTMLButtonElement>;
+  /** "end" lines the tooltip up with the button's right edge, for a button against the screen edge. */
+  tipAlign?: "center" | "end";
 };
 
 /** A round icon button with its own tooltip (inside the lightbox layer, so it is never hidden). */
-function ToolButton({ label, kbd, onClick, href, disabled, pressed, className, children, ref }: ToolButtonProps) {
+function ToolButton({ label, kbd, onClick, href, disabled, pressed, className, children, ref, tipAlign = "center" }: ToolButtonProps) {
   const base = cn(
     "relative grid size-9 place-items-center rounded-full text-white/85 transition-[background-color,color,transform] duration-300 ease-out-expo outline-none",
     "hover:bg-white/12 hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 active:scale-95",
@@ -775,7 +777,11 @@ function ToolButton({ label, kbd, onClick, href, disabled, pressed, className, c
   const tip = (
     <span
       role="tooltip"
-      className="pointer-events-none absolute top-[calc(100%+10px)] left-1/2 z-10 flex -translate-x-1/2 translate-y-1 items-center gap-2 rounded-lg bg-[oklch(0.2_0_0)] px-2.5 py-1.5 text-xs whitespace-nowrap text-white opacity-0 shadow-xl ring-1 ring-white/10 transition-[opacity,transform] duration-200 group-hover/tool:translate-y-0 group-hover/tool:opacity-100 group-focus-visible/tool:translate-y-0 group-focus-visible/tool:opacity-100"
+      className={cn(
+        "pointer-events-none absolute top-[calc(100%+10px)] z-10 flex translate-y-1 items-center",
+        tipAlign === "end" ? "right-0" : "left-1/2 -translate-x-1/2",
+        "gap-2 rounded-lg bg-[oklch(0.2_0_0)] px-2.5 py-1.5 text-xs whitespace-nowrap text-white opacity-0 shadow-xl ring-1 ring-white/10 transition-[opacity,transform] duration-200 group-hover/tool:translate-y-0 group-hover/tool:opacity-100 group-focus-visible/tool:translate-y-0 group-focus-visible/tool:opacity-100"
+      )}
     >
       {label}
       {kbd && <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-sans text-[0.625rem] text-white/70">{kbd}</kbd>}

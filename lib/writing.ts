@@ -33,12 +33,14 @@ export const writing = {
       ["Most drafts are scaffolding.", "A few become the house.", "I keep them all; the first ones", "taught me where the walls should go."],
     ],
   },
+  /** A letter that closes the writing pages. Each paragraph should stay short: the sheet is ruled. */
   letter: {
-    salutation: "Dear reader,",
+    salutation: "To whoever finds this,",
     body: [
-      "If something here was useful, or wrong, or put words to a thing you already knew, write back. I read every letter and answer as well as I can, if not always quickly.",
-      "Disagreements are welcome. Some of the best things I have learned arrived as replies.",
+      "These essays began as questions I could not put down. If one reached you at the right moment, if it was useful, or wrong, or gave words to something you already knew, write back. A thought left unanswered is only half finished.",
+      "The tools will keep changing. What we choose to build with them is still ours to answer for. Disagree with me: certainty is the first thing this work takes from you, and some of the truest things I know arrived as replies.",
+      "I read every letter. The answer may take time. It will come.",
     ],
-    signoff: "With thanks,",
+    signoff: "Hold the line,",
   },
 } as const;
