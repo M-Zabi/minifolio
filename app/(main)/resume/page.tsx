@@ -7,7 +7,7 @@ import { resume, yearsOfExperience } from "@/lib/resume";
 import { buildPageMetadata, recruiterKeywords, resumeJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Résumé · ${resume.basics.label}`,
+  title: `Résumé of ${resume.basics.name}, ${resume.basics.label}`,
   description: `Résumé of ${resume.basics.name} (${resume.basics.label}): ${yearsOfExperience()}+ years across React, Next.js, Vue, React Native, Node.js, Python, Ruby on Rails, the Vercel AI SDK, payments and AWS. Download the PDF, or read it as JSON Resume.`,
   path: "/resume",
   type: "profile",

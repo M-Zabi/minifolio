@@ -20,7 +20,7 @@ import { stackItems } from "@/lib/stack";
 import { getWorks } from "@/lib/works";
 
 export const metadata: Metadata = {
-  title: { absolute: `${site.name} · Senior Full-Stack Software Engineer (Mobile, Web, AWS & AI)` },
+  title: { absolute: `${site.name} (${site.fullName}) · Full-Stack Engineer & Frontend Lead, ${site.location.city}` },
   alternates: {
     canonical: "/",
     types: { "application/json": "/resume.json" },

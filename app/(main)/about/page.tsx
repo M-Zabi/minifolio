@@ -26,11 +26,11 @@ import { worksByTech } from "@/lib/works";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About · Senior Full-Stack Engineer",
-  description: `Engineering background, principles and career milestones of ${site.name}: BE in Electronics & Communication, ${yearsOfExperience()}+ years shipping full-stack web, mobile, AWS and AI-native software from ${site.location.city}.`,
+  title: `About ${site.fullName}`,
+  description: `About ${site.name} (${site.fullName}), a senior full-stack engineer and frontend lead in ${site.location.city} (Bangalore): B.E. in Electronics & Communication, ${yearsOfExperience()}+ years across web, mobile, backend and AI, and the principles behind the work.`,
   path: "/about",
   type: "profile",
-  keywords: [site.name, "About", "Senior Software Engineer", "Electronics & Communication Engineering", site.location.city],
+  keywords: [site.name, site.fullName, `About ${site.name}`, "Senior Full-Stack Engineer", "Frontend Lead", "Progton Software", "Electronics & Communication Engineering", site.location.city, "Bangalore"],
 });
 
 const PRINCIPLES = [

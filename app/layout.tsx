@@ -32,8 +32,9 @@ const geistMono = Geist_Mono({
 });
 
 const YEARS = yearsOfExperience();
-const DEFAULT_TITLE = `${site.name} · Senior Full-Stack Software Engineer (Mobile, Web, AWS & AI)`;
-const DEFAULT_DESCRIPTION = `Hire ${site.name}: senior full-stack software engineer in ${site.location.city} (remote/hybrid) with ${YEARS}+ years shipping React Native, Next.js, TypeScript, Node.js, Laravel, AWS, Terraform, CI/CD and AI-native products.`;
+/** Name first: what people type when they look him up. */
+const DEFAULT_TITLE = `${site.name} (${site.fullName}) · Full-Stack Engineer & Frontend Lead, ${site.location.city}`;
+const DEFAULT_DESCRIPTION = `${site.name} (${site.fullName}) is a senior full-stack engineer and frontend lead at Progton Software in ${site.location.city} (Bangalore), with ${YEARS}+ years across React, Next.js, Vue, React Native, Node.js, Python, Ruby on Rails and AI.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -42,12 +43,12 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: DEFAULT_DESCRIPTION,
-  applicationName: `${site.name} — Portfolio`,
+  applicationName: `${site.name} (${site.fullName}) — Portfolio`,
   category: "technology",
   keywords: recruiterKeywords(),
-  authors: [{ name: site.name, url: site.url }],
-  creator: site.name,
-  publisher: site.name,
+  authors: [{ name: site.fullName, url: site.url }],
+  creator: site.fullName,
+  publisher: site.fullName,
   formatDetection: {
     email: false,
     address: false,

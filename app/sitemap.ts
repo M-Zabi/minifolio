@@ -44,5 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...pages, ...workEntries, ...postEntries];
+  // The PDF is the résumé people forward; let it be found too.
+  const resumePdf: MetadataRoute.Sitemap = [{ url: `${site.url}${site.resumePdf}`, lastModified: resumeUpdated, changeFrequency: "monthly", priority: 0.6 }];
+
+  return [...pages, ...resumePdf, ...workEntries, ...postEntries];
 }

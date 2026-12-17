@@ -23,23 +23,51 @@ export function validSocialUrls(): string[] {
     });
 }
 
-/** High-intent technical & hiring keywords derived from the résumé single source of truth. */
+/** The ways people search for him by name: with his employer, his craft and his city, in both spellings. */
+export const NAME_KEYWORDS = [
+  site.name,
+  site.fullName,
+  "Mohammed Zabi",
+  "Zabiullah",
+  "Zabi Progton",
+  "Zabi Progton Software",
+  "Mohammed Zabiullah Progton",
+  "Zabi full stack",
+  "Zabi full-stack developer",
+  "Zabi full stack engineer",
+  "Zabi frontend",
+  "Zabi frontend lead",
+  "Zabi frontend developer",
+  "Zabi React developer",
+  "Zabi React Native developer",
+  "Zabi software engineer",
+  "Zabi developer",
+  "Zabi Bangalore",
+  "Zabi Bengaluru",
+  "Mohammed Zabiullah Bangalore",
+  "Mohammed Zabiullah Bengaluru",
+  "zabicode",
+];
+
+/** Name, role and hiring keywords derived from the résumé single source of truth. */
 export function recruiterKeywords(extra: string[] = []): string[] {
   const skills = resume.skills.flatMap((g) => g.items.map((i) => i.name));
   const base = [
-    site.name,
-    "Senior Software Engineer",
+    ...NAME_KEYWORDS,
     "Senior Full-Stack Engineer",
+    "Frontend Lead",
+    "Senior Software Engineer",
     "Full-Stack Software Engineer",
-    "AI Software Engineer",
-    "Mobile App Engineer",
+    "Frontend Engineer",
+    "React Developer",
+    "Next.js Developer",
+    "Vue.js Developer",
     "React Native Developer",
-    "Next.js Engineer",
-    "TypeScript Engineer",
-    "AWS Cloud Engineer",
-    "DevOps & CI/CD",
+    "AI Software Engineer",
+    "Full-Stack Developer Bangalore",
+    "Full-Stack Developer Bengaluru",
+    "Software Engineer Bangalore",
     `Software Engineer ${site.location.city}`,
-    "Remote Senior Software Engineer",
     "Hire Full-Stack Developer",
     ...site.disciplines,
     ...skills,
@@ -84,7 +112,7 @@ export function buildPageMetadata({
       ? [
           {
             url: "/opengraph-image",
-            alt: `${site.name} — Senior Full-Stack Software Engineer`,
+            alt: `${site.name} (${site.fullName}) — ${resume.basics.label}`,
             width: 1200,
             height: 630,
           },
@@ -140,7 +168,7 @@ export function personSchema() {
     "@type": "Person",
     "@id": PERSON_ID,
     name: resume.basics.name,
-    alternateName: site.name,
+    alternateName: [site.name, "Mohammed Zabi", "Zabiullah"],
     jobTitle: resume.basics.label,
     description: resume.basics.summary,
     email: `mailto:${resume.basics.email}`,
@@ -154,16 +182,17 @@ export function personSchema() {
     },
     homeLocation: {
       "@type": "Place",
-      name: `${site.location.city}, ${site.location.region}, ${site.location.country}`,
+      // Both spellings people search with.
+      name: `${site.location.city} (Bangalore), ${site.location.region}, ${site.location.country}`,
     },
     knowsLanguage: resume.languages.map((l) => l.language),
     knowsAbout: allSkills,
     hasOccupation: {
       "@type": "Occupation",
-      name: "Senior Full-Stack Software Engineer",
+      name: resume.basics.label,
       occupationalCategory: "15-1252.00",
       description:
-        "End-to-end software engineering across web, mobile (React Native, iOS, Android), backend APIs, AWS cloud infrastructure, DevOps/CI and AI engineering.",
+        "Full-stack engineering and frontend leadership across web (React, Next.js, Vue, Nuxt), mobile (React Native, iOS, Android), backend (Node.js, Python, Ruby on Rails), payments and AI assistants.",
       skills: allSkills.join(", "),
       occupationLocation: [
         { "@type": "City", name: site.location.city },
@@ -175,7 +204,7 @@ export function personSchema() {
           seeks: {
             "@type": "Demand",
             name: site.availability.label,
-            description: `${site.availability.label} (remote or hybrid from ${site.location.city}, IST with EU/US-East overlap).`,
+            description: `${site.availability.label}. ${site.availability.note}.`,
           },
         }
       : {}),
@@ -188,6 +217,7 @@ export function personSchema() {
           },
         }
       : {}),
+    award: resume.awards.map((a) => `${a.title}, ${a.awarder} (${a.date})`),
     alumniOf: resume.education.map((e) => ({
       "@type": "EducationalOrganization",
       name: e.institution,
@@ -222,8 +252,10 @@ export function homeGraphJsonLd() {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         url: site.url,
-        name: `${site.name} — Senior Full-Stack Software Engineer`,
-        description: `${site.name} is a senior full-stack software engineer with ${years}+ years shipping mobile apps, CRM platforms, APIs, AWS infrastructure, CI/CD and AI-native products.`,
+        // Google takes the site name in results from here.
+        name: site.name,
+        alternateName: [site.fullName, `${site.name} — ${resume.basics.label}`, "zabicode.com"],
+        description: `${site.name} (${site.fullName}) is a senior full-stack engineer and frontend lead at Progton Software in ${site.location.city} (Bangalore), with ${years}+ years across web, mobile, backend and AI.`,
         inLanguage: "en",
         author: { "@id": PERSON_ID },
         publisher: { "@id": PERSON_ID },
@@ -232,7 +264,7 @@ export function homeGraphJsonLd() {
         "@type": "ProfilePage",
         "@id": `${site.url}/#profilepage`,
         url: site.url,
-        name: `${site.name} — Senior Full-Stack Software Engineer Portfolio`,
+        name: `${site.name} (${site.fullName}) — ${resume.basics.label}`,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
         dateModified: resume.meta.lastUpdated,
@@ -323,8 +355,8 @@ export function workDetailJsonLd(work: WorkItem) {
               operatingSystem: work.platforms.join(", "),
             }
           : {}),
-        author: { "@type": "Person", "@id": PERSON_ID, name: site.name, url: site.url },
-        creator: { "@type": "Person", "@id": PERSON_ID, name: site.name, url: site.url },
+        author: { "@type": "Person", "@id": PERSON_ID, name: site.fullName, url: site.url },
+        creator: { "@type": "Person", "@id": PERSON_ID, name: site.fullName, url: site.url },
         url: `${site.url}/works/${work.slug}`,
         image: `${site.url}/works/${work.slug}/opengraph-image`,
         keywords: [...work.tags, ...work.skills].join(", "),
@@ -347,7 +379,7 @@ export function blogCollectionJsonLd(posts: BlogPost[] = getAllBlogPosts()) {
         url: `${site.url}/blog`,
         name: `Engineering Writing & Essays — ${site.name}`,
         description: `Essays by ${site.name} on full-stack software engineering, testing, CI/CD, AWS and building AI-native software.`,
-        author: { "@type": "Person", "@id": PERSON_ID, name: site.name, url: site.url },
+        author: { "@type": "Person", "@id": PERSON_ID, name: site.fullName, url: site.url },
         blogPost: posts.map((p) => ({
           "@type": "BlogPosting",
           headline: p.title,
@@ -383,8 +415,8 @@ export function blogPostJsonLd(post: BlogPost) {
           "@type": "WebPage",
           "@id": `${site.url}/blog/${post.slug}`,
         },
-        author: { "@type": "Person", "@id": PERSON_ID, name: site.name, url: site.url },
-        publisher: { "@type": "Person", "@id": PERSON_ID, name: site.name, url: site.url },
+        author: { "@type": "Person", "@id": PERSON_ID, name: site.fullName, url: site.url },
+        publisher: { "@type": "Person", "@id": PERSON_ID, name: site.fullName, url: site.url },
         url: `${site.url}/blog/${post.slug}`,
         image: post.cover ? `${site.url}${post.cover}` : `${site.url}/opengraph-image`,
         ...(post.series ? { isPartOf: { "@type": "CreativeWorkSeries", name: post.series } } : {}),

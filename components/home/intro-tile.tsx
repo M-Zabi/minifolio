@@ -51,14 +51,14 @@ export function IntroTile({ years, company }: { years: number; company?: string 
           </div>
           <SplitText
             as="h1"
-            text={`I’m ${site.name}, a software engineer shipping *the whole stack* for the AI era.`}
+            text={`I’m ${site.name}, a full-stack engineer shipping *the whole stack* for the AI era.`}
             delay={0.15}
             stagger={0.04}
             className="max-w-[17ch] font-serif text-[clamp(2.25rem,1.2rem+3.1vw,4.25rem)] leading-[1.02] font-normal tracking-[-0.025em] xl:text-[clamp(2.75rem,0.9rem+2.45vw,3.75rem)]"
           />
           <Reveal immediate delay={0.7} className="max-w-[46ch] text-[1.0625rem] leading-relaxed text-muted-foreground">
-            Web, mobile, backend and AI: I own modules end to end, from React and React Native to Python services,
-            payments and AI assistants.{company && <> Currently leading the frontend team at {company.replace(/\.$/, "")}.</>}
+            {site.fullName} on my résumé. Web, mobile, backend and AI: I own modules end to end, from React and React
+            Native to Python services, payments and AI assistants.{company && <> Currently leading the frontend team at {company.replace(/\.$/, "")}.</>}
           </Reveal>
           <Reveal immediate delay={0.85} className="flex flex-wrap items-center gap-2 pt-2">
             <Button asChild size="lg">
