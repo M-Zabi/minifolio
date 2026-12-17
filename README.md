@@ -15,7 +15,7 @@
 
 <br />
 
-**[🌐 Live Portfolio](https://zabicode.com)** &nbsp;·&nbsp; **[📄 Printable Résumé](https://zabicode.com/resume)** &nbsp;·&nbsp; **[⚡ JSON Resume](https://zabicode.com/resume.json)** &nbsp;·&nbsp; **[🤖 /llms.txt](https://zabicode.com/llms.txt)** &nbsp;·&nbsp; **[🗂️ 13 Case Studies](https://zabicode.com/works)** &nbsp;·&nbsp; **[✍️ Engineering Essays](https://zabicode.com/blog)**
+**[🌐 Live Portfolio](https://zabicode.com)** &nbsp;·&nbsp; **[📄 Résumé](https://zabicode.com/resume)** &nbsp;·&nbsp; **[⬇️ Résumé PDF](https://zabicode.com/Mohammed-Zabiullah-Resume.pdf)** &nbsp;·&nbsp; **[⚡ JSON Resume](https://zabicode.com/resume.json)** &nbsp;·&nbsp; **[🤖 /llms.txt](https://zabicode.com/llms.txt)** &nbsp;·&nbsp; **[🗂️ 13 Case Studies](https://zabicode.com/works)** &nbsp;·&nbsp; **[✍️ Engineering Essays](https://zabicode.com/blog)**
 
 <br />
 
@@ -32,7 +32,7 @@
 Most engineers specialize in a slice and throw tickets over a wall. **I own products end to end** — from the first messy requirement and database schema, through mobile and web clients, down to the Terraform modules, AWS ECS Fargate clusters, Playwright pipelines, and production LLM features that users actually depend on.
 
 - 🧠 **Engineer at heart:** Trained in **Electronics & Communication Engineering (BE)** — physics taught me that a perspective only counts once it makes the system measurable.
-- 🚀 **Full-workflow ownership:** **9+ years** shipping production software across fintech, AI accounting, field-sales CRM, qualitative research, commerce, and sport.
+- 🚀 **Full-workflow ownership:** **8+ years** shipping production software across fintech, AI accounting, field-sales CRM, qualitative research, commerce, and sport.
 - 🤖 **Pragmatically AI-native:** I pair with models and agents daily to explore faster and write deeper tests — while keeping architecture, security boundaries, and the final read strictly human.
 - 🤝 **High-trust collaborator:** Clear technical writer and calm on production pagers, working from Bengaluru (IST).
 
@@ -40,12 +40,12 @@ Most engineers specialize in a slice and throw tickets over a wall. **I own prod
 
 | Project | What shipped | Domain |
 | :--- | :--- | :--- |
-| 🧾 **SmartLedger.AI** | AI categorisation that learns from each firm's corrections, with every entry approved by an accountant | AI accounting |
-| 📄 **Parseus** | Documents in, structured data out, on language and vision models with a person checking uncertain fields | AI engineering |
+| 🧾 **SmartLedger.AI** | The AI assistant on the Vercel AI SDK and FastAPI, token-metered scanning, and payments on Razorpay, Braintree and Stripe | AI bookkeeping |
+| ⚖️ **Parseus** | Litigation automation: legal documents parsed at the edge into structured, reviewable case data | Legal tech · AI |
 | 📱 **MinuteCRM** | Web and mobile CRM for field sales, with AI that drafts visit notes | Field-sales CRM |
 | 🛰️ **OpNex** | Dispatch dashboard and a field app that works without signal, kept in sync by an event pipeline | Field operations |
-| 🧵 **Fabric** | One design system and component library for every web and mobile product | Platform |
-| 🎥 **mindswarms** | Resumable video uploads that never lose a participant's answer | Research |
+| 🧵 **Fabric** | A mobile-first video ethnography app, the diary-study sibling to Mindswarms | Research |
+| 🎥 **Mindswarms** | Video surveys with in-depth product analysis, on the web and in React Native | Research |
 
 ---
 
@@ -129,10 +129,10 @@ Every tool below earned its spot in production — not on a weekend tutorial.
 
 | Product | Role | Stack | What Made It Hard *(and How It Shipped)* |
 | :--- | :--- | :--- | :--- |
-| **[SmartLedger.AI](https://zabicode.com/works/smartledger-ai)** | Lead Full-Stack Engineer | `Next.js` · `Python` · `PostgreSQL` · `AWS` · `OpenAI` | AI-native accounting & GST compliance: bank feeds in, categorised books out — every AI suggestion auditable & human-approved. |
+| **[SmartLedger.AI](https://zabicode.com/works/smartledger-ai)** | Frontend Lead | `Next.js` · `Vercel AI SDK` · `FastAPI` · `Python` | AI-powered bookkeeping: document scanning and parsing, GST reconciliation, forecasts and insights, metered by tokens. |
 | **[MinuteCRM](https://zabicode.com/works/minutecrm)** | Full-Stack Lead | `Next.js` · `React Native` · `Laravel` · `PostgreSQL` | Multi-tenant field-sales CRM across web & mobile with LLM visit-note drafting & support triage. |
-| **[mindswarms](https://zabicode.com/works/mindswarms)** | Mobile & Backend Engineer | `React Native` · `Node.js` · `AWS` | Mobile qualitative video research with fault-tolerant resumable uploads that never drop a participant's answer. |
-| **[PocketBits](https://zabicode.com/works/pocketbits)** | Full-Stack Developer | `React` · `Android` · `Node.js` · `PostgreSQL` | Web & Android crypto trading platform built on a double-entry ledger and idempotent money movement. |
+| **[Mindswarms](https://zabicode.com/works/mindswarms)** | Web & React Native, later Frontend Lead | `React` · `React Native` · `AWS` | Video-survey platform with in-depth product analysis: the web app and the mobile app, with uploads that never drop an answer. |
+| **[PocketBits](https://zabicode.com/works/pocketbits)** | Frontend Developer | `React` · `WebSockets` · `Pusher` | Crypto trading and portfolio management with live prices across many concurrent connections. |
 
 > 💡 **9 more full case studies** live on [`/works`](https://zabicode.com/works) — each documenting architecture flows, risk registers, and hard-won lessons.
 

@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 import { GlobeIcon, MailIcon, MapPinIcon } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { Fold } from "@/components/resume/fold";
-import { emphasizeMetrics } from "@/components/resume/metrics";
+import { highlight } from "@/components/resume/metrics";
 import { brandIcons } from "@/components/site/primitives";
 import { Tricolor } from "@/components/site/tricolor";
 import { formatDate, formatDuration, formatRange, formatYearMonth } from "@/lib/format";
-import type { Resume } from "@/lib/resume";
+import type { Resume, ResumeEducation } from "@/lib/resume";
 import { socialLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +17,12 @@ function hostOf(url: string) {
   } catch {
     return url;
   }
+}
+
+/** "2012 – 2014", or just "2018" when only the end is known. */
+function educationDates(edu: ResumeEducation) {
+  if (edu.start) return formatRange(edu.start, edu.end);
+  return edu.end ? formatYearMonth(edu.end) : null;
 }
 
 function Section({ id, label, children, className }: { id: string; label: string; children: ReactNode; className?: string }) {
@@ -41,9 +47,9 @@ function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="mt-3 flex flex-col gap-2">
       {items.map((item) => (
-        <li key={item} className="relative pl-5 leading-relaxed text-muted-foreground">
+        <li key={item} className="relative pl-5 leading-relaxed text-pretty text-muted-foreground">
           <span aria-hidden className="absolute top-[0.8em] left-0 h-px w-2.5 bg-vermilion" />
-          {emphasizeMetrics(item)}
+          {highlight(item)}
         </li>
       ))}
     </ul>
@@ -68,12 +74,15 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
         {/* Masthead */}
         <header className="grid gap-8 border-b border-foreground/80 pb-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end print:pb-5">
           <div>
-            <Name className="font-serif text-[clamp(2.75rem,2rem+3vw,4.25rem)] leading-[0.92] tracking-[-0.035em] print:text-[2.75rem]">
+            <Name className="font-serif text-[clamp(2.5rem,1.8rem+2.6vw,3.75rem)] leading-[0.95] tracking-[-0.03em] text-balance print:text-[2.5rem]">
               {basics.name}
               <span className="text-vermilion" aria-hidden>.</span>
               <span className="sr-only">, résumé</span>
             </Name>
-            <p className="mt-3 text-lead text-muted-foreground print:mt-2 print:text-[1.125rem]">{basics.label}</p>
+            <p className="mt-3 text-lead text-pretty print:mt-2 print:text-[1.125rem]">
+              {basics.label}
+              <span className="text-muted-foreground"> · {basics.focus}</span>
+            </p>
           </div>
           <ul className="flex flex-col gap-1.5 text-sm sm:items-end sm:text-right">
             {contact.map(({ icon: Icon, label, href }) => (
@@ -108,7 +117,7 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
         </header>
 
         <Section id="summary" label="Profile">
-          <p className="max-w-[62ch] font-serif text-[1.25rem] leading-[1.55] tracking-[-0.005em] print:text-[1.0625rem]">
+          <p className="max-w-[62ch] font-serif text-[1.25rem] leading-[1.55] tracking-[-0.005em] text-pretty print:text-[1.0625rem]">
             {basics.summary}
           </p>
         </Section>
@@ -123,7 +132,8 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
                       <>
                         <span className="block font-serif text-[1.3125rem] leading-tight tracking-tight print:text-[1.1875rem]">{job.role}</span>
                         <span className="mt-0.5 block text-sm text-muted-foreground">
-                          {job.company}
+                          <span className="font-medium text-foreground/80">{job.company}</span>
+                          {job.focus && <> · {job.focus}</>}
                           <span className="numerals sm:hidden"> · {formatRange(job.start, job.end)}</span>
                         </span>
                       </>
@@ -141,7 +151,7 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
                         </>
                       )}
                     </p>
-                    <p className="mt-3 max-w-[64ch] leading-relaxed">{job.summary}</p>
+                    <p className="mt-3 max-w-[64ch] leading-relaxed text-pretty">{job.summary}</p>
                     <Bullets items={job.highlights} />
                     <p className="mt-4 text-xs text-muted-foreground">
                       <span className="sr-only">Stack: </span>
@@ -154,13 +164,26 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
           </ol>
         </Section>
 
-        <Section id="projects" label="Selected projects">
-          <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2 print:grid-cols-3 print:gap-y-4">
+        <Section id="strengths" label="Strengths">
+          <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 print:grid-cols-3 print:gap-y-4">
+            {resume.strengths.map((s, i) => (
+              <li key={s.title} className="break-inside-avoid">
+                <Reveal delay={i * 0.04} className="flex flex-col gap-1">
+                  <h3 className="font-medium">{s.title}</h3>
+                  <p className="leading-relaxed text-pretty text-muted-foreground">{s.detail}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="projects" label="Selected work">
+          <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 print:gap-y-3">
             {resume.projects.map((project, i) => (
               <li key={project.name} className="break-inside-avoid">
-                <Reveal delay={i * 0.06} className="flex flex-col gap-1.5">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-serif text-lg leading-tight">
+                <Reveal delay={i * 0.04} className="flex flex-col gap-1">
+                  <h3 className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                    <span className="font-serif text-lg leading-tight">
                       {project.href ? (
                         <Link href={project.href} className="link-ink">
                           {project.name}
@@ -168,12 +191,10 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
                       ) : (
                         project.name
                       )}
-                    </h3>
-                    <span className="text-xs text-muted-foreground numerals">{project.year}</span>
-                  </div>
-                  <p className="text-xs text-muted-foreground">{project.role}</p>
-                  <p className="leading-relaxed text-muted-foreground">{project.summary}</p>
-                  <p className="text-xs text-muted-foreground">{project.stack.join(" · ")}</p>
+                    </span>
+                    <span className="text-[0.6875rem] font-medium tracking-[0.08em] text-muted-foreground uppercase">{project.tags}</span>
+                  </h3>
+                  <p className="leading-relaxed text-pretty text-muted-foreground">{project.summary}</p>
                 </Reveal>
               </li>
             ))}
@@ -185,7 +206,7 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
             {resume.skills.map((group) => (
               <div
                 key={group.group}
-                className="grid gap-1 border-b border-dashed border-rule py-3 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4 print:grid-cols-[8rem_minmax(0,1fr)] print:py-1.5"
+                className="grid gap-1 border-b border-dashed border-rule py-3 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4 print:grid-cols-[9rem_minmax(0,1fr)] print:py-1.5"
               >
                 <dt className="text-sm font-medium">{group.group}</dt>
                 <dd className="leading-relaxed">
@@ -206,62 +227,78 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
 
         <Section id="education" label="Education">
           <ol className="-mt-3 -mb-4 flex flex-col divide-y divide-rule print:my-0">
-            {resume.education.map((edu) => (
-              <li key={edu.institution}>
-                <Fold
-                  title={
-                    <>
-                      <span className="block font-serif text-lg leading-tight">
-                        {edu.area}
-                        <span className="text-muted-foreground italic"> · {edu.studyType}</span>
-                      </span>
-                      <span className="mt-0.5 block text-sm text-muted-foreground">
-                        {edu.institution}
-                        {edu.start && <span className="numerals sm:hidden"> · {formatRange(edu.start, edu.end)}</span>}
-                      </span>
-                    </>
-                  }
-                  aside={edu.start && <span className="text-sm whitespace-nowrap text-muted-foreground numerals max-sm:hidden">{formatRange(edu.start, edu.end)}</span>}
-                >
-                  <p className="max-w-[64ch] leading-relaxed text-muted-foreground">{edu.summary}</p>
-                  {edu.highlights && edu.highlights.length > 0 && (
-                    <ul className="mt-2.5 flex flex-col gap-1.5">
-                      {edu.highlights.map((h) => (
-                        <li key={h} className="relative pl-5 leading-relaxed text-pretty text-muted-foreground">
-                          <span aria-hidden className="absolute top-[0.7em] left-0 h-px w-2.5 bg-vermilion" />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </Fold>
-              </li>
-            ))}
+            {resume.education.map((edu) => {
+              const dates = educationDates(edu);
+              return (
+                <li key={edu.institution}>
+                  <Fold
+                    title={
+                      <>
+                        <span className="block font-serif text-lg leading-tight">
+                          {edu.area}
+                          <span className="text-muted-foreground italic"> · {edu.studyType}</span>
+                        </span>
+                        <span className="mt-0.5 block text-sm text-muted-foreground">
+                          {edu.institution}
+                          {dates && <span className="numerals sm:hidden"> · {dates}</span>}
+                        </span>
+                      </>
+                    }
+                    aside={dates && <span className="text-sm whitespace-nowrap text-muted-foreground numerals max-sm:hidden">{dates}</span>}
+                  >
+                    <p className="max-w-[64ch] leading-relaxed text-muted-foreground">{edu.summary}</p>
+                    {edu.highlights && edu.highlights.length > 0 && (
+                      <ul className="mt-2.5 flex flex-col gap-1.5">
+                        {edu.highlights.map((h) => (
+                          <li key={h} className="relative pl-5 leading-relaxed text-pretty text-muted-foreground">
+                            <span aria-hidden className="absolute top-[0.7em] left-0 h-px w-2.5 bg-vermilion" />
+                            {h}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </Fold>
+                </li>
+              );
+            })}
           </ol>
         </Section>
 
         <Section id="more" label="Also">
-          <div
-            className={cn(
-              "grid gap-8 print:gap-6",
-              resume.certificates.length ? "sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-4" : "sm:grid-cols-3 print:grid-cols-3",
-            )}
-          >
-            {resume.certificates.length > 0 && (
-              <div className="flex flex-col gap-2">
-                <h3 className="text-sm font-medium">Certificates</h3>
-                <ul className="flex flex-col gap-1.5 text-muted-foreground">
-                  {resume.certificates.map((c) => (
-                    <li key={c.name}>
-                      {c.name}
-                      <span className="block text-xs numerals">
-                        {c.issuer} · {formatYearMonth(c.date)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 print:grid-cols-4 print:gap-6">
+            <div className="flex flex-col gap-2">
+              <h3 className="text-sm font-medium">Recognition</h3>
+              <ul className="flex flex-col gap-1.5 text-muted-foreground">
+                {resume.awards.map((a) => (
+                  <li key={a.title}>
+                    {a.title}
+                    <span className="block text-xs numerals">
+                      {a.awarder} · {formatYearMonth(a.date)}
+                    </span>
+                  </li>
+                ))}
+                {resume.certificates.map((c) => (
+                  <li key={c.name}>
+                    {c.name}
+                    <span className="block text-xs numerals">
+                      {c.issuer} · {formatYearMonth(c.date)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col gap-2">
+              <h3 className="text-sm font-medium">Languages</h3>
+              <p className="leading-relaxed text-muted-foreground">
+                {resume.languages.map((l, i) => (
+                  <span key={l.language}>
+                    {i > 0 && <span aria-hidden> · </span>}
+                    {l.language}
+                    {l.fluency && <span className="text-xs"> ({l.fluency.toLowerCase()})</span>}
+                  </span>
+                ))}
+              </p>
+            </div>
             <div className="flex flex-col gap-2">
               <h3 className="text-sm font-medium">Beyond the code</h3>
               <ul className="flex flex-col gap-1.5 text-muted-foreground">
@@ -274,24 +311,21 @@ export function ResumeSheet({ resume, preview = false }: { resume: Resume; previ
               </ul>
             </div>
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-medium">Languages</h3>
-              <ul className="flex flex-col gap-1.5 text-muted-foreground">
-                {resume.languages.map((l) => (
-                  <li key={l.language}>
-                    {l.language}
-                    <span className="block text-xs">{l.fluency}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col gap-2">
               <h3 className="text-sm font-medium">Interests</h3>
               <p className="leading-relaxed text-muted-foreground">{resume.interests.join("; ")}.</p>
             </div>
           </div>
         </Section>
 
-        <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-foreground/80 pt-4 text-xs text-muted-foreground">
+        {/* The last section closes on the footer's rule, so it draws none of its own. */}
+        <Section id="availability" label="Availability" className="border-b-0">
+          <p className="flex items-baseline gap-2.5 font-medium text-pretty">
+            <span aria-hidden className="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-vermilion" />
+            {resume.availability}
+          </p>
+        </Section>
+
+        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-foreground/80 pt-4 text-xs text-muted-foreground">
           <span>
             {hostOf(basics.website)}/resume · Updated <span className="numerals">{formatDate(resume.meta.lastUpdated)}</span>
           </span>

@@ -13,3 +13,14 @@ export function emphasizeMetrics(text: string): ReactNode[] {
     )
   );
 }
+
+/** "Label: what was done", with the label in bold and any figures in full ink. Plain text otherwise. */
+export function highlight(text: string): ReactNode {
+  const match = text.match(/^([^:]{2,44}):\s+([\s\S]+)$/);
+  if (!match || match[1].split(/\s+/).length > 5) return emphasizeMetrics(text);
+  return (
+    <>
+      <strong className="font-medium text-foreground">{match[1]}:</strong> {emphasizeMetrics(match[2])}
+    </>
+  );
+}

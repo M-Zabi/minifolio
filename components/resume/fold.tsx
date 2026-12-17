@@ -44,7 +44,7 @@ export function Fold({ title, aside, children }: { title: ReactNode; aside?: Rea
         aria-labelledby={`${id}-head`}
         inert={!open}
         className={cn(
-          "grid transition-[grid-template-rows,opacity] duration-500 ease-out-expo motion-reduce:transition-none print:grid-rows-[1fr] print:opacity-100",
+          "grid transition-[grid-template-rows,opacity] duration-500 ease-out-expo motion-reduce:transition-none print:grid-rows-[1fr] print:opacity-100 print:transition-none",
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         )}
       >

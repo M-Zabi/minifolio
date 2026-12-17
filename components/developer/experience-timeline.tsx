@@ -3,13 +3,14 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useSpring } from "motion/react";
-import { ArrowRightIcon, ListIcon, PrinterIcon } from "lucide-react";
+import { ArrowRightIcon, DownloadIcon, ListIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
-import { emphasizeMetrics } from "@/components/resume/metrics";
+import { highlight } from "@/components/resume/metrics";
 import { PaperSheet, SheetItem } from "@/components/site/paper-sheet";
 import { formatDuration, formatRange } from "@/lib/format";
 import type { ResumeWork } from "@/lib/resume";
+import { site } from "@/lib/site";
 
 /** Vertical timeline whose spine draws in as you read down it. */
 export function ExperienceTimeline({ work }: { work: ResumeWork[] }) {
@@ -64,7 +65,7 @@ export function ExperienceTimeline({ work }: { work: ResumeWork[] }) {
                 {job.highlights.slice(0, 3).map((h) => (
                   <li key={h} className="relative max-w-[62ch] pl-5 leading-relaxed">
                     <span aria-hidden className="absolute top-[0.8em] left-0 h-px w-2.5 bg-vermilion" />
-                    {h}
+                    {highlight(h)}
                   </li>
                 ))}
               </ul>
@@ -108,10 +109,10 @@ export function ExperienceTimeline({ work }: { work: ResumeWork[] }) {
               See it in the résumé
             </Link>
             <Button asChild>
-              <Link href="/resume?print=1" onClick={() => setOpenIndex(null)}>
-                <PrinterIcon data-icon="inline-start" />
+              <a href={site.resumePdf} download>
+                <DownloadIcon data-icon="inline-start" />
                 Download PDF
-              </Link>
+              </a>
             </Button>
           </>
         }
@@ -127,7 +128,7 @@ export function ExperienceTimeline({ work }: { work: ResumeWork[] }) {
                 {job.highlights.map((h, i) => (
                   <li key={h} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2 border-b border-rule pb-4 last:border-b-0">
                     <span className="font-serif text-sm text-vermilion italic numerals">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="leading-relaxed text-muted-foreground">{emphasizeMetrics(h)}</span>
+                    <span className="leading-relaxed text-muted-foreground">{highlight(h)}</span>
                   </li>
                 ))}
               </ol>

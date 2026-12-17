@@ -7,8 +7,8 @@ import { resume, yearsOfExperience } from "@/lib/resume";
 import { buildPageMetadata, recruiterKeywords, resumeJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Résumé · Senior Full-Stack Software Engineer",
-  description: `Curriculum vitae of ${resume.basics.name} (${resume.basics.label}): ${yearsOfExperience()}+ years shipping TypeScript, React Native, Next.js, Node.js, Laravel, AWS, Terraform, CI/CD and AI systems. Printable A4/Letter PDF and JSON Resume.`,
+  title: `Résumé · ${resume.basics.label}`,
+  description: `Résumé of ${resume.basics.name} (${resume.basics.label}): ${yearsOfExperience()}+ years across React, Next.js, Vue, React Native, Node.js, Python, Ruby on Rails, the Vercel AI SDK, payments and AWS. Download the PDF, or read it as JSON Resume.`,
   path: "/resume",
   type: "profile",
   keywords: recruiterKeywords(["Curriculum Vitae", "Software Engineer Resume", "JSON Resume"]),
@@ -19,7 +19,8 @@ export const metadata: Metadata = buildPageMetadata({
 const SECTIONS: ResumeSectionLink[] = [
   { id: "summary", label: "Profile" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
+  { id: "strengths", label: "Strengths" },
+  { id: "projects", label: "Selected work" },
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
   { id: "more", label: "Also" },

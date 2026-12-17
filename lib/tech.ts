@@ -245,7 +245,7 @@ export function techEntry(id: string, builtWith?: { name: string; href?: string 
         .map((w) => ({ company: w.company, when: w.end ? `${w.start.slice(0, 4)}–${w.end.slice(0, 4)}` : `${w.start.slice(0, 4)}–now` })),
       projects:
         builtWith ??
-        resume.projects.filter((p) => p.stack.some((s) => matches(item, note, s))).map((p) => ({ name: p.name, href: p.href })),
+        resume.projects.filter((p) => p.stack?.some((s) => matches(item, note, s))).map((p) => ({ name: p.name, href: p.href })),
     };
   }
   return undefined;

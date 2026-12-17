@@ -62,8 +62,12 @@ function milestones(): Milestone[] {
   const firstWork = [...resume.work].sort((a, b) => a.start.localeCompare(b.start))[0];
   const items: (Milestone & { sort: string })[] = [
     ...resume.education
-      .filter((e) => e.start)
-      .map((e) => ({ sort: e.start!, year: year(e.start!), title: e.institution, detail: e.studyType })),
+      .filter((e) => e.start ?? e.end)
+      .map((e) => {
+        // Schools count from when they began; a degree with only an end date, from when it was earned.
+        const when = (e.start ?? e.end)!;
+        return { sort: when, year: year(when), title: e.institution, detail: e.studyType };
+      }),
     ...resume.work.map((w) => ({ sort: w.start, year: year(w.start), title: w.company, detail: w.role })),
     { sort: "9999", year: "Now", title: site.now[0]?.value ?? "Building", detail: "AI-native, full-stack, shipping" },
   ];
@@ -186,9 +190,10 @@ export default function AboutPage() {
           </p>
           <p>
             I started working in {year(CAREER_START)} and have not stopped. Progton Technologies taught me to ship for real
-            clients. Cognitive Clouds taught me to build inside a product-engineering team. At Progton Software, since
-            2021, I own products end to end: mobile apps, CRM platforms, the AWS infrastructure under them and the
-            pipelines that release them.
+            clients, from PSD designs to apps in the App Store and Play, and named me its best newcomer that first year.
+            CognitiveClouds taught me real-time products: live crypto prices, video and food delivery. At Progton
+            Software, since 2020, I lead the frontend team and own modules end to end, from React Native apps and
+            Next.js and Vue products to the AI assistant, token metering and payments in SmartLedger.AI.
           </p>
           <p>
             {spelled(yearsOfExperience())} years in, the lesson that matters most is that it takes the full spectrum of the software

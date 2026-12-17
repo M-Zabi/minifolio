@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Senior Full-Stack Engineer · Stack & Experience",
-  description: `Engineering stack, architecture experience and career timeline of ${site.name}: ${yearsOfExperience()}+ years shipping React Native, Next.js, TypeScript, Node.js, Laravel, PostgreSQL, AWS, Terraform, Playwright CI and AI agents.`,
+  description: `Engineering stack, architecture experience and career timeline of ${site.name}: ${yearsOfExperience()}+ years shipping React, Next.js, Vue, React Native, Node.js, Python, Ruby on Rails, payments and AI assistants.`,
   path: "/developer",
   useDefaultImage: false,
   keywords: recruiterKeywords(["Engineering Stack", "System Architecture", "Cloud Infrastructure"]),

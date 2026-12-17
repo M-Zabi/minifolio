@@ -16,7 +16,7 @@ export const contact = {
   faq: [
     {
       q: "What roles are you open to?",
-      a: "Senior and lead full-stack roles across mobile, web, cloud and AI. I'm based in Bengaluru.",
+      a: "Senior and lead full-stack roles across web, mobile, backend and AI. I'm in Bengaluru and open to remote or hybrid.",
     },
     {
       q: "Do you take contracts and freelance projects?",

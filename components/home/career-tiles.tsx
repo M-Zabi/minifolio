@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { BracesIcon, EyeIcon, PrinterIcon } from "lucide-react";
+import { BracesIcon, DownloadIcon, EyeIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
@@ -9,6 +9,7 @@ import { StatusDot } from "@/components/site/primitives";
 import { SheetLink, TileSheetLink, useHomeSheets } from "@/components/home/home-sheets";
 import { Tile, TileHeader } from "@/components/home/tile";
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/site";
 
 export type CareerEntry = {
   role: string;
@@ -182,8 +183,8 @@ export function ResumeTile({
               </SheetLink>
             </Button>
             <Button asChild variant="outline">
-              <a href="/resume?print=1" target="_blank" rel="noopener">
-                <PrinterIcon data-icon="inline-start" />
+              <a href={site.resumePdf} download>
+                <DownloadIcon data-icon="inline-start" />
                 PDF
               </a>
             </Button>

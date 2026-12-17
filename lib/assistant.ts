@@ -209,7 +209,7 @@ const BANK: readonly Question[] = [
     label: "Stack",
     for: ["role"],
     ask: ["What’s in the stack? Pick what applies, or type your own."],
-    options: ["React or Next.js", "React Native", "Node.js", "Laravel or PHP", "Python", "AWS"],
+    options: ["React or Next.js", "Vue.js or Nuxt.js", "React Native", "Node.js", "Python", "Ruby on Rails"],
     multi: true,
     fact: overlap,
   },

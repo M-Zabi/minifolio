@@ -8,31 +8,35 @@ const baseUrl = (/^https?:\/\//i.test(rawBaseUrl) ? rawBaseUrl : `https://${rawB
 
 export const site = {
   name: "Zabi",
+  /** The name on the résumé. */
+  fullName: "Mohammed Zabiullah",
+  /** The résumé as a PDF, in /public. Keep it in step with lib/resume.ts. */
+  resumePdf: "/Mohammed-Zabiullah-Resume.pdf",
   /** Short role used in titles and the header. */
   role: "Software engineer",
   /** Longer positioning line. */
-  title: "Full-stack software engineer",
+  title: "Senior full-stack engineer and frontend lead",
   tagline: "Full-stack software engineer for the AI era.",
   description:
-    "Zabi is a full-stack software engineer shipping across the whole spectrum: mobile apps, CRM platforms, APIs, AWS infrastructure, DevOps and CI, with AI built into how he works.",
-  bio: "I build software end to end: mobile apps, CRM and business platforms, the APIs and data models behind them, the AWS infrastructure they run on and the CI pipelines that keep them honest. I work AI-native, pairing with models and agents to move faster without lowering the bar.",
+    "Zabi is a senior full-stack engineer and frontend lead shipping across web, mobile, backend and AI: React, Next.js and Vue products, React Native apps, Node.js, Python and Rails services, payments and AI assistants.",
+  bio: "I build software end to end: web apps in React, Next.js and Vue, React Native apps all the way to the stores, the Node.js, Python and Rails services behind them, and the payments and AI features people depend on. I lead the frontend team at Progton Software, and I work AI-native, with Claude Code, Codex and Cursor in the loop, without lowering the bar.",
   /** The spectrum of work, used in marquees, the boot loader and the terminal. */
-  disciplines: ["Mobile apps", "CRM platforms", "Web apps", "APIs & data", "AWS", "DevOps", "CI & testing", "AI engineering"],
+  disciplines: ["Web apps", "Mobile apps", "Frontend leadership", "APIs & data", "AI assistants", "Payments", "CI/CD", "Modernization"],
   url: baseUrl,
   email: "mzabi37.acro@gmail.com",
   /** Optional: path to a portrait in /public (e.g. "/portrait.jpg"). The monogram seal is used when unset. */
   avatar: undefined as string | undefined,
   /** What's on the desk right now. Shown on the home seal tile and the about page. */
   now: [
-    { label: "Building", value: "SmartLedger.AI, AI-native accounting" },
+    { label: "Building", value: "The AI assistant in SmartLedger.AI" },
     { label: "Writing", value: "Essays on building with AI" },
     { label: "Playing", value: "The Blood of Dawnwalker" },
   ],
   /** Player-card achievements on the home page. Keep them in step with lib/resume.ts. */
   achievements: [
     { id: "fullstack", title: "Full Stack", detail: "Shipped mobile, web and backend for the same product", tier: "legendary", icon: "layers", unlocked: true },
-    { id: "cloud", title: "Cloud Native", detail: "Runs production on AWS, built with Terraform", tier: "epic", icon: "cloud", unlocked: true },
-    { id: "a11y", title: "Accessible by Default", detail: "Built accessibility into Fabric, for every product", tier: "epic", icon: "accessibility", unlocked: true },
+    { id: "lead", title: "Frontend Lead", detail: "Leads the frontend team at Progton Software", tier: "epic", icon: "users", unlocked: true },
+    { id: "cloud", title: "Ship It", detail: "Ships on AWS with CI/CD and release management", tier: "epic", icon: "cloud", unlocked: true },
     { id: "ai", title: "AI Pilot", detail: "Ships with LLMs and agents in the loop", tier: "rare", icon: "sparkles", unlocked: true },
     { id: "oss", title: "Maintainer", detail: "Next: maintain an open-source library", tier: "legendary", icon: "git", unlocked: false },
   ] as {
@@ -45,8 +49,8 @@ export const site = {
   }[],
   availability: {
     open: true,
-    label: "Available for senior software roles",
-    note: "Booking new work from Q1 2027",
+    label: "Open to senior and lead full-stack roles",
+    note: "Bengaluru, remote or hybrid",
   },
   location: {
     city: "Bengaluru",

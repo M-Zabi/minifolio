@@ -9,14 +9,14 @@ export const alt = `Résumé of ${resume.basics.name} — ${resume.basics.label}
 export default async function Image() {
   const years = yearsOfExperience();
   return renderOgCard({
-    eyebrow: "Curriculum Vitae · Printable & /resume.json",
+    eyebrow: "Résumé · PDF & /resume.json",
     title: `${resume.basics.name} — Résumé`,
-    subtitle: `${resume.basics.label}. ${years}+ years in production across mobile apps, CRM platforms, AWS infrastructure, CI/CD and AI engineering.`,
+    subtitle: `${resume.basics.label} · ${resume.basics.focus}. ${years}+ years owning modules end to end, from React and React Native to Python services, payments and AI assistants.`,
     badge: site.availability.label,
-    tags: ["TypeScript", "React Native", "Next.js", "Laravel", "PostgreSQL", "AWS"],
+    tags: ["React", "Next.js", "Vue", "React Native", "Node.js", "Python", "Rails", "AI"],
     stats: [
       { label: "Experience", value: `${years}+ Years · ${CAREER_START}` },
-      { label: "Degree", value: "BE · ECE" },
+      { label: "Degree", value: "B.E. · ECE" },
       { label: "Formats", value: "PDF · /resume.json" },
     ],
   });

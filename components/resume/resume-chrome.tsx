@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { motion } from "motion/react";
-import { BracesIcon, LinkIcon, MailIcon, PrinterIcon } from "lucide-react";
+import { BracesIcon, DownloadIcon, LinkIcon, MailIcon, PrinterIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ProofTick } from "@/components/motion/proof-mark";
@@ -30,27 +30,33 @@ export function ResumeToolbar({ updated }: { updated: string }) {
       <div className="flex flex-col gap-1">
         <p className="font-serif text-title">Résumé</p>
         <p className="text-sm text-muted-foreground">
-          Last updated <time className="numerals">{updated}</time> · Prints cleanly to A4 and US Letter
+          Last updated <time className="numerals">{updated}</time> · Three pages, as a PDF or printed from here
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
+        <Button asChild size="lg">
+          <a href={site.resumePdf} download>
+            <DownloadIcon data-icon="inline-start" />
+            Download PDF
+          </a>
+        </Button>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button onClick={() => window.print()} size="lg">
-              <PrinterIcon data-icon="inline-start" />
-              Download PDF
+            <Button variant="outline" size="icon-lg" onClick={() => window.print()} aria-label="Print this page" className="max-sm:hidden">
+              <PrinterIcon />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Opens the print dialog. Choose “Save as PDF”.</TooltipContent>
+          <TooltipContent>Print this page</TooltipContent>
         </Tooltip>
         <Button
           variant="outline"
           size="lg"
           onClick={() => void copy(`${window.location.origin}${window.location.pathname}`)}
           aria-live="polite"
+          className="max-sm:aspect-square max-sm:px-0"
         >
           {copied ? <ProofTick className="size-4" /> : <LinkIcon data-icon="inline-start" />}
-          {copied ? "Link copied" : "Copy link"}
+          <span className="max-sm:sr-only">{copied ? "Link copied" : "Copy link"}</span>
         </Button>
         <Tooltip>
           <TooltipTrigger asChild>
@@ -161,6 +167,10 @@ export function ResumeAside({ glance }: { glance: { label: string; value: string
           </p>
           <a href={`mailto:${site.email}`} className="link-ink break-all text-muted-foreground">
             {site.email}
+          </a>
+          <a href={site.resumePdf} download className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+            <DownloadIcon className="size-3.5" aria-hidden />
+            Download the PDF
           </a>
           <a href="/resume.json" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
             <BracesIcon className="size-3.5" aria-hidden />

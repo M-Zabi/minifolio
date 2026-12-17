@@ -48,7 +48,7 @@ export default function ContactPage() {
                 ),
               },
               { label: "Open to", value: "Roles", caption: site.availability.label },
-              { label: "Booking", value: "Q1 ’27", caption: site.availability.note, ink: true },
+              { label: "Working", value: "Hybrid", caption: site.availability.note, ink: true },
             ]}
           />
         }

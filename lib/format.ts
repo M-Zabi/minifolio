@@ -23,6 +23,8 @@ export function formatYearMonth(value: string) {
 
 /** "2023-03", undefined -> "Mar 2023 – Present"; "2019", "2020" -> "2019 – 2020" */
 export function formatRange(start: string, end?: string) {
+  // A role that began and ended in the same period reads as that period, not "2020 – 2020".
+  if (end === start) return formatYearMonth(start);
   return `${formatYearMonth(start)} – ${end ? formatYearMonth(end) : "Present"}`;
 }
 
@@ -52,7 +54,8 @@ export function formatDate(value: string) {
 }
 
 export function readingMinutes(text: string) {
-  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const plain = text.replace(/!\[[^\]]*\]\([^)]*\)/g, " ");
+  const words = plain.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 230));
 }
 

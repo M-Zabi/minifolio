@@ -3,11 +3,11 @@
 import { useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion, type Variants } from "motion/react";
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon, MailIcon, PrinterIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon, DownloadIcon, MailIcon } from "lucide-react";
 import { openContactSheet } from "@/components/contact/contact-sheet";
 import { FullPageLink, homeScroller, type SheetData, type SheetNav, type View } from "@/components/home/home-sheets";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
-import { emphasizeMetrics } from "@/components/resume/metrics";
+import { highlight } from "@/components/resume/metrics";
 import { PaperSheet, SheetItem } from "@/components/site/paper-sheet";
 import { TechBody } from "@/components/stack/tech-sheet";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,7 @@ import { WorkVisual } from "@/components/works/work-cover";
 import { WorkName } from "@/components/works/work-logo";
 import { formatDate, formatDuration, formatRange, pad, toRoman } from "@/lib/format";
 import { CAREER_START, resume, yearsOfExperience } from "@/lib/resume";
+import { site } from "@/lib/site";
 import { stackGroups, stackItems } from "@/lib/stack";
 import { techEntry } from "@/lib/tech";
 
@@ -93,10 +94,10 @@ function Career() {
               </h3>
               <p className="max-w-[58ch] text-pretty">{job.summary}</p>
               <ul className="flex flex-col gap-2.5">
-                {job.highlights.map((highlight) => (
-                  <li key={highlight} className="relative max-w-[60ch] pl-5 leading-relaxed text-pretty text-muted-foreground">
+                {job.highlights.map((item) => (
+                  <li key={item} className="relative max-w-[60ch] pl-5 leading-relaxed text-pretty text-muted-foreground">
                     <span aria-hidden className="absolute top-[0.8em] left-0 h-px w-2.5 bg-vermilion" />
-                    {emphasizeMetrics(highlight)}
+                    {highlight(item)}
                   </li>
                 ))}
               </ul>
@@ -223,8 +224,8 @@ function frameOf(view: View, data: SheetData, nav: SheetNav): Frame | null {
         body: <SheetItem className="max-sm:-mx-5 max-sm:-my-6 max-sm:overflow-x-clip min-[400px]:max-sm:-mx-6 sm:rounded-xl sm:bg-paper-shade sm:p-6">{data.resume}</SheetItem>,
         actions: (
           <Button asChild variant="outline">
-            <a href="/resume?print=1" target="_blank" rel="noopener">
-              <PrinterIcon data-icon="inline-start" />
+            <a href={site.resumePdf} download>
+              <DownloadIcon data-icon="inline-start" />
               PDF
             </a>
           </Button>

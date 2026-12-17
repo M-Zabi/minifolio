@@ -22,7 +22,7 @@ export function GET() {
     },
     work: resume.work.map((w) => ({
       name: w.company,
-      position: w.role,
+      position: w.focus ? `${w.role} · ${w.focus}` : w.role,
       url: w.url,
       location: w.location,
       startDate: w.start,
@@ -33,10 +33,9 @@ export function GET() {
     projects: resume.projects.map((p) => ({
       name: p.name,
       description: p.summary,
-      roles: [p.role],
+      type: p.tags,
       keywords: p.stack,
       url: p.url ?? (p.href ? `${site.url}${p.href}` : undefined),
-      startDate: p.year,
     })),
     education: resume.education.map((e) => ({
       institution: e.institution,
@@ -45,6 +44,7 @@ export function GET() {
       startDate: e.start,
       endDate: e.end,
     })),
+    awards: resume.awards.map((a) => ({ title: a.title, awarder: a.awarder, date: a.date })),
     certificates: resume.certificates.map((c) => ({ name: c.name, issuer: c.issuer, date: c.date, url: c.url })),
     skills: resume.skills.map((g) => ({ name: g.group, keywords: g.items.map((i) => i.name) })),
     languages: resume.languages,
