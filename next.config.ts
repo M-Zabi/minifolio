@@ -66,6 +66,7 @@ const nextConfig: NextConfig = {
       { source: "/:path+", headers: [{ key: "Content-Security-Policy", value: csp({ evalAllowed: false }) }] },
       { source: "/artifacts/:path*", headers: imageCacheHeader },
       { source: "/designer/:path*", headers: imageCacheHeader },
+      { source: "/images/:path*", headers: imageCacheHeader },
       { source: "/memes/:path*", headers: imageCacheHeader },
     ];
   },

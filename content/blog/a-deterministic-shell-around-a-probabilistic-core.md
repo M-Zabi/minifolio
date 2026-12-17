@@ -40,6 +40,8 @@ Draw the request path and put the model in the middle. Everything around it is o
 
 The core is allowed to be clever. The shell is not. The shell is the part I can test, type-check and reason about at three in the morning, which is exactly why it owns every decision that matters.
 
+![System architecture diagram showing a Deterministic Shell wrapping a small isolated Probabilistic Core: firm rules or cached approved answers fast-path past the model, while model output passes through Zod safeParse, knownHeads domain validation, a strict Suggestion-to-Entry approval type boundary, manual-entry fallbacks on null or timeout, and a replayable ProposalRecord audit log](/images/blog/shell-and-core-architecture.webp "Fig. 01 · A deterministic shell around a probabilistic core: suggest, never post")
+
 ## Parse, never trust
 
 The first line of the shell is a schema. A model's output is text until code proves otherwise, and the proof is a parser, not a hopeful `JSON.parse`:
@@ -98,6 +100,8 @@ A confidence score is only useful if it changes what the system does. In practic
 | Failed to parse | Nothing happened | Manual entry, no suggestion shown |
 
 Two cautions. A model's own sense of certainty is not calibrated. A number it reports about itself is a hint, not a probability. The confidence we route on comes from evidence: agreement with the firm's past corrections, agreement with a rule, and how often suggestions like it were accepted in evaluation. And the route depends on reversibility as much as on confidence. A wrong, easily reversed suggestion is an inconvenience; a wrong irreversible one is an incident.
+
+![Routing matrix mapping evidence-based confidence and reversibility across four routes: pre-filled 1-click accept, standard review queue, flagged top of queue, and manual-entry fallback on parse failure or timeout](/images/blog/shell-confidence-routing.webp "Fig. 02 · Confidence and reversibility as a routing policy across four outcomes")
 
 ## Fallbacks are features
 

@@ -82,6 +82,8 @@ SmartLedger shows every suggestion with its reason and the similar past entries 
 
 Provenance also makes failures debuggable. When an answer is wrong, the first question is "what was it shown?" With ids in the record, that question takes one query to answer instead of an afternoon.
 
+![Four-stage context read path diagram showing SQL tenant isolation via WHERE firm_id before vector ranking, sourceVersion freshness checks against stale cached embeddings, rank-trim-and-delimit token budgeting, end-to-end contextIds provenance, cascade deletion across source records and embeddings, and an untrusted-content trust boundary](/images/blog/context-read-path.webp "Fig. 01 · Prompt assembly as a database read path: isolation, freshness, budgets, and provenance")
+
 ## Spend the context budget deliberately
 
 A large context window is not free. Every extra token adds latency and cost, and past a point it makes answers worse, because the important fact is buried among things that merely look related.
@@ -98,6 +100,8 @@ What has worked for me:
 When an answer is wrong, there are two very different failures: the right information was never retrieved, or it was retrieved and the model ignored it. Mixing them makes both impossible to fix.
 
 So retrieval has its own evaluation set: questions paired with the records that should come back. It runs in CI next to the end-to-end evaluations, and a change to chunking, embeddings or ranking has to keep recall where it was before it can ship. Most of the quality gains I have seen came from this layer, not from changing models.
+
+![Fault-isolation diagram splitting a wrong AI answer into Failure A at the retrieval layer guarded by a dedicated CI retrieval recall evaluation versus Failure B at the generation layer guarded by an end-to-end extraction evaluation](/images/blog/context-dual-evals.webp "Fig. 02 · Isolating retrieval failures from generation failures with separate CI evaluations")
 
 ## Retrieved text is still untrusted
 

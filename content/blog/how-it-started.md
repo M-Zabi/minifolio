@@ -26,6 +26,8 @@ Since then the surface has grown: mobile apps in two stores, CRM and business pl
 
 Today I work AI-native, with models and agents drafting and testing alongside me. I have written about how in a short series, starting with [the shape of an AI-native day](/blog/the-shape-of-an-ai-native-day).
 
+![Engineering progression diagram tracing Physics & Chemistry, Electronics & Communication, Full-Spectrum Shipping across all eight workflow stages from Requirements to Support, and AI-Native Engineering, supported by three constants: Measure before you believe, Plan the moves, and Put in the work](/images/blog/how-it-started-arc.webp "Fig. 01 · From physics homework to the full eight-stage software workflow, resting on three unchanged instincts")
+
 ## What stayed the same
 
 The tools changed several times over. The instinct did not: measure before you believe, plan the moves before you make them, and be ready to put in the work. Physics taught me the first, long RPGs the second, and every product I have shipped the third.

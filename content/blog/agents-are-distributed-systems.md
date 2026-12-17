@@ -89,6 +89,8 @@ The state of a run belongs in storage: a workflow record with each step, its inp
 
 This is also where people fit in naturally. "Waiting for approval" is just another state in the workflow, one that can last a minute or a week without holding anything open.
 
+![Durable agent execution loop diagram showing external code limits on steps, deadlines, tokens, and repetition above a four-stage checkpointed workflow: stored durable state, scoped tool proposal, server-side Zod validation plus per-call authorization plus intent-keyed idempotency, world effects or approval pauses, and a correlated run trace](/images/blog/agents-durable-workflow.webp "Fig. 01 · The durable agent execution loop: checkpointed state, budgets, idempotent tools, and full traces")
+
 ## People at the irreversible edges
 
 Not every action needs a human. The ones that cannot be undone, or that leave the system, do. I classify every tool before it ships:
@@ -112,6 +114,8 @@ You cannot filter your way out of this; there is no reliable way to recognise ev
 - **Keep untrusted content away from powerful tools.** A run that processes inbound documents does not also hold the tool that sends outbound messages.
 - **Allow-list destinations.** Outbound requests go only to known domains; anything else is refused by code, not by judgement.
 - **Make exfiltration visible.** Actions that move data out of the system always reach a person first, which is the table above doing its job.
+
+![Two-part security diagram pairing four tool approval tiers—Read, Reversible write, Leaves the system, and Irreversible—with an architectural prompt-injection boundary enforcing capability isolation, split tools, code allow-lists, and human approval before outbound exfiltration](/images/blog/agents-security-boundary.webp "Fig. 02 · Tool approval tiers and capability isolation against prompt injection")
 
 ## Observe everything
 

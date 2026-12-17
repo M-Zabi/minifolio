@@ -80,6 +80,8 @@ A pipeline is the one reviewer that never gets tired, never feels rushed on a Fr
 
 Fast matters here. A pipeline that takes twenty minutes gets skipped; one that takes seven gets respected. Making CI quick was some of the most valuable work I have done, precisely because it made the honest answer the convenient one.
 
+![Four-gate verification funnel showing an AI-drafted change passing through Shared Zod and TypeScript contracts, Failing Test First, Slow Human Review, and 7-minute GitHub Actions CI before merging on evidence, with a fail-fast feedback loop back to the agent](/images/blog/trust-verification-pipeline.webp "Fig. 01 · Four gates from fast draft to trusted merge, with fail-fast loops back to the agent")
+
 ## When the agent goes hunting
 
 Verification is not only defence. Some of my favourite uses of AI sit on this side of the line:
@@ -89,6 +91,8 @@ Verification is not only defence. Some of my favourite uses of AI sit on this si
 - **Log reading.** Paste a production stack trace and the relevant code and ask for three hypotheses ranked by likelihood. It is right more often than I expected, and fast even when it is wrong.
 
 The machine is good at searching. I am still the one who decides what was found.
+
+![Symmetrical verification diagram placing AI as Drafter on the left and AI as Investigator on the right—handling regression bisects, flaky-test clustering, and ranked log hypotheses—separated by deterministic checks and human judgement in the center](/images/blog/trust-both-sides.webp "Fig. 02 · AI working on both sides of the verification line, with tests and human judgement holding the center")
 
 ## A short checklist
 

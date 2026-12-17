@@ -30,6 +30,8 @@ So the features we built were narrow on purpose:
 
 Each one saves a person real time. None of them takes a decision away from that person.
 
+![Three narrow CRM AI workflow lanes—Drafting not sending, Triage not answering, and Pointing not deciding—separated from permanent state by a vermilion Human Approval Gate with Accept, Edit, and Discard controls](/images/blog/product-crm-workflows.webp "Fig. 01 · Three narrow CRM workflows separated by the human approval gate")
+
 ## Keep a human in the loop, on purpose
 
 "Human in the loop" can be a slogan or a design. I try to make it a design.
@@ -75,6 +77,8 @@ A language model is a remote dependency that is slow, expensive and occasionally
 Shipping is the start of the work, not the end. For every AI feature we log, with care for privacy, which prompt version ran, which model answered, how long it took, what it cost, and what the person did next: accepted, edited or discarded.
 
 That last signal is the one that matters. Accuracy on an evaluation set tells you the model is capable. Acceptance in production tells you it is *useful*. When the two disagree, production wins, and the evaluation set has a gap to fill.
+
+![Production AI architecture and continuous evaluation flywheel connecting CRM events, metered model execution with caching and tiering, a strict schema validation gate with a quiet non-AI fallback, Human-in-the-Loop Accept/Edit/Discard UI, privacy-safe telemetry, and a CI evaluation suite gating versioned prompt pull requests](/images/blog/product-eval-flywheel.webp "Fig. 02 · Production budgets, quiet fallbacks, and the continuous evaluation flywheel")
 
 ## The quiet part
 

@@ -67,6 +67,8 @@ There are things I do not hand over, and the list has not shrunk:
 
 None of this is AI scepticism. It is the same division of labour I would want with any very fast, very well-read collaborator who has never met our users.
 
+![Diagram of the five-stage AI-native loop showing Question, Frame, Draft, Verify, and Decide across a Human Judgement lane and a Models & Tests lane, with a red re-draft loop whenever verification fails](/images/blog/ai-native-day-loop.webp "Fig. 01 · The five-stage AI-native loop from rough sentence to owned merge")
+
 ## Across the whole workflow
 
 I build across the whole spectrum, from mobile apps to the AWS account underneath them, so AI shows up at every stage. Roughly:
@@ -86,6 +88,8 @@ The table is tidy; real days are not. But the pattern holds. AI widens what one 
 ## What changed, and what did not
 
 What changed: I spend far less time on the mechanical middle of the work and far more on its two ends, understanding the problem and judging the result. I explore more options before committing, because exploring is cheap now. I write more tests, because writing them is cheap now too.
+
+![Proportional comparison of a traditional engineering day versus an AI-native day, illustrating how the mechanical middle shrinks while problem framing and verification expand](/images/blog/ai-native-hours-shift.webp "Fig. 02 · How the hours moved: the mechanical middle shrinks while framing and judgement expand")
 
 What did not change: software is still made of decisions, and somebody still has to make them and answer for them. The craft is still the craft. If anything, the bar has moved up. When anyone can produce a plausible change in a minute, the value is in knowing which change is right.
 

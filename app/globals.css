@@ -821,6 +821,12 @@
     & img {
       border-radius: var(--radius-xl);
     }
+    & .prose-figure {
+      margin-block: 2.25em;
+    }
+    & .prose-figure img {
+      border-radius: 0;
+    }
     /* GFM tables: ruled like a ledger, no boxes. */
     & .prose-table {
       overflow-x: auto;
