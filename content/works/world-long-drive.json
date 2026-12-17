@@ -2,13 +2,13 @@
   "slug": "world-long-drive",
   "order": 8,
   "title": "World Long Drive",
-  "description": "Event pages, athlete profiles and live results for the sport of long-drive golf.",
+  "description": "Golf leaderboard management and ticketing for the sport of long-drive golf: event pages, live leaderboards and tickets.",
   "category": "Sports · Live events",
   "kind": "web",
   "accent": "oklch(0.44 0.12 275)",
   "start": 2021,
-  "company": "Cognitive Clouds",
-  "role": "Full-stack engineer",
+  "company": "Progton Software",
+  "role": "Frontend lead",
   "platforms": [
     "Web",
     "Mobile web"
@@ -16,8 +16,8 @@
   "status": "Shipped",
   "tags": [
     "Sports",
-    "Web",
-    "Real-time"
+    "Leaderboards",
+    "Ticketing"
   ],
   "stack": [
     "next",
@@ -36,8 +36,8 @@
     ]
   },
   "brief": [
-    "Long-drive golf is a sport of seconds and yards: athletes get a few minutes to hit their longest drive, and fans want to see the leaderboard move as it happens.",
-    "I built parts of the web experience: event schedules, athlete profiles and the live results that update while a round is under way. The challenge was traffic that arrives all at once, the moment an event goes live."
+    "World Long Drive is the sport of hitting a golf ball as far as possible, and its events need three things at once: pages fans can find, leaderboards that keep up with the action, and tickets.",
+    "I led the frontend: the leaderboard management the event team runs results from, the live leaderboards fans follow, and the ticketing flow, all fast enough for the moment an event goes live."
   ],
   "architecture": [
     {
@@ -51,6 +51,10 @@
     {
       "label": "Live results",
       "detail": "Results pushed to the leaderboard as they are entered"
+    },
+    {
+      "label": "Ticketing",
+      "detail": "Event tickets sold and checked from the same platform"
     },
     {
       "label": "Edge",

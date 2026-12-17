@@ -512,9 +512,104 @@ function Clip({ answer, seen, live, order = 0, playing = false, className }: { a
   );
 }
 
+/** A participant filming an answer: the task, a progress bar, the timer and the record controls. */
+function RecordingPhone({
+  look,
+  backdrop,
+  steps,
+  heading,
+  prompt,
+  metric,
+  left,
+  right,
+  rightIcon,
+  live,
+  seen,
+  className,
+}: {
+  look: Look;
+  backdrop: ReactNode;
+  /** How far through each step: 1 done, 0 not started. */
+  steps: number[];
+  heading: string;
+  prompt: string;
+  metric: string;
+  left: string;
+  right: string;
+  rightIcon?: ReactNode;
+  live: boolean;
+  seen: boolean;
+  className?: string;
+}) {
+  const ring = 2 * Math.PI * 20;
+  return (
+      <div className={cn("aspect-[9/19] rounded-[3.6cqw] bg-[oklch(0.17_0_0)] p-[0.6cqw] shadow-[0_2.4cqw_5cqw_-1.6cqw_oklch(0.2_0.1_265/0.6)]", className)}>
+        <div className="relative flex h-full flex-col overflow-hidden rounded-[3.1cqw] px-[1.7cqw] pt-[1.3cqw] pb-[1.6cqw] text-white">
+          <Respondent look={look} talking={live} delay={0.4} close>
+            {backdrop}
+          </Respondent>
+          <span className="absolute inset-0 bg-[linear-gradient(to_bottom,oklch(0.2_0.06_265/0.82),oklch(0.2_0.06_265/0.5)_24%,transparent_38%,transparent_66%,oklch(0.15_0.04_265/0.75))]" />
+          <div className="relative flex items-center justify-between text-[1.05cqw] font-medium numerals">
+            <span>9:41</span>
+            <span className="h-[1.4cqw] w-[6cqw] rounded-full bg-black" />
+            <span className="h-[0.8cqw] w-[1.8cqw] rounded-[0.25cqw] bg-white/90" />
+          </div>
+          <div className="relative mt-[1.6cqw] flex gap-[0.5cqw]">
+            {steps.map((done, i) => (
+              <span key={i} className="h-[0.45cqw] flex-1 overflow-hidden rounded-full bg-white/30">
+                <motion.span className="block h-full origin-left rounded-full bg-white" initial={{ scaleX: 0 }} animate={{ scaleX: seen ? done : 0 }} transition={{ duration: 1.2, ease: EASE_OUT_EXPO, delay: 0.3 + i * 0.2 }} />
+              </span>
+            ))}
+          </div>
+          <span className="relative mt-[1.1cqw] text-[1.05cqw] text-white/80">{heading}</span>
+          <span className="relative mt-[0.3cqw] text-[1.75cqw] leading-[1.22] font-semibold tracking-tight text-balance">{prompt}</span>
+
+          <div className="relative mt-auto flex flex-col items-center gap-[1.2cqw]">
+            <span className="flex items-center gap-[0.7cqw] rounded-full bg-black/45 px-[1.2cqw] py-[0.45cqw] text-[1.2cqw] font-medium numerals">
+              <motion.i className="size-[0.9cqw] rounded-full bg-[#ff4d4d]" animate={live ? { opacity: [1, 0.25, 1] } : { opacity: 1 }} transition={live ? { duration: 1.4, repeat: Infinity } : { duration: 0.2 }} />
+              {metric}
+            </span>
+            <div className="flex w-full items-center justify-between text-[0.95cqw]">
+              <span className="flex w-[5cqw] flex-col items-center gap-[0.5cqw]">
+                <span className="grid size-[3cqw] place-items-center rounded-full bg-white/20">
+                  <RotateCcwIcon className="size-[1.4cqw]" />
+                </span>
+                {left}
+              </span>
+              <span className="relative grid size-[6cqw] place-items-center">
+                <svg viewBox="0 0 48 48" className="absolute inset-0 size-full -rotate-90">
+                  <circle cx="24" cy="24" r="20" fill="none" stroke="white" strokeOpacity="0.35" strokeWidth="3.5" />
+                  <motion.circle
+                    cx="24"
+                    cy="24"
+                    r="20"
+                    fill="none"
+                    stroke="white"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    strokeDasharray={ring}
+                    initial={{ strokeDashoffset: ring }}
+                    animate={{ strokeDashoffset: seen ? ring * 0.3 : ring }}
+                    transition={{ duration: 1.6, ease: EASE_OUT_EXPO, delay: 0.5 }}
+                  />
+                </svg>
+                <span className="size-[2cqw] rounded-[0.45cqw] bg-[#ff4d4d]" />
+              </span>
+              <span className="flex w-[5cqw] flex-col items-center gap-[0.5cqw]">
+                <span className={cn("grid size-[3cqw] place-items-center rounded-full", ACCENT)}>
+                  {rightIcon ?? <ArrowRightIcon className="size-[1.4cqw]" />}
+                </span>
+                {right}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+  );
+}
+
 export function SurveyScene({ work, live, seen, mark }: SceneProps) {
   const { heading, metric, items } = work.screen;
-  const ring = 2 * Math.PI * 20;
   return (
     <>
       <Float live={live} delay={0.8} className={cn("absolute right-[15%] left-[4.5%] h-full", mark ? "top-[calc(5%+6.6cqw)]" : "top-[16%]")}>
@@ -546,75 +641,26 @@ export function SurveyScene({ work, live, seen, mark }: SceneProps) {
       </Float>
 
       <Float live={live} className={cn("absolute right-[5%] w-[22.5cqw]", mark ? "top-[7%]" : "top-[14%]")}>
-        <div className="aspect-[9/19] rotate-[3deg] rounded-[3.6cqw] bg-[oklch(0.17_0_0)] p-[0.6cqw] shadow-[0_2.4cqw_5cqw_-1.6cqw_oklch(0.2_0.1_265/0.6)]">
-          <div className="relative flex h-full flex-col overflow-hidden rounded-[3.1cqw] px-[1.7cqw] pt-[1.3cqw] pb-[1.6cqw] text-white">
-            <Respondent look={ON_CAMERA} talking={live} delay={0.4} close>
-              <Kitchen />
-            </Respondent>
-            <span className="absolute inset-0 bg-[linear-gradient(to_bottom,oklch(0.2_0.06_265/0.82),oklch(0.2_0.06_265/0.5)_24%,transparent_38%,transparent_66%,oklch(0.15_0.04_265/0.75))]" />
-            <div className="relative flex items-center justify-between text-[1.05cqw] font-medium numerals">
-              <span>9:41</span>
-              <span className="h-[1.4cqw] w-[6cqw] rounded-full bg-black" />
-              <span className="h-[0.8cqw] w-[1.8cqw] rounded-[0.25cqw] bg-white/90" />
-            </div>
-            <div className="relative mt-[1.6cqw] flex gap-[0.5cqw]">
-              {[1, 0.55, 0, 0, 0].map((done, i) => (
-                <span key={i} className="h-[0.45cqw] flex-1 overflow-hidden rounded-full bg-white/30">
-                  <motion.span className="block h-full origin-left rounded-full bg-white" initial={{ scaleX: 0 }} animate={{ scaleX: seen ? done : 0 }} transition={{ duration: 1.2, ease: EASE_OUT_EXPO, delay: 0.3 + i * 0.2 }} />
-                </span>
-              ))}
-            </div>
-            <span className="relative mt-[1.1cqw] text-[1.05cqw] text-white/80">{heading}</span>
-            <span className="relative mt-[0.3cqw] text-[1.75cqw] leading-[1.22] font-semibold tracking-tight text-balance">Show us where the good snacks live.</span>
-
-            <div className="relative mt-auto flex flex-col items-center gap-[1.2cqw]">
-              <span className="flex items-center gap-[0.7cqw] rounded-full bg-black/45 px-[1.2cqw] py-[0.45cqw] text-[1.2cqw] font-medium numerals">
-                <motion.i className="size-[0.9cqw] rounded-full bg-[#ff4d4d]" animate={live ? { opacity: [1, 0.25, 1] } : { opacity: 1 }} transition={live ? { duration: 1.4, repeat: Infinity } : { duration: 0.2 }} />
-                {metric}
-              </span>
-              <div className="flex w-full items-center justify-between text-[0.95cqw]">
-                <span className="flex w-[5cqw] flex-col items-center gap-[0.5cqw]">
-                  <span className="grid size-[3cqw] place-items-center rounded-full bg-white/20">
-                    <RotateCcwIcon className="size-[1.4cqw]" />
-                  </span>
-                  {items[0]}
-                </span>
-                <span className="relative grid size-[6cqw] place-items-center">
-                  <svg viewBox="0 0 48 48" className="absolute inset-0 size-full -rotate-90">
-                    <circle cx="24" cy="24" r="20" fill="none" stroke="white" strokeOpacity="0.35" strokeWidth="3.5" />
-                    <motion.circle
-                      cx="24"
-                      cy="24"
-                      r="20"
-                      fill="none"
-                      stroke="white"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                      strokeDasharray={ring}
-                      initial={{ strokeDashoffset: ring }}
-                      animate={{ strokeDashoffset: seen ? ring * 0.3 : ring }}
-                      transition={{ duration: 1.6, ease: EASE_OUT_EXPO, delay: 0.5 }}
-                    />
-                  </svg>
-                  <span className="size-[2cqw] rounded-[0.45cqw] bg-[#ff4d4d]" />
-                </span>
-                <span className="flex w-[5cqw] flex-col items-center gap-[0.5cqw]">
-                  <span className={cn("grid size-[3cqw] place-items-center rounded-full", ACCENT)}>
-                    <ArrowRightIcon className="size-[1.4cqw]" />
-                  </span>
-                  {items[1]}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <RecordingPhone
+          look={ON_CAMERA}
+          backdrop={<Kitchen />}
+          steps={[1, 0.55, 0, 0, 0]}
+          heading={heading}
+          prompt="Show us where the good snacks live."
+          metric={metric}
+          left={items[0]}
+          right={items[1]}
+          live={live}
+          seen={seen}
+          className="rotate-[3deg]"
+        />
       </Float>
     </>
   );
 }
 
 /* ---------------------------------------------------------------------------
- * Fabric: its own weave, pulled tight, with the system made from it on top
+ * Fabric: a video diary kept over days, on the weave of its own logo
  * ------------------------------------------------------------------------- */
 
 /** Strip width and spacing, taken from the logo. */
@@ -696,86 +742,129 @@ function Weave({ seen, className }: { seen: boolean; className?: string }) {
   );
 }
 
-const FABRIC_TOKENS = [
-  { name: "Cyan", hex: "#00AEEF" },
-  { name: "Ink", hex: "#231F20" },
-  { name: "White", hex: "#FFFFFF" },
+const DIARIST: Look = { skin: "#a8714e", hair: "#1e1714", top: "#00aeef", wall: "#e9dcc6", style: "short" };
+
+/** Where the diary was filmed each day. Shapes sit in the same 120 × 160 space as a respondent. */
+function Bedroom() {
+  return (
+    <>
+      <rect x="-6" y="34" width="30" height="42" rx="1.5" fill="#f7efe0" />
+      <path d="M-3 37H8V54H-3ZM11 37H21V54H11ZM-3 57H8V73H-3ZM11 57H21V73H11Z" fill="#dff0f7" />
+      <rect x="101" y="58" width="3" height="60" fill="#a9744a" />
+      <path d="M94 46H111L107 58H98Z" fill="#f2c14e" />
+    </>
+  );
+}
+
+function Commute() {
+  return (
+    <>
+      <rect x="-20" y="36" width="44" height="32" rx="3" fill="#a9c7d9" />
+      <rect x="94" y="36" width="44" height="32" rx="3" fill="#a9c7d9" />
+      <rect x="-20" y="66" width="160" height="3" fill="#8b98a8" />
+      <rect x="103" y="31" width="3" height="100" fill="#e0a526" />
+    </>
+  );
+}
+
+/** The days so far: two filmed, one being filmed now, one still to come. */
+const DIARY: { day: number; title: string; look?: Look; backdrop?: ReactNode; time?: string }[] = [
+  { day: 1, title: "Where the day starts", look: { ...DIARIST, wall: "#e9dcc6" }, backdrop: <Bedroom />, time: "1:12" },
+  { day: 2, title: "The commute", look: { ...DIARIST, wall: "#cdd6e4" }, backdrop: <Commute />, time: "0:47" },
+  { day: 3, title: "Your morning, start to finish", look: { ...DIARIST, wall: "#b9cbd6" }, backdrop: <Kitchen /> },
+  { day: 4, title: "Lunch, wherever it happens" },
 ];
+const DAYS = 7;
+const TODAY = 3;
+const progress = (i: number) => (i + 1 < TODAY ? 1 : i + 1 === TODAY ? 0.55 : 0);
 
 export function WeaveScene({ work, live, seen }: SceneProps) {
   const { heading, metric, items } = work.screen;
   return (
     <>
       <Weave seen={seen} className="absolute -top-[16%] -right-[16%] w-[76cqw] rotate-[11deg]" />
-      <Float live={live} className="absolute top-[18%] left-[5%] w-[43cqw]">
-        <div className={cn("flex flex-col gap-[1.7cqw] rounded-[1.8cqw] bg-card p-[2.2cqw] ring-1 ring-foreground/10", FLOATING)}>
-          <span className="flex items-baseline justify-between text-[1.15cqw] text-muted-foreground">
-            {heading}
-            <span>One source, web and mobile</span>
+      <Float live={live} className="absolute top-[18%] left-[5%] w-[42cqw]">
+        <div className={cn("flex flex-col gap-[1.5cqw] rounded-[1.8cqw] bg-card p-[2.2cqw] ring-1 ring-foreground/10", FLOATING)}>
+          <span className="flex items-baseline justify-between text-[1.1cqw] text-muted-foreground">
+            Diary study
+            <span className="numerals">{DAYS} days · 12 people</span>
           </span>
-          <div className="grid grid-cols-3 gap-[1cqw]">
-            {FABRIC_TOKENS.map(({ name, hex }, i) => (
-              <motion.span
-                key={name}
-                className="flex flex-col gap-[0.8cqw]"
-                initial={{ opacity: 0, y: "10%" }}
-                animate={{ opacity: seen ? 1 : 0, y: seen ? "0%" : "10%" }}
-                transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.3 + i * 0.08 }}
-              >
-                <span className="h-[8cqw] rounded-[1cqw] ring-1 ring-foreground/12 ring-inset" style={{ background: hex }} />
-                <span className="flex flex-col gap-[0.1cqw]">
-                  <span className="text-[1.25cqw] font-medium">{name}</span>
-                  <span className="text-[1cqw] text-muted-foreground numerals">{hex}</span>
-                </span>
-              </motion.span>
+          <span className="text-[1.8cqw] leading-tight font-semibold tracking-tight">A week of mornings</span>
+          <div aria-hidden className="flex gap-[0.5cqw]">
+            {Array.from({ length: DAYS }, (_, i) => (
+              <span key={i} className="h-[0.55cqw] flex-1 overflow-hidden rounded-full bg-foreground/10">
+                <motion.span
+                  className={cn("block h-full origin-left rounded-full", ACCENT)}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: seen ? progress(i) : 0 }}
+                  transition={{ duration: 1, ease: EASE_OUT_EXPO, delay: 0.3 + i * 0.1 }}
+                />
+              </span>
             ))}
           </div>
-          <div className="flex items-end gap-[2cqw] border-t border-foreground/10 pt-[1.7cqw]">
-            <span className="text-[7.4cqw] leading-[0.78] font-semibold tracking-tight">{metric}</span>
-            <span className="flex flex-1 flex-col gap-[0.5cqw]">
-              {[100, 72, 48, 24].map((strength, i) => (
-                <motion.span
-                  key={strength}
-                  className="h-[1cqw] origin-left rounded-full"
-                  style={{ width: `${100 - i * 18}%`, background: `color-mix(in oklch, var(--accent) ${strength}%, var(--card))` }}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: seen ? 1 : 0 }}
-                  transition={{ duration: 1, ease: EASE_OUT_EXPO, delay: 0.5 + i * 0.08 }}
-                />
-              ))}
-            </span>
-          </div>
+          <ol className="flex flex-col">
+            {DIARY.map((entry, i) => {
+              const today = entry.day === TODAY;
+              const later = entry.day > TODAY;
+              return (
+                <motion.li
+                  key={entry.day}
+                  className="flex items-center gap-[1.3cqw] border-t border-foreground/8 py-[1cqw]"
+                  initial={{ opacity: 0, x: "-3%" }}
+                  animate={{ opacity: seen ? 1 : 0, x: seen ? "0%" : "-3%" }}
+                  transition={{ duration: 0.7, ease: EASE_OUT_EXPO, delay: 0.35 + i * 0.08 }}
+                >
+                  <span className={cn("relative aspect-[4/3] w-[6.6cqw] shrink-0 overflow-hidden rounded-[0.7cqw]", later && "bg-foreground/6 ring-1 ring-foreground/10 ring-inset")}>
+                    {entry.look && (
+                      <Respondent look={entry.look} talking={false}>
+                        {entry.backdrop}
+                      </Respondent>
+                    )}
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-[0.2cqw]">
+                    <span className="text-[0.95cqw] text-muted-foreground numerals">Day {entry.day}</span>
+                    <span className={cn("truncate text-[1.3cqw] font-medium", later && "text-muted-foreground")}>{entry.title}</span>
+                  </span>
+                  {today ? (
+                    <span className="flex items-center gap-[0.5cqw] rounded-full bg-[#ff4d4d]/12 px-[0.9cqw] py-[0.3cqw] text-[1cqw] font-medium text-[#d9352f] dark:text-[#ff7a72]">
+                      <motion.i
+                        className="size-[0.7cqw] rounded-full bg-[#ff4d4d]"
+                        animate={live ? { opacity: [1, 0.25, 1] } : { opacity: 1 }}
+                        transition={live ? { duration: 1.4, repeat: Infinity } : { duration: 0.2 }}
+                      />
+                      Today
+                    </span>
+                  ) : later ? (
+                    <span className="text-[1cqw] text-muted-foreground">Tomorrow</span>
+                  ) : (
+                    <span className="flex items-center gap-[0.6cqw] text-[1cqw] text-muted-foreground numerals">
+                      {entry.time}
+                      <span className={cn("grid size-[2cqw] place-items-center rounded-full", ACCENT, ON_ACCENT)}>
+                        <CheckIcon className="size-[1.2cqw]" strokeWidth={3} />
+                      </span>
+                    </span>
+                  )}
+                </motion.li>
+              );
+            })}
+          </ol>
         </div>
       </Float>
-      <Float live={live} delay={0.9} className="absolute top-[37%] right-[6%] w-[38cqw]">
-        <div className={cn("flex flex-col gap-[1.5cqw] rounded-[1.8cqw] bg-card p-[2.2cqw] ring-1 ring-foreground/10", FLOATING)}>
-          <span className="text-[1.15cqw] text-muted-foreground">Components</span>
-          <div className="flex gap-[0.9cqw]">
-            <span className={cn("rounded-[0.8cqw] px-[1.9cqw] py-[0.95cqw] text-[1.25cqw] font-semibold", ACCENT, ON_ACCENT)}>{items[0]}</span>
-            <span className="rounded-[0.8cqw] bg-[#231f20] px-[1.9cqw] py-[0.95cqw] text-[1.25cqw] font-semibold text-white ring-1 ring-foreground/15 ring-inset">{items[1]}</span>
-            <span className="rounded-[0.8cqw] px-[1.9cqw] py-[0.95cqw] text-[1.25cqw] font-semibold ring-[0.15cqw] ring-foreground/25 ring-inset">{items[2]}</span>
-          </div>
-          <span className="flex h-[3.9cqw] items-center gap-[0.2cqw] rounded-[0.8cqw] px-[1.3cqw] text-[1.25cqw] ring-[0.2cqw] ring-[var(--accent)] ring-inset">
-            Find a component
-            <motion.i className="h-[1.7cqw] w-[0.15cqw] bg-foreground" animate={live ? { opacity: [1, 1, 0, 0] } : { opacity: 1 }} transition={live ? { duration: 1.1, repeat: Infinity, times: [0, 0.5, 0.5, 1], ease: "linear" } : { duration: 0.2 }} />
-          </span>
-          <div className="flex items-center gap-[1.5cqw]">
-            <span className={cn("relative h-[2.5cqw] w-[4.6cqw] rounded-full", ACCENT)}>
-              <motion.span
-                className="absolute top-[0.3cqw] left-[0.3cqw] size-[1.9cqw] rounded-full bg-white shadow-sm"
-                animate={{ x: live ? ["0%", "110%", "110%", "0%"] : "110%" }}
-                transition={live ? { duration: 4, repeat: Infinity, ease: "easeInOut", times: [0, 0.2, 0.6, 0.8] } : { duration: 0.3 }}
-              />
-            </span>
-            <span className={cn("grid size-[2.5cqw] place-items-center rounded-[0.6cqw]", ACCENT, ON_ACCENT)}>
-              <CheckIcon className="size-[1.6cqw]" strokeWidth={3} />
-            </span>
-            <span className="relative h-[0.6cqw] flex-1 rounded-full bg-foreground/12">
-              <span className={cn("absolute inset-y-0 left-0 w-[62%] rounded-full", ACCENT)} />
-              <span className="absolute top-1/2 left-[62%] size-[2cqw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow ring-1 ring-black/15" />
-            </span>
-          </div>
-        </div>
+      <Float live={live} delay={0.9} className="absolute top-[9%] right-[9%] w-[22.5cqw]">
+        <RecordingPhone
+          look={{ ...DIARIST, wall: "#b9cbd6" }}
+          backdrop={<Kitchen />}
+          steps={Array.from({ length: DAYS }, (_, i) => progress(i))}
+          heading={heading}
+          prompt={items[0]}
+          metric={metric}
+          left={items[1]}
+          right={items[2]}
+          rightIcon={<CheckIcon className="size-[1.4cqw]" strokeWidth={3} />}
+          live={live}
+          seen={seen}
+          className="-rotate-[4deg]"
+        />
       </Float>
     </>
   );

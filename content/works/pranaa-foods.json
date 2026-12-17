@@ -2,27 +2,25 @@
   "slug": "pranaa-foods",
   "order": 12,
   "title": "Pranaa Foods",
-  "description": "Online ordering for a plant-based meal service with a menu that changes every week.",
-  "category": "Food · Online ordering",
+  "description": "Scheduled vegan food delivery in Bangkok: the customer web app and the admin panel, in Next.js.",
+  "category": "Food · Scheduled delivery",
   "kind": "commerce",
   "accent": "oklch(0.64 0.15 135)",
-  "start": 2018,
-  "company": "Independent",
-  "role": "Web developer",
+  "start": 2020,
+  "company": "CognitiveClouds",
+  "role": "Frontend developer",
   "platforms": [
     "Web"
   ],
   "status": "Shipped",
   "tags": [
     "Food",
-    "Web",
-    "E-commerce"
+    "Delivery",
+    "Next.js"
   ],
   "stack": [
-    "php",
-    "js",
-    "linux",
-    "git"
+    "next",
+    "react"
   ],
   "screen": {
     "heading": "This week’s menu",
@@ -34,43 +32,43 @@
     ]
   },
   "brief": [
-    "Pranaa Foods served plant-based meals from a menu that rotated every week. Orders were arriving by message and phone, which made the weekly cut-off chaotic for the kitchen.",
-    "This was among my first professional projects. I designed and built the ordering site, the weekly menu tools and the order sheet the kitchen worked from, and I owned all of it, from the server to the fonts."
+    "Pranaa Foods delivers vegan meals across Bangkok on a schedule: customers choose their meals and delivery slots ahead of time, and the kitchen cooks to the orders.",
+    "At CognitiveClouds I built both sides in Next.js: the customer web app, from the menu to checkout and a delivery slot, and the admin panel the team runs menus, orders and deliveries from."
   ],
   "architecture": [
     {
-      "label": "Ordering site",
-      "detail": "The weekly menu, a cart and delivery slots"
+      "label": "Customer web app",
+      "detail": "Menus, scheduling and checkout in Next.js"
     },
     {
-      "label": "Menu admin",
-      "detail": "Simple tools to publish next week’s menu"
+      "label": "Delivery slots",
+      "detail": "Every order tied to a day and a delivery window across Bangkok"
     },
     {
-      "label": "Order sheet",
-      "detail": "A daily kitchen and delivery list generated from orders"
+      "label": "Admin panel",
+      "detail": "Menus, orders and deliveries managed in one place"
     },
     {
-      "label": "Hosting",
-      "detail": "One server with backups and monitoring"
+      "label": "Order sheets",
+      "detail": "Each day's cooking and delivery lists for the kitchen and the riders"
     }
   ],
   "decisions": [
     {
-      "title": "Weekly menus as data",
-      "body": "Menus are published as a dated set, so an old order always matches what was actually on the menu."
+      "title": "Schedules as data",
+      "body": "Menus, days and delivery windows are data the team edits, not code, so a new week never needs a deploy."
     },
     {
       "title": "Cut-offs in the code",
       "body": "Order deadlines and delivery slots are enforced by the site, not by someone checking messages."
     },
     {
-      "title": "Kitchen first",
-      "body": "The most important screen was the printable order sheet the kitchen used every morning."
+      "title": "The admin panel is a product too",
+      "body": "The team lives in the admin panel every day, so it got the same care as the customer app."
     },
     {
-      "title": "Keep it simple",
-      "body": "A small, well-understood stack that one person could run reliably."
+      "title": "Kitchen first",
+      "body": "The most important screen was the printable order sheet the kitchen used every morning."
     }
   ],
   "care": [
@@ -83,22 +81,22 @@
       "safeguard": "Every order tied to the dated menu it was placed from"
     },
     {
-      "risk": "Losing orders to a server failure",
-      "safeguard": "Daily backups and uptime monitoring with alerts"
-    },
-    {
       "risk": "Allergens and ingredients",
       "safeguard": "Ingredients and allergens shown on every dish, managed in one place"
+    },
+    {
+      "risk": "Missed delivery windows",
+      "safeguard": "Slots capped by capacity and confirmed before checkout"
     }
   ],
   "phases": [
     {
       "name": "Understand",
-      "detail": "The weekly cycle, from menu to delivery"
+      "detail": "The weekly cycle, from menu to delivery across Bangkok"
     },
     {
       "name": "Build",
-      "detail": "Ordering site, menu admin and order sheet"
+      "detail": "The customer web app, the admin panel and the daily order sheets"
     },
     {
       "name": "Launch",
@@ -111,23 +109,23 @@
   ],
   "lessons": [
     {
-      "title": "Own the whole thing",
-      "body": "From the server to the order sheet, it was all mine. That habit of end-to-end ownership never left."
-    },
-    {
       "title": "Software serves operations",
       "body": "The kitchen’s morning was the real user story; the website just fed it."
     },
     {
       "title": "Simple is reliable",
       "body": "A small stack I fully understood was easier to keep running than anything clever."
+    },
+    {
+      "title": "Two products, one source",
+      "body": "The customer app and the admin panel read the same menus and slots, so what customers saw was always what the kitchen planned."
     }
   ],
   "skills": [
-    "End-to-end delivery",
+    "Next.js",
     "Checkout flows",
-    "PHP & MySQL",
-    "Hosting",
+    "Admin panels",
+    "Scheduling",
     "Client work"
   ],
   "outcome": "A calm weekly cycle: the menu goes up, orders arrive by the cut-off, and the kitchen starts each day with the right list."

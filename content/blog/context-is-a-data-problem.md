@@ -12,7 +12,7 @@ relicAlt: "Fractured monolithic sandstone tablet stitched with hammered iron sta
 relicCaption: "Relic XII · Knotwork Tablet — pieces bound true across their fractures"
 ---
 
-The first time an extraction in Parseus came back wrong in a way that mattered, we did what everyone does. We tried a bigger model. Then a better prompt. Neither helped, because the model was not the problem. It had been shown the wrong page of a statement, from an older upload, for the right customer. Given that context, its answer was perfectly reasonable.
+The first time an extraction in Parseus came back wrong in a way that mattered, we did what everyone does. We tried a bigger model. Then a better prompt. Neither helped, because the model was not the problem. It had been shown the wrong version of a filing, from an older upload, for the right case. Given that context, its answer was perfectly reasonable.
 
 That was the moment the work changed shape for me. The model is the least controllable part of an AI feature, and also the least likely to be at fault. What it sees is decided by ordinary code reading ordinary data, and that code deserves the same care as any other read path in the system.
 

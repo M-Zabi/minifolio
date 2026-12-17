@@ -2,16 +2,15 @@
   "slug": "mindswarms",
   "order": 9,
   "title": "mindswarms",
-  "description": "A qualitative market research and video survey platform: brands ask the questions, and people answer in short videos from their phones.",
+  "description": "A video-survey platform with in-depth product analysis for companies: people answer in short videos, on the web app or the mobile app.",
   "category": "Research · Video surveys",
   "kind": "mobile",
   "accent": "#355bda",
   "logo": "/brands/mindswarms.svg",
   "scene": "survey",
-  "start": 2020,
-  "end": 2021,
-  "company": "Cognitive Clouds",
-  "role": "Mobile & backend engineer",
+  "start": 2018,
+  "company": "Progton Software",
+  "role": "Web & React Native, later frontend lead",
   "platforms": [
     "iOS",
     "Android",
@@ -20,16 +19,15 @@
   "status": "Shipped",
   "tags": [
     "Research",
-    "Mobile",
-    "Video"
+    "Video",
+    "React Native"
   ],
   "stack": [
+    "react",
     "react-native",
     "ios",
     "android",
-    "node",
-    "aws",
-    "postgres"
+    "aws"
   ],
   "screen": {
     "heading": "Question 2 of 5",
@@ -41,7 +39,7 @@
   },
   "brief": [
     "mindswarms is a qualitative market research and video survey platform, founded in 2008 and based in San Francisco. Brands write the questions, everyday people answer them in short videos through the mobile apps and the web, and researchers get back clips and transcripts.",
-    "I worked on the participant app and the upload pipeline behind it. The hard part was never the camera. It was making sure a three-minute answer recorded on a weak connection, in a noisy kitchen, always reached the researcher intact."
+    "I worked on its web app and React Native app from my first year at Progton Technologies, and later led the frontend team on it at Progton Software. The hard part was never the camera. It was making sure a three-minute answer recorded on a weak connection, in a noisy kitchen, always reached the researcher intact."
   ],
   "architecture": [
     {
@@ -58,7 +56,7 @@
     },
     {
       "label": "Researcher dashboard",
-      "detail": "Clips, transcripts and highlights on the web"
+      "detail": "Clips, transcripts and in-depth product analysis on the web"
     }
   ],
   "decisions": [
@@ -133,8 +131,8 @@
     "Media pipelines",
     "Resumable uploads",
     "React Native",
-    "Queues",
-    "Device testing"
+    "Device testing",
+    "Frontend leadership"
   ],
   "outcome": "A recording flow participants could finish on almost any phone, and a pipeline that turned raw clips into something a researcher could use."
 }

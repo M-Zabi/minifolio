@@ -2,29 +2,25 @@
   "slug": "pocketbits",
   "order": 11,
   "title": "PocketBits",
-  "description": "Buying and trading crypto in India, from verification to the order book, on web and Android.",
+  "description": "Crypto trading and portfolio management, with live prices over WebSockets and Pusher across many concurrent connections.",
   "category": "Fintech · Crypto trading",
-  "kind": "mobile",
+  "kind": "web",
   "accent": "oklch(0.74 0.15 80)",
-  "start": 2019,
-  "company": "Progton Technologies",
-  "role": "Full-stack developer",
+  "start": 2020,
+  "company": "CognitiveClouds",
+  "role": "Frontend developer",
   "platforms": [
-    "Web",
-    "Android"
+    "Web"
   ],
   "status": "Shipped",
   "tags": [
-    "Fintech",
-    "Web",
-    "Android"
+    "Crypto",
+    "Real-time",
+    "Fintech"
   ],
   "stack": [
     "react",
-    "android",
-    "node",
-    "postgres",
-    "docker",
+    "js",
     "aws"
   ],
   "screen": {
@@ -37,105 +33,101 @@
     ]
   },
   "brief": [
-    "PocketBits set out to make buying and trading crypto feel simple for people in India: sign up, verify, deposit in rupees and trade, without the jargon that made most exchanges intimidating.",
-    "I worked on the web and Android clients and the services behind them. It was my first product where a bug could cost someone real money, and that changed how I wrote every line."
+    "PocketBits is crypto trading and portfolio management: live markets, a portfolio that values itself in real time, and trades placed from the same screen.",
+    "At CognitiveClouds I built its frontend in React. The defining problem was the stream: live prices over WebSockets and Pusher, across many concurrent connections, rendered fast enough to trust and calmly enough to read."
   ],
   "architecture": [
     {
-      "label": "Web & Android",
-      "detail": "A React web client and an Android app on one API contract"
+      "label": "Trading web app",
+      "detail": "React app for markets, orders and the portfolio"
     },
     {
-      "label": "API gateway",
-      "detail": "Authenticated REST with rate limits per user and per IP"
+      "label": "Price stream",
+      "detail": "Live prices pushed over WebSockets and Pusher"
     },
     {
-      "label": "Trading services",
-      "detail": "Orders, balances and price feeds as separate services"
+      "label": "Portfolio",
+      "detail": "Holdings valued against the live stream as it moves"
     },
     {
-      "label": "Ledger",
-      "detail": "PostgreSQL with double-entry balance records"
-    },
-    {
-      "label": "Live prices",
-      "detail": "A WebSocket stream fanned out to every open client"
+      "label": "Trading APIs",
+      "detail": "Orders and balances from the exchange's services"
     }
   ],
   "decisions": [
     {
-      "title": "Money is integers",
-      "body": "Every amount is stored as an integer of the smallest unit, never a float. Rounding happens once, at display, by written rules."
-    },
-    {
-      "title": "Double-entry balances",
-      "body": "A balance is never a number we update; it is the sum of entries that must net to zero, so any drift is detectable by a query."
-    },
-    {
-      "title": "Idempotent everything",
-      "body": "Deposits, withdrawals and orders carry client-generated keys, so a retried request on a bad connection can never execute twice."
-    },
-    {
       "title": "Prices pushed, not polled",
-      "body": "One live stream per client replaced polling, cutting load and keeping the order screen honest."
+      "body": "The screen subscribes to the prices it shows and lets go of the rest, so a busy market never floods the browser."
+    },
+    {
+      "title": "Render at the speed of reading",
+      "body": "Price updates are batched per animation frame. Numbers change smoothly instead of flickering."
+    },
+    {
+      "title": "Show when data is stale",
+      "body": "Connection state is always on screen. After a drop, prices are marked stale until the stream is back."
+    },
+    {
+      "title": "One store for every number",
+      "body": "The ticker, the order form and the portfolio read the same price store, so no two screens disagree."
     }
   ],
   "care": [
     {
-      "risk": "Double execution on flaky mobile networks",
-      "safeguard": "Idempotency keys on every money-moving request, enforced by a unique index"
+      "risk": "Stale prices shown as live",
+      "safeguard": "Connection state on screen, automatic reconnects and a visible stale marker"
     },
     {
-      "risk": "Balances drifting from reality",
-      "safeguard": "A double-entry ledger and a nightly reconciliation that alerts on any mismatch"
+      "risk": "Jank under a busy stream",
+      "safeguard": "Updates batched per frame and long lists virtualised"
     },
     {
-      "risk": "Account takeover",
-      "safeguard": "Two-factor authentication, device binding and withdrawal cool-downs after a password change"
+      "risk": "An order placed twice",
+      "safeguard": "Buttons locked while an order is in flight, and submissions safe to retry"
     },
     {
-      "risk": "Trading before verification",
-      "safeguard": "Verification modelled as an explicit state machine, so no account can trade before it is complete"
+      "risk": "Numbers that disagree between screens",
+      "safeguard": "Every view reads from one shared price store"
     }
   ],
   "phases": [
     {
       "name": "Map",
-      "detail": "Sign-up, verification, deposit, trade and withdrawal flows"
+      "detail": "Markets, orders and portfolio journeys sketched with the team"
     },
     {
       "name": "Build",
-      "detail": "Clients and services against one shared contract"
+      "detail": "The trading UI and the live price stream in React"
     },
     {
-      "name": "Harden",
-      "detail": "Load tests on the order path and a security review of every money-moving endpoint"
+      "name": "Load test",
+      "detail": "Many concurrent connections and busy markets, simulated"
     },
     {
       "name": "Run",
-      "detail": "Staged releases with monitoring on balances, latency and failed deposits"
+      "detail": "Monitoring on reconnects, latency and errors after launch"
     }
   ],
   "lessons": [
     {
-      "title": "Correctness is a feature",
-      "body": "In fintech, the boring checks are the product. I learned to write the reconciliation query before the happy path."
+      "title": "Real-time is a UX problem",
+      "body": "Getting prices to the browser was the easy part. Showing them so people could read and trust them was the work."
     },
     {
-      "title": "Design for retries",
-      "body": "Mobile networks fail mid-request all the time. Idempotency stopped being a pattern I had read about and became a habit."
+      "title": "Design for the reconnect",
+      "body": "Connections drop. The app that handles the drop gracefully is the one people trust with money."
     },
     {
-      "title": "Security lives in the transitions",
-      "body": "Most risk sat in password resets, new devices and first withdrawals. That is where the safeguards went."
+      "title": "Trust lives in the details",
+      "body": "A stale marker, a locked button, one store for every number: small things that keep people's money safe."
     }
   ],
   "skills": [
-    "Ledgers",
-    "Idempotency",
     "WebSockets",
-    "Verification flows",
-    "Security reviews"
+    "Pusher",
+    "Real-time UI",
+    "React performance",
+    "Trading UX"
   ],
-  "outcome": "A trading experience simple enough for first-time buyers, built on a ledger that could explain every rupee."
+  "outcome": "Live prices that stayed fast and honest under load, and a portfolio people could trust at a glance."
 }

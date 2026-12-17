@@ -2,8 +2,8 @@
   "slug": "smartledger-ai",
   "order": 1,
   "title": "SmartLedger.AI",
-  "description": "AI-native accounting and compliance for firms in India: bank feeds in, categorised books and reports out.",
-  "category": "Fintech · AI accounting",
+  "description": "AI-powered bookkeeping: document scanning and parsing, GST reconciliation, forecasts and insights, metered by tokens.",
+  "category": "AI · Fintech",
   "kind": "dashboard",
   "accent": "#fd752d",
   "logo": "/brands/smartledger-ai.svg",
@@ -21,24 +21,23 @@
   "end": 2026,
   "ongoing": true,
   "company": "Progton Software",
-  "role": "Lead full-stack engineer",
+  "role": "Frontend lead · AI assistant, usage & payments",
   "platforms": [
     "Web"
   ],
   "status": "Live",
   "tags": [
     "AI",
-    "Accounting",
-    "Web"
+    "Bookkeeping",
+    "Payments"
   ],
   "stack": [
     "ts",
+    "react",
     "next",
     "python",
-    "postgres",
-    "aws",
-    "openai",
-    "terraform"
+    "agents",
+    "aws"
   ],
   "screen": {
     "heading": "Total bank balance",
@@ -50,105 +49,106 @@
     ]
   },
   "brief": [
-    "Accountants spend a surprising share of their week on work a machine should do: reading bank statements, categorising transactions and chasing the same documents every month. SmartLedger.AI takes that work on, so firms can spend their time on judgement and clients.",
-    "I worked across the platform: statement ingestion, the AI categorisation that learns from each firm’s corrections, the review queues accountants work from, and the AWS infrastructure under it all."
+    "SmartLedger.AI is an AI-powered bookkeeping platform for firms in India. Financial documents go in and are scanned and parsed, GST is reconciled, and an assistant turns the documents and the company's own data into forecasts, insights and suggestions.",
+    "I lead the frontend team on it and built three of its core modules: the AI assistant, on the Vercel AI SDK with FastAPI and Python microservices behind it; the token model that meters document scanning and analysis; and the billing and payment modules, on Razorpay, Braintree and Stripe. I also built the multi-file upload and document-parsing workflows, from design to release."
   ],
   "architecture": [
     {
-      "label": "Ingestion",
-      "detail": "Bank statements and exports parsed into one transaction format"
+      "label": "Document uploads",
+      "detail": "Multi-file upload management, with progress, retries and a parsing status for every file"
     },
     {
-      "label": "AI categorisation",
-      "detail": "Models suggest ledger heads, with a confidence and a reason"
+      "label": "Scanning & parsing",
+      "detail": "Python microservices that read financial documents into structured data"
     },
     {
-      "label": "Review queue",
-      "detail": "Accountants approve, correct or reject; corrections become examples"
+      "label": "AI assistant",
+      "detail": "The Vercel AI SDK on the web, with FastAPI services behind it for forecasts, insights and suggestions"
     },
     {
-      "label": "Books & reports",
-      "detail": "Double-entry books, compliance reports and exports"
+      "label": "Token metering",
+      "detail": "Every scan and analysis spends tokens from the firm's balance, shown before it runs"
     },
     {
-      "label": "Infrastructure",
-      "detail": "AWS with queues, per-firm isolation and audit logs"
+      "label": "Billing & payments",
+      "detail": "Plans and top-ups through Razorpay, Braintree and Stripe"
     }
   ],
   "decisions": [
     {
-      "title": "Suggest, never post",
-      "body": "The model proposes a category with its confidence; an accountant confirms. Nothing reaches the books without a person."
+      "title": "Meter what costs money",
+      "body": "Scanning and analysis cost real compute, so each is priced in tokens and the balance is visible before anything runs. No surprise bills, and no unseen free usage either."
     },
     {
-      "title": "Learn from corrections",
-      "body": "Every correction becomes an example for that firm, so suggestions improve with the way each practice actually works."
+      "title": "An assistant grounded in the firm's data",
+      "body": "The assistant answers from the firm's own documents and figures and shows which ones it used, so a forecast can be checked rather than taken on trust."
     },
     {
-      "title": "Evaluations in CI",
-      "body": "Categorisation accuracy is measured on a labelled set on every prompt or model change, like any other test."
+      "title": "Payments behind one interface",
+      "body": "Razorpay, Braintree and Stripe sit behind a single billing module, so plans, top-ups and receipts behave the same whichever provider a customer pays through."
     },
     {
-      "title": "Isolation by design",
-      "body": "Each firm’s data is isolated at the query layer and covered by tests, because one leak would end the product."
+      "title": "Uploads that survive real files",
+      "body": "Firms upload many documents at once, some large and some malformed. Each file keeps its own status, retry and error message, so one bad scan never blocks the batch."
     }
   ],
   "care": [
     {
-      "risk": "Wrong entries in someone’s books",
-      "safeguard": "Human approval for every AI suggestion, with confidence shown and low-confidence items flagged first"
+      "risk": "Charging for work that failed",
+      "safeguard": "Tokens are spent only when a scan or analysis completes; failed jobs cost nothing"
     },
     {
-      "risk": "Model regressions after an update",
-      "safeguard": "Versioned prompts and an evaluation set that gates every change in CI"
+      "risk": "Wrong figures in a forecast",
+      "safeguard": "Every answer shows the documents and figures behind it, and suggestions wait for a person to act on them"
     },
     {
-      "risk": "Client data leaking between firms",
-      "safeguard": "Tenant isolation enforced in the data layer and covered by automated tests"
+      "risk": "A payment provider going down",
+      "safeguard": "Provider-agnostic billing, with failed payments retried safely and never charged twice"
     },
     {
-      "risk": "Opaque AI decisions",
-      "safeguard": "Every suggestion carries its reason and the similar past entries it learned from"
+      "risk": "Sensitive financial documents",
+      "safeguard": "Uploads and assistant answers scoped to the firm that owns them"
     }
   ],
   "phases": [
     {
-      "name": "Discover",
-      "detail": "Sat with accountants through a month-end close"
+      "name": "Design",
+      "detail": "Upload, assistant and billing flows taken from design to high-fidelity UI"
     },
     {
       "name": "Build",
-      "detail": "Ingestion, categorisation and the review queue, end to end"
+      "detail": "The assistant on the Vercel AI SDK, with FastAPI and Python services behind it"
     },
     {
-      "name": "Evaluate",
-      "detail": "Labelled data sets and accuracy targets per category"
+      "name": "Meter",
+      "detail": "The token model for scanning and analysis, wired into billing"
     },
     {
-      "name": "Roll out",
-      "detail": "Firm by firm, with the acceptance rate as the north star"
+      "name": "Release",
+      "detail": "Shipped module by module, with analytics and monitoring on every journey"
     }
   ],
   "lessons": [
     {
-      "title": "AI needs a workflow",
-      "body": "The model was a fraction of the work. The review queue, the feedback loop and the audit trail are what made it trustworthy."
+      "title": "Pricing is product design",
+      "body": "How usage is metered shapes how people use the product. Showing the cost before a scan made the meter feel fair rather than hidden."
     },
     {
-      "title": "Measure acceptance, not accuracy",
-      "body": "Benchmarks said the model was capable; the share of suggestions accountants kept said whether it was useful."
+      "title": "AI needs receipts",
+      "body": "An assistant earns trust by showing its sources. The figures behind an answer mattered as much as the answer."
     },
     {
-      "title": "Domain beats cleverness",
-      "body": "Learning how a firm actually closes its books mattered more than any prompt technique."
+      "title": "Uploads are a product of their own",
+      "body": "Most of the polish went into the unglamorous part: many files, slow connections and documents that refuse to parse."
     }
   ],
   "skills": [
-    "LLM evaluation",
-    "Human-in-the-loop",
-    "Document parsing",
-    "Multi-tenancy",
-    "Audit trails"
+    "Vercel AI SDK",
+    "FastAPI",
+    "Usage-based billing",
+    "Payments",
+    "Document workflows",
+    "Frontend leadership"
   ],
-  "outcome": "Month-end work that starts with suggestions instead of a blank spreadsheet, with every number still approved by a person."
+  "outcome": "Bookkeeping where documents become forecasts and insights, every scan is metered fairly, and customers pay the way they prefer."
 }

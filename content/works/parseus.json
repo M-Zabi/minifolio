@@ -2,8 +2,8 @@
   "slug": "parseus",
   "order": 2,
   "title": "Parseus",
-  "description": "AI document parsing: invoices, statements and forms turned into clean, structured data, with a person in the loop.",
-  "category": "AI · Document intelligence",
+  "description": "Litigation automation for the AI era: legal documents parsed at the edge into structured, reviewable case data.",
+  "category": "Legal tech · AI",
   "kind": "dashboard",
   "accent": "oklch(0.62 0.1 210)",
   "start": 2025,
@@ -15,9 +15,9 @@
   ],
   "status": "Live",
   "tags": [
+    "Legal tech",
     "AI",
-    "Documents",
-    "API"
+    "Documents"
   ],
   "stack": [
     "python",
@@ -29,52 +29,52 @@
     "agents"
   ],
   "screen": {
-    "heading": "Invoice 2041",
-    "metric": "56,000.00",
+    "heading": "Case file",
+    "metric": "14 filings",
     "items": [
-      "Vendor",
-      "Tax ID",
-      "Total"
+      "Parties",
+      "Deadlines",
+      "Exhibits"
     ]
   },
   "brief": [
-    "Businesses still run on documents: invoices, statements, purchase orders and forms that someone has to retype. Parseus reads them and returns structured data, with every field traceable to where it came from.",
+    "Litigation runs on documents: pleadings, orders, exhibits and correspondence, arriving in every format. Parseus automates the reading. Documents are parsed at the edge, close to where they are uploaded, into structured case data: parties, dates, deadlines and the facts a lawyer needs to find again.",
     "I led the engineering: the ingestion pipeline, the extraction layer built on language and vision models, the review interface and the API other products call."
   ],
   "architecture": [
     {
       "label": "Ingestion",
-      "detail": "PDFs, scans and photos normalised and split into pages"
+      "detail": "Filings, scans and exhibits in any format, parsed at the edge as they arrive"
     },
     {
       "label": "Extraction",
-      "detail": "OCR plus language models fill a typed schema per document type"
+      "detail": "Language and vision models fill a typed schema for each kind of document"
     },
     {
       "label": "Validation",
-      "detail": "Schema checks, totals that must add up and a confidence per field"
+      "detail": "Every field checked: dates are real, deadlines follow the rules, parties match the case"
     },
     {
       "label": "Review",
-      "detail": "Uncertain fields highlighted on the original page for a person to confirm"
+      "detail": "Uncertain fields highlighted on the original page for a lawyer to confirm"
     },
     {
       "label": "API",
-      "detail": "Typed REST endpoints and webhooks for other systems"
+      "detail": "Structured case data for the tools a firm already uses"
     }
   ],
   "decisions": [
     {
       "title": "Typed schemas per document",
-      "body": "Every document type has a schema, and model output that does not validate is never returned."
+      "body": "Every kind of legal document has a schema, and model output that does not validate is never returned."
     },
     {
       "title": "Show the source",
-      "body": "Each extracted value links back to the region of the page it came from, so review takes seconds."
+      "body": "Each extracted value links back to the passage it came from, so a lawyer can check it in seconds."
     },
     {
       "title": "Rules check the model",
-      "body": "Line items must sum to totals and dates must parse; arithmetic catches errors the model is confident about."
+      "body": "Deadlines are computed by code from the dates the model finds, never guessed by the model itself."
     },
     {
       "title": "Evaluated like code",
@@ -84,11 +84,11 @@
   "care": [
     {
       "risk": "Confidently wrong extractions",
-      "safeguard": "Schema validation, arithmetic checks and human review below a confidence threshold"
+      "safeguard": "Schema validation, rule checks and review by a lawyer below a confidence threshold"
     },
     {
-      "risk": "Sensitive documents",
-      "safeguard": "Encryption, short retention by default and per-customer isolation"
+      "risk": "Privileged and confidential documents",
+      "safeguard": "Encryption, short retention by default and isolation for every firm"
     },
     {
       "risk": "Cost and latency spikes",
@@ -102,11 +102,11 @@
   "phases": [
     {
       "name": "Collect",
-      "detail": "A labelled set of real-world documents, gathered with permission"
+      "detail": "A labelled set of real filings, gathered with permission"
     },
     {
       "name": "Prototype",
-      "detail": "Extraction for the three most common document types"
+      "detail": "Extraction for the most common kinds of filing"
     },
     {
       "name": "Harden",
@@ -114,7 +114,7 @@
     },
     {
       "name": "Open up",
-      "detail": "Public API, webhooks and usage-based limits"
+      "detail": "An API and webhooks for the tools firms already use"
     }
   ],
   "lessons": [
@@ -138,5 +138,5 @@
     "Cost budgets",
     "API design"
   ],
-  "outcome": "Documents in, structured data out, with every field traceable and every uncertain one checked by a person."
+  "outcome": "Case documents in, structured case data out, with every field traceable to its source and every uncertain one checked by a lawyer."
 }
