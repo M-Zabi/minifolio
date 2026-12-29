@@ -1,9 +1,10 @@
 {
   "slug": "fabric",
-  "order": 5,
+  "order": 18,
   "title": "Fabric",
   "description": "A mobile-first video ethnography platform, a sibling to Mindswarms: people keep a video diary over days, and researchers see the context surveys miss.",
   "category": "Research · Video ethnography",
+  "field": "teams",
   "kind": "mobile",
   "accent": "#00aeef",
   "onAccent": "#231f20",

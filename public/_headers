@@ -17,5 +17,13 @@
 /images/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+# Every cut of a film has its own address (scripts/reels.mjs), so browsers can keep it for good.
+/films/*
+  Cache-Control: public, max-age=31536000, immutable
+/films/*.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+/films/*.m4s
+  Content-Type: video/iso.segment
+
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8

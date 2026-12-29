@@ -1,13 +1,14 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { motion, useInView } from "motion/react";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { RevealImage } from "@/components/motion/reveal-image";
 import { LedgerScene, SurveyScene, WeaveScene } from "@/components/works/brand-scenes";
 import { ACCENT, Bar, Browser, Float, Icon, Mark, ON_ACCENT, Phone, Sparkline, type CoverWork, type SceneProps } from "@/components/works/cover-parts";
+import { useMayRoll, WorkReel } from "@/components/works/work-reel";
 import { cn } from "@/lib/utils";
-import type { WorkItem } from "@/types/content";
+import type { Reel, WorkItem } from "@/types/content";
 
 /** Covers drawn after a real product. */
 const BRANDED = { ledger: LedgerScene, survey: SurveyScene, weave: WeaveScene } as const;
@@ -74,7 +75,27 @@ export function WorkCover({
   );
 }
 
-/** A real screenshot when the project has one; otherwise the drawn cover. */
+/** A product's quick reel, running while it is on screen. */
+function ReelCover({ reel, still, light, sizes, priority, className, imgClassName }: { reel: Reel; still?: boolean; light?: boolean; sizes: string; priority?: boolean; className?: string; imgClassName?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.4 });
+  const mayRoll = useMayRoll();
+  return (
+    <div ref={ref} className={cn("relative overflow-hidden", className)}>
+      <WorkReel
+        reel={reel}
+        play={inView && mayRoll && !still}
+        light={light}
+        sizes={sizes}
+        priority={priority}
+        className="absolute inset-0"
+        pictureClassName={cn("transition-[transform,opacity] duration-1000 ease-out-expo", imgClassName)}
+      />
+    </div>
+  );
+}
+
+/** What stands for a work: its quick reel, a real screenshot, or the drawn cover. */
 export function WorkVisual({
   work,
   className,
@@ -82,6 +103,7 @@ export function WorkVisual({
   priority,
   still,
   mark,
+  light,
   imgClassName,
 }: {
   work: CoverWork;
@@ -90,8 +112,13 @@ export function WorkVisual({
   priority?: boolean;
   still?: boolean;
   mark?: boolean;
+  /** Under 400 pixels wide: the reel's small version will do. */
+  light?: boolean;
   imgClassName?: string;
-}) {
+}): ReactNode {
+  if (work.reel) {
+    return <ReelCover reel={work.reel} still={still} light={light} sizes={sizes} priority={priority} className={className} imgClassName={imgClassName} />;
+  }
   if (work.image) {
     return <RevealImage src={work.image} alt="" sizes={sizes} priority={priority} className={className} imgClassName={imgClassName} />;
   }

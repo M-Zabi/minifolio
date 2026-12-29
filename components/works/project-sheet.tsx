@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeftIcon, ArrowRightIcon, MailIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeftIcon, ArrowRightIcon, MailIcon, PlayIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
@@ -10,11 +11,13 @@ import { openContactSheet } from "@/components/contact/contact-sheet";
 import { PaperSheet, SheetItem } from "@/components/site/paper-sheet";
 import { WorkVisual } from "@/components/works/work-cover";
 import { WorkName } from "@/components/works/work-logo";
+import { clock, madeBy } from "@/lib/format";
+import { arm } from "@/lib/reel-engine";
 import { stackItems } from "@/lib/stack";
-import type { WorkItem } from "@/types/content";
+import type { WorkCard } from "@/types/content";
 
 type ProjectSheetProps = {
-  works: WorkItem[];
+  works: WorkCard[];
   index: number | null;
   onIndexChange: (index: number | null) => void;
 };
@@ -22,6 +25,11 @@ type ProjectSheetProps = {
 /** Quick look at a project without leaving the index; arrows page through the rest. */
 export function ProjectSheet({ works, index, onIndexChange }: ProjectSheetProps) {
   const work = index === null ? null : works[index];
+  const router = useRouter();
+  const leave = (href: string) => {
+    onIndexChange(null);
+    router.push(href);
+  };
   const move = (dir: 1 | -1) => index !== null && onIndexChange((index + dir + works.length) % works.length);
 
   return (
@@ -67,15 +75,19 @@ export function ProjectSheet({ works, index, onIndexChange }: ProjectSheetProps)
     >
       {work && (
         <AnimatePresence mode="wait" initial={false}>
-          <ProjectBody key={work.slug} work={work} />
+          <ProjectBody key={work.slug} work={work} onLeave={leave} />
         </AnimatePresence>
       )}
     </PaperSheet>
   );
 }
 
-/** A project in a sheet. With `onTech` it tells the longer story, and its stack opens tool by tool. */
-export function ProjectBody({ work, onTech }: { work: WorkItem; onTech?: (id: string) => void }) {
+/**
+ * A project in a sheet. With `onTech` it tells the longer story, and its stack opens tool by tool.
+ * `onLeave` closes the sheet on the way to the project's film.
+ */
+export function ProjectBody({ work, onTech, onLeave }: { work: WorkCard; onTech?: (id: string) => void; onLeave?: (href: string) => void }) {
+  const made = madeBy(work.company);
   return (
     <motion.div
       variants={{
@@ -91,8 +103,25 @@ export function ProjectBody({ work, onTech }: { work: WorkItem; onTech?: (id: st
       exit={{ opacity: 0, x: -24, transition: { duration: 0.25 } }}
       className="flex flex-col gap-8"
     >
-      <SheetItem>
+      <SheetItem className="relative">
         <WorkVisual work={work} sizes="(min-width: 640px) 40rem, 100vw" className="aspect-[16/10] rounded-xl" />
+        {work.reel && (
+          <Link
+            href={`/works/${work.slug}`}
+            data-full-page
+            onClick={(e) => {
+              arm(work.slug);
+              if (!onLeave || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              onLeave(`/works/${work.slug}`);
+            }}
+            className="group/film absolute right-3 bottom-3 inline-flex h-10 items-center gap-2.5 rounded-full bg-[oklch(0.985_0.005_78)] pr-4 pl-3.5 text-sm font-medium text-[oklch(0.2_0.012_55)] shadow-lift transition-colors duration-300 outline-none hover:bg-vermilion hover:text-vermilion-foreground focus-visible:ring-3 focus-visible:ring-ring/60"
+          >
+            <PlayIcon className="size-3.5 fill-current" aria-hidden />
+            Watch the film
+            <span className="numerals opacity-60">{clock(work.reel.film)}</span>
+          </Link>
+        )}
       </SheetItem>
       <SheetItem>
         <dl className="grid grid-cols-3 gap-4 border-y border-rule py-4 text-sm">
@@ -105,8 +134,8 @@ export function ProjectBody({ work, onTech }: { work: WorkItem; onTech?: (id: st
             <dd>{work.role}</dd>
           </div>
           <div className="flex flex-col gap-1">
-            <dt className="text-xs text-muted-foreground">Built at</dt>
-            <dd>{work.company}</dd>
+            <dt className="text-xs text-muted-foreground">{made.label}</dt>
+            <dd>{made.value}</dd>
           </div>
         </dl>
       </SheetItem>

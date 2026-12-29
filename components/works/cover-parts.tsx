@@ -9,7 +9,7 @@ import type { WorkItem } from "@/types/content";
 
 /* What every drawn cover is made of. Sizes are in container units, so a cover reads the same at any width. */
 
-export type CoverWork = Pick<WorkItem, "title" | "kind" | "accent" | "onAccent" | "screen" | "image" | "logo" | "scene">;
+export type CoverWork = Pick<WorkItem, "title" | "kind" | "accent" | "onAccent" | "screen" | "image" | "logo" | "scene" | "reel">;
 export type SceneProps = {
   work: CoverWork;
   /** On screen and free to move. */

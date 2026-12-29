@@ -550,6 +550,50 @@
   animation: var(--animate-skeleton);
 }
 
+/* A slim slider: a hairline that fills to --at, with an ink dot that grows on hover. */
+@utility ink-range {
+  appearance: none;
+  height: 1.25rem;
+  cursor: pointer;
+  background: transparent;
+  outline: none;
+  &::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 1px;
+    background: linear-gradient(to right, var(--foreground) var(--at), var(--rule) var(--at));
+  }
+  &::-moz-range-track {
+    height: 2px;
+    border-radius: 1px;
+    background: linear-gradient(to right, var(--foreground) var(--at), var(--rule) var(--at));
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--foreground);
+    transition: transform 200ms var(--ease-out-quart);
+  }
+  &::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--foreground);
+  }
+  &:hover::-webkit-slider-thumb {
+    transform: scale(1.25);
+  }
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  &:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+}
+
 @utility mask-fade-x {
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
@@ -944,6 +988,68 @@ html[data-boot] body {
 html[data-sheet] #content {
   transform: scale(0.975);
   filter: brightness(0.92) saturate(0.85);
+}
+
+/* Opening a work: the page crosses over while the work's picture travels to its place (see work-morph.tsx). */
+html:active-view-transition-type(work) {
+  &::view-transition {
+    pointer-events: none;
+  }
+  /* The site's header stays where it is. */
+  & #site-header {
+    view-transition-name: site-header;
+  }
+  &::view-transition-group(site-header) {
+    z-index: 10;
+    animation: none;
+  }
+  &::view-transition-old(site-header) {
+    display: none;
+  }
+  &::view-transition-new(site-header) {
+    animation: none;
+  }
+  &::view-transition-old(root) {
+    animation: work-leave 260ms var(--ease-out-expo) both;
+  }
+  &::view-transition-new(root) {
+    animation: work-arrive 620ms var(--ease-out-expo) 120ms both;
+  }
+  &::view-transition-group(.cover) {
+    animation-duration: 720ms;
+    animation-timing-function: var(--ease-out-expo);
+  }
+  &::view-transition-image-pair(.cover) {
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+  /* Two crops of one product: the old fills the box and gives way to the new, which never shows its edges. */
+  &::view-transition-old(.cover),
+  &::view-transition-new(.cover) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation-duration: 480ms;
+    animation-timing-function: var(--ease-out-expo);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:active-view-transition-type(work)::view-transition-group(*),
+  html:active-view-transition-type(work)::view-transition-old(*),
+  html:active-view-transition-type(work)::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}
+@keyframes work-leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes work-arrive {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Theme switch: the new theme is revealed by a clip-path animation driven from JS. */

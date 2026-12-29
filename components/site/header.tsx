@@ -169,6 +169,7 @@ export function Header({ projects = [] }: { projects?: ProjectLink[] }) {
 
   return (
     <motion.header
+      id="site-header"
       className="fixed inset-x-0 top-0 z-50 px-2 pt-3 md:px-3 md:pt-4 print:hidden"
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: hidden ? "-120%" : 0, opacity: 1 }}

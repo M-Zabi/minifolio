@@ -5,14 +5,16 @@ import { PageHeader } from "@/components/site/page-header";
 import { Container, SectionHeading } from "@/components/site/primitives";
 import { DisciplineBand, FeaturedWork } from "@/components/works/featured-work";
 import { WorksIndex } from "@/components/works/works-index";
+import { ReelPlayer } from "@/components/reels/reel-player";
+import { getShowreel } from "@/lib/reels";
 import { yearsOfExperience } from "@/lib/resume";
 import { buildPageMetadata, recruiterKeywords, serializeJsonLd, worksCollectionJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { getWorks } from "@/lib/works";
+import { fields, getWorks, toCard } from "@/lib/works";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Shipped Work & Engineering Case Studies",
-  description: `${getWorks().length} production engineering case studies by ${site.name} across AI accounting, field-sales CRM, fintech, mobile apps, commerce and AWS cloud platforms—architecture, trade-offs, safeguards and outcomes.`,
+  description: `${getWorks().length} engineering case studies by ${site.name}, ${getWorks().filter((w) => w.film).length} of them on film: AI assistants, team tools, CRM, fintech, mobile apps, commerce and maps, with the architecture, trade-offs and safeguards behind each.`,
   path: "/works",
   useDefaultImage: false,
   keywords: recruiterKeywords(["Software Engineering Portfolio", "Architecture Case Studies", "Shipped Products"]),
@@ -20,7 +22,8 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function WorksPage() {
   const works = getWorks();
-  const domains = new Set(works.map((w) => w.category.split(" · ")[0])).size;
+  const showreel = getShowreel();
+  const filmed = works.filter((w) => w.reel);
   const [featured] = works;
   const starts = works.map((w) => w.start);
   const span = starts.length ? `${Math.min(...starts)}–${String(new Date().getFullYear()).slice(2)}` : "—";
@@ -29,18 +32,18 @@ export default function WorksPage() {
     <Container>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(worksCollectionJsonLd(works)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(worksCollectionJsonLd(works, showreel)) }}
       />
       <PageHeader
         index={1}
         eyebrow="Selected work"
         title="Things I’ve *built and shipped.*"
-        lead="Fintech, research, sport, commerce, operations and AI: each one owned end to end. Hover a project for a glimpse; open one for how it was built, the risks it respected and what it taught me."
+        lead="AI, teams, money, shops and the places people live: each one owned end to end. Open one for its film, how it was built, the risks it respected and what it taught me."
         aside={
           <FactGrid
             facts={[
               { label: "Projects", value: works.length, pad: 2, caption: "Each with the full story" },
-              { label: "Domains", value: domains, pad: 2, caption: "Fintech to food, sport to AI" },
+              { label: "On film", value: filmed.length, pad: 2, caption: "About a minute each" },
               { label: "Shipping", value: yearsOfExperience(), suffix: "+", caption: "Years, mobile to cloud" },
               { label: "Range", value: span, caption: "Years covered here", ink: true },
             ]}
@@ -58,20 +61,27 @@ export default function WorksPage() {
         <DisciplineBand items={site.disciplines} />
       </div>
 
-      <section aria-labelledby="index" className="mt-20 flex flex-col gap-8 md:mt-28">
-        <SectionHeading
-          id="index"
-          index={2}
-          title="The index"
-          description="Every project, newest first. Hover for a preview, click for the whole story."
-        />
-        <WorksIndex works={works} />
+      {showreel && (
+        <section aria-labelledby="showreel-title" className="mt-20 flex flex-col gap-8 md:mt-28">
+          <SectionHeading
+            id="showreel-title"
+            index={2}
+            title={showreel.name}
+            description="A two-minute drive through a wet city, lit only by their own pages. Every chapter opens the project it shows."
+          />
+          <ReelPlayer film={showreel} chapters />
+        </section>
+      )}
+
+      <section aria-labelledby="index" className="mt-24 flex flex-col gap-8 md:mt-32">
+        <SectionHeading id="index" index={3} title="The index" description="Pick a field, then open a project for the whole story." />
+        <WorksIndex works={works.map(toCard)} fields={fields} />
       </section>
 
       <section aria-labelledby="unlocked" className="mt-24 flex flex-col gap-8 md:mt-32">
         <SectionHeading
           id="unlocked"
-          index={3}
+          index={4}
           title="What the work added up to"
           description="Every project page ends with what it taught me. Together, they read like a skill tree."
         />

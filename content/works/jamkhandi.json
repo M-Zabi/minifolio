@@ -1,0 +1,218 @@
+{
+  "slug": "jamkhandi",
+  "order": 7,
+  "title": "Jamkhandi",
+  "description": "Plan a crop, keep track of land and follow market prices: a farm and money app for growers in Karnataka, in English and Kannada.",
+  "category": "Farming · Crops and money",
+  "field": "places",
+  "kind": "dashboard",
+  "accent": "#218041",
+  "logo": "/brands/jamkhandi.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Farming",
+    "Finance",
+    "Bilingual"
+  ],
+  "stack": [
+    "ts",
+    "react",
+    "next",
+    "tailwind",
+    "postgres",
+    "docker",
+    "vitest",
+    "playwright"
+  ],
+  "also": [
+    "Drizzle",
+    "decimal.js",
+    "next-intl",
+    "Recharts",
+    "Better Auth",
+    "Zod"
+  ],
+  "screen": {
+    "heading": "Crop planner",
+    "metric": "₹4,86,587",
+    "items": [
+      "Net income",
+      "Expected income",
+      "Cash cost"
+    ]
+  },
+  "brief": [
+    "What a crop earns comes down to a dozen small figures: seed, wages, water, rent, the price on market day. Jamkhandi puts them in one place, in the units growers in Karnataka use, and shows before sowing what a crop should cost, what it could bring in, and the price at which it breaks even.",
+    "I designed and built the web app: land records, a six-step crop planner, market prices, field calculators and hydroponic readings, all on one library of tested calculations. The ledger, loan and insurance pages read stored records for now; the forms for adding to them are still to come."
+  ],
+  "architecture": [
+    {
+      "label": "Market price reader",
+      "detail": "Built to read the government’s daily Agmarknet records, keeping Karnataka’s markets and 26 crops"
+    },
+    {
+      "label": "Forms and checks",
+      "detail": "The rules a form shows run again on the server, after it has checked who is asking"
+    },
+    {
+      "label": "Calculation library",
+      "detail": "Area, money, loans and crop economics as plain functions, with no database, clock or screen inside"
+    },
+    {
+      "label": "PostgreSQL",
+      "detail": "Exact decimal columns for money, area and weight, reached through Drizzle"
+    },
+    {
+      "label": "Pages in two languages",
+      "detail": "Drawn on the server from one set of screens, with acres, lakhs and dates named in each language"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Figures travel as text",
+      "body": "Ordinary computer numbers can’t hold 0.1 exactly, so small errors creep in. Here an amount stays text until it becomes a decimal, is stored as a decimal, and is rounded by a named rule. Charts are drawn from rounded copies."
+    },
+    {
+      "title": "Count the work nobody is paid for",
+      "body": "The planner puts a price on family labour and on the rent owned land could earn, as India’s official cost method does. A crop can leave cash in hand and still not pay for the family’s time, so the plan shows both."
+    },
+    {
+      "title": "Kannada words, Indian digits",
+      "body": "The interface is written in English and Kannada, and a test fails if either is missing a line. The standard Kannada number format groups digits the Western way, so the app keeps 1,23,456 and translates the words around it."
+    },
+    {
+      "title": "A price says where it came from",
+      "body": "Prices are built to come from Agmarknet, the government’s daily record of wholesale markets. Until that feed is connected, the demo runs on made-up samples, the price pages say so, and the two are never mixed."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Land that changes size between units",
+      "safeguard": "Area is kept in square metres to eight decimal places, so 2 acres 13 guntas reads back as exactly that"
+    },
+    {
+      "risk": "A formula that is quietly wrong",
+      "safeguard": "Worked examples from the written spec run as tests, and the checks fail if a line of the calculation library goes untested"
+    },
+    {
+      "risk": "One farmer seeing another’s records",
+      "safeguard": "Queries for a farmer’s records carry the owner’s id, and tests on a real database try to reach someone else’s"
+    },
+    {
+      "risk": "A market row that can’t be placed",
+      "safeguard": "If its crop, district or date isn’t recognised, the row is dropped. Nothing is guessed to fill the gap"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Groundwork",
+      "detail": "The calculations and their tests, the database, sign-in and both languages"
+    },
+    {
+      "name": "Land",
+      "detail": "Farms and plots, a unit converter, a guide to measuring a field, and a glossary"
+    },
+    {
+      "name": "Planning",
+      "detail": "Market prices, field calculators and the six-step crop planner"
+    },
+    {
+      "name": "Depth",
+      "detail": "Hydroponic readings and alerts, free and Pro plans, and clear screens for errors and lost signal"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Round once, and say how",
+      "body": "Carry every digit through the sum, then round when a figure is stored or shown, the way the shop’s bill does."
+    },
+    {
+      "title": "Test a language with its numbers",
+      "body": "A translation can be right while the digits beside it are grouped wrongly. Check figures, dates and units as well as words."
+    },
+    {
+      "title": "Start with a worked example",
+      "body": "One crop, worked out line by line in the spec, gives the code and its tests the same answer to reach."
+    }
+  ],
+  "skills": [
+    "Exact decimal arithmetic",
+    "Domain modelling",
+    "Kannada localisation",
+    "Property-based testing",
+    "Open data feeds",
+    "Owner-scoped data"
+  ],
+  "outcome": "A grower can price a crop before sowing it, in acres, guntas and rupees, and read the answer in English or Kannada.",
+  "film": {
+    "line": "Manage your farm. Manage your finances.",
+    "poster": 4.5,
+    "moments": [
+      {
+        "at": 15.4,
+        "focus": 0.2
+      },
+      {
+        "at": 25,
+        "focus": 0.5
+      },
+      {
+        "at": 34.8,
+        "focus": 1
+      },
+      {
+        "at": 0.5,
+        "focus": 0.5
+      }
+    ],
+    "note": "The farmer, the accounts and the market prices in the film are sample data.",
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Jamkhandi"
+      },
+      {
+        "at": 3.3,
+        "title": "Namaskara."
+      },
+      {
+        "at": 6,
+        "title": "Follow the price of an onion."
+      },
+      {
+        "at": 11.7,
+        "title": "Plan the crop before you sow."
+      },
+      {
+        "at": 15.9,
+        "title": "See what every choice is worth."
+      },
+      {
+        "at": 20.7,
+        "title": "Small tools for big fields."
+      },
+      {
+        "at": 36.6,
+        "title": "Know where the money goes."
+      },
+      {
+        "at": 38.4,
+        "title": "In Kannada, too."
+      },
+      {
+        "at": 41.7,
+        "title": "Until tomorrow."
+      },
+      {
+        "at": 44.1,
+        "title": "The end"
+      }
+    ]
+  }
+}

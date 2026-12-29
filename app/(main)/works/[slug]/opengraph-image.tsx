@@ -1,3 +1,4 @@
+import { madeBy } from "@/lib/format";
 import { renderOgCard, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 import { getWork, getWorks } from "@/lib/works";
 
@@ -32,7 +33,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     stats: [
       { label: "Role", value: work.role },
       { label: "Platforms", value: work.platforms.slice(0, 3).join(" · ") },
-      { label: "Built at", value: work.company },
+      madeBy(work.company),
     ],
     dark: true,
   });

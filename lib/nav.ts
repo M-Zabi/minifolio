@@ -9,7 +9,7 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   { href: "/", label: "Home", description: "The overview" },
-  { href: "/works", label: "Work", description: "Thirteen projects, each with the full story", primary: true },
+  { href: "/works", label: "Work", description: "Every project with its full story, fifteen of them on film", primary: true },
   { href: "/developer", label: "Developer", description: "Engineering, stack and experience", primary: true },
   { href: "/designer", label: "Designer", description: "Interface, brand and motion work", primary: true },
   { href: "/blog", label: "Writing", description: "Essays and notes", primary: true },

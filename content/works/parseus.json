@@ -2,141 +2,216 @@
   "slug": "parseus",
   "order": 2,
   "title": "Parseus",
-  "description": "Litigation automation for the AI era: legal documents parsed at the edge into structured, reviewable case data.",
+  "description": "Litigation automation for advocates in India: legal documents become facts, each with its page and quote, ready for a person to check.",
   "category": "Legal tech · AI",
+  "field": "ai",
   "kind": "dashboard",
-  "accent": "oklch(0.62 0.1 210)",
+  "accent": "oklch(0.572 0.203 257.3)",
+  "logo": "/brands/parseus.svg",
   "start": 2025,
   "company": "Progton Software",
   "role": "Lead engineer",
   "platforms": [
-    "Web",
-    "API"
+    "Web"
   ],
-  "status": "Live",
+  "status": "Working build",
   "tags": [
     "Legal tech",
     "AI",
     "Documents"
   ],
   "stack": [
-    "python",
     "ts",
     "next",
+    "react",
+    "tailwind",
     "postgres",
-    "aws",
-    "openai",
-    "agents"
+    "agents",
+    "vitest"
+  ],
+  "also": [
+    "Claude API",
+    "Prisma",
+    "tRPC",
+    "PDF.js",
+    "MapLibre",
+    "Better Auth"
   ],
   "screen": {
-    "heading": "Case file",
-    "metric": "14 filings",
+    "heading": "Legal notice",
+    "metric": "Quote located",
     "items": [
-      "Parties",
-      "Deadlines",
-      "Exhibits"
+      "Sender",
+      "Notice date",
+      "Demands"
     ]
   },
   "brief": [
-    "Litigation runs on documents: pleadings, orders, exhibits and correspondence, arriving in every format. Parseus automates the reading. Documents are parsed at the edge, close to where they are uploaded, into structured case data: parties, dates, deadlines and the facts a lawyer needs to find again.",
-    "I led the engineering: the ingestion pipeline, the extraction layer built on language and vision models, the review interface and the API other products call."
+    "Litigation runs on documents: pleadings, orders, exhibits and correspondence, arriving in every format. Parseus reads them for advocates in India and pulls out the parties, dates, sums and deadlines. Each fact is kept with its page and the words it came from, so it can be checked before anyone relies on it.",
+    "I led the engineering: the reading engine, the code that checks its work, and the review screen, with the page on one side and the facts on the other. Around them sits a practice’s working day: matters, hearings, deadlines, meeting notes, a map of Karnataka’s courts, and an assistant that cites the records it read."
   ],
   "architecture": [
     {
-      "label": "Ingestion",
-      "detail": "Filings, scans and exhibits in any format, parsed at the edge as they arrive"
+      "label": "Upload",
+      "detail": "Files go straight from the browser to storage, fingerprinted so a second copy is noticed"
     },
     {
-      "label": "Extraction",
-      "detail": "Language and vision models fill a typed schema for each kind of document"
+      "label": "One reading",
+      "detail": "A single model call sorts the file, fills a typed schema and drafts the analysis"
     },
     {
-      "label": "Validation",
-      "detail": "Every field checked: dates are real, deadlines follow the rules, parties match the case"
+      "label": "Checks in code",
+      "detail": "Dates and formats tested, national ID numbers masked, every quote looked up in the file"
     },
     {
       "label": "Review",
-      "detail": "Uncertain fields highlighted on the original page for a lawyer to confirm"
+      "detail": "An advocate accepts, corrects or flags each field beside the original page"
     },
     {
-      "label": "API",
-      "detail": "Structured case data for the tools a firm already uses"
+      "label": "Matters",
+      "detail": "Facts join their case as suggested deadlines, the next hearing and a brief that cites its sources"
     }
   ],
   "decisions": [
     {
-      "title": "Typed schemas per document",
-      "body": "Every kind of legal document has a schema, and model output that does not validate is never returned."
+      "title": "Read once, then check in code",
+      "body": "One pass sorts the document, pulls out its fields and explains it, so nothing rests on an early guess at its type. Code then tests dates, formats and gaps. It can lower the model’s confidence, never raise it."
     },
     {
-      "title": "Show the source",
-      "body": "Each extracted value links back to the passage it came from, so a lawyer can check it in seconds."
+      "title": "A quote with every fact",
+      "body": "The model is asked for the page and the exact words, in the original script. A field’s quote that isn’t on its page sends the reading to a person. A scan has no text to search, and the viewer says so."
     },
     {
-      "title": "Rules check the model",
-      "body": "Deadlines are computed by code from the dates the model finds, never guessed by the model itself."
+      "title": "Only a person can verify",
+      "body": "The engine proposes, an advocate signs. In review, nothing can be marked verified until the type is confirmed, required fields are decided and suggested deadlines are settled. Screen and server share those rules."
     },
     {
-      "title": "Evaluated like code",
-      "body": "A labelled set of real documents runs in CI on every change to prompts, models or parsing code."
+      "title": "Every reading is kept",
+      "body": "A correction or a second read makes a new version and leaves the old one alone. The engine’s versions record their model and prompt, so its reading can be compared with what the advocate signed."
     }
   ],
   "care": [
     {
-      "risk": "Confidently wrong extractions",
-      "safeguard": "Schema validation, rule checks and review by a lawyer below a confidence threshold"
+      "risk": "A deadline the model got wrong",
+      "safeguard": "It must be a real date, and it stays a suggestion until someone confirms, corrects or dismisses it"
     },
     {
       "risk": "Privileged and confidential documents",
-      "safeguard": "Encryption, short retention by default and isolation for every firm"
+      "safeguard": "Everything filed to a restricted matter drops out of lists, search and the assistant for colleagues not named on it"
     },
     {
-      "risk": "Cost and latency spikes",
-      "safeguard": "Small models first, larger ones only for hard pages, with caching and per-customer budgets"
+      "risk": "Text in a file posing as an instruction",
+      "safeguard": "The model is told that a document is evidence, never orders, and its warning about such text forces a review"
     },
     {
-      "risk": "Silent regressions after model updates",
-      "safeguard": "Versioned prompts and a document evaluation set gating every release"
+      "risk": "A reading that stalls or fails",
+      "safeguard": "Each job is claimed once, tried up to three times with longer waits, and put back in the queue if it stalls"
     }
   ],
   "phases": [
     {
-      "name": "Collect",
-      "detail": "A labelled set of real filings, gathered with permission"
+      "name": "Foundations",
+      "detail": "Firms and roles, tables and record sheets, and the first reading engine"
     },
     {
-      "name": "Prototype",
-      "detail": "Extraction for the most common kinds of filing"
+      "name": "Review",
+      "detail": "The page beside its facts, comments on the page, and sign-off behind a gate"
     },
     {
-      "name": "Harden",
-      "detail": "Validation rules, the review interface and evaluation in CI"
+      "name": "Practice",
+      "detail": "Meeting notes, a calendar, the assistant, an encyclopedia of Indian law and the court map"
     },
     {
-      "name": "Open up",
-      "detail": "An API and webhooks for the tools firms already use"
+      "name": "Firm",
+      "detail": "Two-factor and single sign-on, restricted matters, retention, and briefs for a whole case"
     }
   ],
   "lessons": [
     {
       "title": "Validation beats confidence",
-      "body": "A model’s confidence is not a guarantee. Schemas and arithmetic caught what the model could not."
+      "body": "A model’s confidence is not a guarantee. A date that can’t exist, or a quote that can’t be found, says more than any score."
     },
     {
-      "title": "Design the review, not just the model",
-      "body": "The best accuracy came from making human review fast, not from removing it."
+      "title": "Give the reviewer the page",
+      "body": "Checking a fact is quick when its line is beside it. The review screen deserves as much design as the engine behind it."
     },
     {
-      "title": "Budgets are architecture",
-      "body": "Cost per document shaped which model ran where as much as accuracy did."
+      "title": "Keep checks free of the model",
+      "body": "The rules, the merging and the scoring touch no network or database, so they can be tested without a key or a model."
     }
   ],
   "skills": [
-    "Vision & OCR",
+    "Document extraction",
     "Structured outputs",
+    "Human review design",
     "LLM evals",
-    "Cost budgets",
-    "API design"
+    "Access control",
+    "Job queues"
   ],
-  "outcome": "Case documents in, structured case data out, with every field traceable to its source and every uncertain one checked by a lawyer."
+  "outcome": "A practice’s documents, cases and court dates in one place, where a fact can show its line and only a person can call it verified.",
+  "film": {
+    "line": "Every page read. Every fact cited.",
+    "poster": 12,
+    "moments": [
+      {
+        "at": 28.5,
+        "focus": 0.6
+      },
+      {
+        "at": 33.9,
+        "focus": 0.5
+      },
+      {
+        "at": 0.4,
+        "focus": 0.1
+      },
+      {
+        "at": 22.6,
+        "focus": 0.5
+      }
+    ],
+    "note": "The law firm, its clients and its cases are made up for the film.",
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Parseus"
+      },
+      {
+        "at": 3.33,
+        "title": "A practice, at a glance."
+      },
+      {
+        "at": 6.67,
+        "title": "Notice in. Facts out."
+      },
+      {
+        "at": 10.33,
+        "title": "Press a fact."
+      },
+      {
+        "at": 14.33,
+        "title": "See the line it came from."
+      },
+      {
+        "at": 18,
+        "title": "Order in the small things."
+      },
+      {
+        "at": 35,
+        "title": "One word finds the matter."
+      },
+      {
+        "at": 38.33,
+        "title": "Know the court and the day."
+      },
+      {
+        "at": 42.33,
+        "title": "Chambers, after dark."
+      },
+      {
+        "at": 45.33,
+        "title": "The end"
+      }
+    ]
+  }
 }

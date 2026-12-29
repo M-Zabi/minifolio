@@ -59,7 +59,7 @@ The same tests that prove one firm cannot read another's books run against retri
 
 Embeddings are derived data, which makes them a cache, which means they can be stale. Most of the strange answers I have debugged in retrieval came down to that: the source changed and the index did not.
 
-The fix is the one we already know for caches. Store the source version with every chunk, and rebuild on change rather than on a schedule. In OpNex, jobs already moved through an event pipeline that kept the office and the field in sync; adding "re-index this job" as another consumer of the same events was a small change that removed a whole category of wrong answers.
+The fix is the one we already know for caches. Store the source version with every chunk, and rebuild on change rather than on a schedule. If your product already announces its changes, to keep screens in step or to send notifications, then "re-index this record" is one more listener on the same events: a small change that removes a whole category of wrong answers.
 
 ```ts
 type Chunk = {

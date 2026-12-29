@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Milestones } from "@/components/about/milestones";
 import { Tile, TileHeader } from "@/components/home/tile";
@@ -10,14 +10,21 @@ import { SplitText } from "@/components/motion/split-text";
 import { ReadingProgress } from "@/components/site/article-tools";
 import { InkCta } from "@/components/site/ink-cta";
 import { Container, SectionHeading } from "@/components/site/primitives";
+import { ReelPlayer } from "@/components/reels/reel-player";
 import { TechChip, TechSheetProvider } from "@/components/stack/tech-sheet";
+import { Decisions } from "@/components/works/decisions";
 import { ArchitectureFlow, CareRegister, LessonTiles, SkillsUnlocked } from "@/components/works/project-parts";
+import { SectionDock } from "@/components/works/section-dock";
 import { WorkVisual } from "@/components/works/work-cover";
-import { WorkLogo, WorkName } from "@/components/works/work-logo";
+import { WorkLogo } from "@/components/works/work-logo";
+import { StageMorph } from "@/components/works/work-morph";
+import { NextWork, WorkPagerLink } from "@/components/works/work-pager";
 import { WorkShots } from "@/components/works/work-shots";
+import { madeBy, pad } from "@/lib/format";
+import { filmOf } from "@/lib/reels";
 import { buildPageMetadata, serializeJsonLd, workDetailJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { getWork, getWorks, worksByTech } from "@/lib/works";
+import { getWork, getWorks, toCard, worksByTech } from "@/lib/works";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -27,20 +34,21 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
+const listFormat = new Intl.ListFormat("en-GB", { type: "conjunction" });
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const work = getWork(slug);
   if (!work) return { title: "Work" };
+  const made = madeBy(work.company);
   return buildPageMetadata({
-    title: `${work.title} — ${work.category} Case Study`,
-    description: `${work.description} Built as ${work.role} (${work.year}) at ${work.company}. ${work.outcome}`,
+    title: `${work.title} — ${work.category} Case Study${work.film ? " & Film" : ""}`,
+    description: `${work.description} ${made.label === "Made as" ? `${made.value} (${work.year}).` : `Built as ${work.role} (${work.year}) at ${work.company}.`} ${work.outcome}`,
     path: `/works/${work.slug}`,
     useDefaultImage: false,
     keywords: [work.title, work.category, work.role, ...work.tags, ...work.platforms, ...work.skills, site.name],
   });
 }
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function WorkPage({ params }: Params) {
   const { slug } = await params;
@@ -51,12 +59,15 @@ export default async function WorkPage({ params }: Params) {
   const i = works.findIndex((w) => w.slug === slug);
   const prev = works[(i - 1 + works.length) % works.length];
   const next = works[(i + 1) % works.length];
+  const film = filmOf(work);
+  /** The next work with a film, offered when this one's ends. */
+  const nextFilm = film && [...works.slice(i + 1), ...works.slice(0, i)].map(filmOf).find((f) => f !== null);
   const external = work.url && /^https?:/.test(work.url);
 
   const meta = [
     { label: "Year", value: work.year },
     { label: "Role", value: work.role },
-    { label: "Built at", value: work.company },
+    madeBy(work.company),
     { label: "Platforms", value: work.platforms.join(", ") },
     { label: "Status", value: work.status },
   ];
@@ -66,7 +77,7 @@ export default async function WorkPage({ params }: Params) {
       <ReadingProgress />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(workDetailJsonLd(work)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(workDetailJsonLd(work, film)) }}
       />
       <Container>
         <Reveal immediate y={6} className="flex items-center justify-between gap-4">
@@ -81,32 +92,26 @@ export default async function WorkPage({ params }: Params) {
               Project {pad(i + 1)} of {pad(works.length)}
             </span>
             <div className="flex gap-1">
-              <Button asChild variant="outline" size="icon-sm" aria-label={`Previous project: ${prev.title}`}>
-                <Link href={`/works/${prev.slug}`}>
-                  <ArrowLeftIcon />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="icon-sm" aria-label={`Next project: ${next.title}`}>
-                <Link href={`/works/${next.slug}`}>
-                  <ArrowRightIcon />
-                </Link>
-              </Button>
+              <WorkPagerLink work={prev} back />
+              <WorkPagerLink work={next} />
             </div>
           </div>
         </Reveal>
 
-        <header className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
-          <div className="flex flex-col gap-6">
+        <header className="mt-8 grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:items-end">
+          <div className="flex flex-col gap-5">
             <Reveal immediate y={8} className="flex items-center gap-3">
-              {work.logo ? <WorkLogo work={work} className="mr-1 size-14 md:size-16" /> : <span aria-hidden className="size-2 rounded-full" style={{ background: work.accent }} />}
+              {work.logo ? <WorkLogo work={work} className="mr-1 size-12 md:size-14" /> : <span aria-hidden className="size-2 rounded-full" style={{ background: work.accent }} />}
               <span className="eyebrow">{work.category}</span>
               <span aria-hidden className="hairline max-w-24" />
             </Reveal>
             <SplitText text={work.title} delay={0.1} className="font-serif text-display font-normal text-balance" />
-            <Reveal immediate delay={0.4} className="max-w-[54ch] text-lead text-muted-foreground">
+          </div>
+          <div className="flex flex-col gap-5 lg:pb-3">
+            <Reveal immediate delay={0.3} className="max-w-[54ch] text-lead text-pretty text-muted-foreground">
               {work.description}
             </Reveal>
-            <Reveal immediate delay={0.5} className="flex flex-wrap items-center gap-2">
+            <Reveal immediate delay={0.4} className="flex flex-wrap items-center gap-2">
               {work.tags.map((t) => (
                 <span key={t} className="rounded-full bg-paper-shade px-3 py-1 text-xs text-muted-foreground ring-1 ring-foreground/[0.06]">
                   {t}
@@ -122,26 +127,39 @@ export default async function WorkPage({ params }: Params) {
               )}
             </Reveal>
           </div>
-          <Reveal immediate delay={0.55}>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-rule pt-4 text-sm lg:grid-cols-1">
-              {meta.map(({ label, value }) => (
-                <div key={label} className="flex flex-col gap-0.5">
-                  <dt className="text-xs text-muted-foreground">{label}</dt>
-                  <dd className="numerals">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
         </header>
 
-        <Reveal immediate delay={0.35} y={24} className="mt-12 md:mt-16">
-          <div className="overflow-hidden rounded-[1.5rem] p-2 shadow-paper ring-1 ring-foreground/[0.07] md:p-3">
-            <WorkVisual work={work} priority className="aspect-[16/10] rounded-2xl md:aspect-[16/8]" />
-          </div>
+        {/* The film, or the cover. It isn't faded in: the picture may be arriving from the page before. */}
+        <section id="film" aria-label={film ? `The film of ${work.title}` : `${work.title}, drawn`} className="mt-10 md:mt-12">
+          {film ? (
+            <ReelPlayer film={film} next={nextFilm} chapters priority />
+          ) : (
+            <StageMorph slug={work.slug}>
+              <div className="overflow-hidden rounded-[1.5rem] bg-card/40 p-2 shadow-paper ring-1 ring-foreground/[0.07] md:p-3">
+                <WorkVisual work={work} priority className="aspect-[16/10] rounded-2xl md:aspect-[16/8]" />
+              </div>
+            </StageMorph>
+          )}
+        </section>
+
+        <Reveal className="mt-10 md:mt-12">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-rule py-5 text-sm md:flex md:flex-wrap md:justify-between md:gap-x-10">
+            {meta.map(({ label, value }) => (
+              <div key={label} className="flex min-w-0 flex-col gap-1">
+                <dt className="text-xs text-muted-foreground">{label}</dt>
+                <dd className="text-pretty numerals">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {film && (
+            <p className="mt-4 max-w-[80ch] text-xs leading-relaxed text-pretty text-muted-foreground">
+              {film.note ?? "The film shows the real interface, filled with sample data."} {film.credit}
+            </p>
+          )}
         </Reveal>
 
         {/* 01 · The brief */}
-        <section aria-labelledby="brief" className="mt-24 grid gap-10 md:mt-32 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
+        <section aria-labelledby="brief" className="mt-20 grid gap-10 md:mt-28 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading id="brief" index={1} title="The brief" />
           </div>
@@ -167,17 +185,15 @@ export default async function WorkPage({ params }: Params) {
             id="built"
             index={2}
             title="How it was built"
-            description="The shape of the system, then the decisions that mattered most."
+            description="The shape of the system first, then the decisions that mattered most."
           />
           <ArchitectureFlow nodes={work.architecture} accent={work.accent} />
-          <div className="grid gap-3 md:grid-cols-2">
-            {work.decisions.map((d, n) => (
-              <Tile key={d.title} order={n} className="gap-3 p-6 md:p-7">
-                <TileHeader label={`Decision ${pad(n + 1)}`} />
-                <h3 className="font-serif text-[1.5rem] leading-tight text-balance">{d.title}</h3>
-                <p className="text-pretty text-muted-foreground">{d.body}</p>
-              </Tile>
-            ))}
+          <div className="mt-6 grid gap-x-16 gap-y-6 lg:mt-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
+            <div className="flex flex-col gap-2 lg:sticky lg:top-28 lg:self-start">
+              <h3 className="font-serif text-title">What I decided, and why</h3>
+              <p className="text-sm text-pretty text-muted-foreground">Open one to read the reasoning.</p>
+            </div>
+            <Decisions items={work.decisions} />
           </div>
         </section>
 
@@ -204,6 +220,11 @@ export default async function WorkPage({ params }: Params) {
               ))}
             </ul>
           </TechSheetProvider>
+          {work.also && work.also.length > 0 && (
+            <p className="-mt-3 max-w-[70ch] text-sm text-pretty text-muted-foreground">
+              Also built with <span className="text-foreground">{listFormat.format(work.also)}</span>.
+            </p>
+          )}
         </section>
 
         {/* 05 · Delivery */}
@@ -227,35 +248,7 @@ export default async function WorkPage({ params }: Params) {
           </div>
         </section>
 
-        {/* Next */}
-        <nav aria-label="More projects" className="mt-24 grid gap-3 md:mt-32 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <Tile className="p-0">
-            <Link href={`/works/${prev.slug}`} className="group/prev flex h-full flex-col justify-between gap-8 p-6 md:p-7">
-              <span className="eyebrow flex items-center gap-2">
-                <ArrowLeftIcon className="size-3.5 transition-transform duration-300 ease-out-expo group-hover/prev:-translate-x-0.5" />
-                Previous project
-              </span>
-              <span className="font-serif text-title text-balance transition-colors group-hover/prev:text-vermilion">
-                <WorkName work={prev} />
-              </span>
-            </Link>
-          </Tile>
-          <Tile className="p-0">
-            <Link href={`/works/${next.slug}`} className="group/next grid h-full gap-6 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] sm:items-center">
-              <span className="flex flex-col gap-3 p-3 sm:p-4">
-                <span className="eyebrow flex items-center gap-2">
-                  Next project
-                  <ArrowRightIcon className="size-3.5 transition-transform duration-300 ease-out-expo group-hover/next:translate-x-0.5" />
-                </span>
-                <span className="font-serif text-title text-balance transition-colors group-hover/next:text-vermilion">
-                  <WorkName work={next} />
-                </span>
-                <span className="text-sm text-pretty text-muted-foreground">{next.description}</span>
-              </span>
-              <WorkVisual work={next} still mark={false} sizes="24rem" className="aspect-[16/10] rounded-xl transition-transform duration-700 ease-out-expo group-hover/next:scale-[1.01]" />
-            </Link>
-          </Tile>
-        </nav>
+        <NextWork prev={toCard(prev)} next={toCard(next)} />
 
         <InkCta
           title="Have a product that needs *this kind of care?*"
@@ -265,6 +258,19 @@ export default async function WorkPage({ params }: Params) {
           watermark="Ship."
         />
       </Container>
+      <SectionDock
+        film={film !== null}
+        until="more-work"
+        sections={[
+          { id: "film", label: film ? "Film" : "Cover" },
+          { id: "brief", label: "Brief" },
+          { id: "built", label: "How it was built" },
+          { id: "care", label: "Care" },
+          { id: "stack", label: "Stack" },
+          { id: "delivery", label: "Delivery" },
+          { id: "taught", label: "Lessons" },
+        ]}
+      />
     </>
   );
 }

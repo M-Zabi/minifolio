@@ -1,0 +1,212 @@
+{
+  "slug": "nandeska",
+  "order": 9,
+  "title": "Nandeska",
+  "description": "A keyboard-first CRM for small teams, built to show which relationships are going cold while there is still time to call.",
+  "category": "Sales · Keyboard-first CRM",
+  "field": "teams",
+  "kind": "dashboard",
+  "accent": "oklch(0.57 0.18 27)",
+  "logo": "/brands/nandeska.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "CRM",
+    "Keyboard-first",
+    "Messaging"
+  ],
+  "stack": [
+    "ts",
+    "react",
+    "next",
+    "tailwind",
+    "postgres",
+    "vitest",
+    "playwright"
+  ],
+  "also": [
+    "tRPC",
+    "Drizzle",
+    "TanStack Table",
+    "TanStack Query",
+    "Better Auth",
+    "WhatsApp Cloud API"
+  ],
+  "screen": {
+    "heading": "Contacts",
+    "metric": "89 forgotten",
+    "items": [
+      "Log call",
+      "Log email",
+      "Log meeting"
+    ]
+  },
+  "brief": [
+    "Losing touch with someone is rarely a decision. A month goes by, then three. Nandeska keeps the date of the last real contact beside each name. The team logs its calls, emails and meetings; replies on WhatsApp and Instagram log themselves. Anyone quiet for thirty days joins one list, ready to work through from the keyboard.",
+    "I built it as one product: contacts, companies and deals in a table made for the keyboard, a dashboard, and campaigns and timed sequences over email, WhatsApp and Instagram. A practice channel plays out a whole campaign without sending anything. Each workspace reads money, dates and weeks in the style it chooses."
+  ],
+  "architecture": [
+    {
+      "label": "Keyboard & table",
+      "detail": "One table for contacts, companies, deals and campaigns. Its search and filters live in the address"
+    },
+    {
+      "label": "Typed API",
+      "detail": "tRPC. A request first proves the person is a member of the workspace, then the query runs"
+    },
+    {
+      "label": "PostgreSQL",
+      "detail": "Contacts, activity, deals, messages and the queue of jobs still to run, through Drizzle"
+    },
+    {
+      "label": "Job runner",
+      "detail": "Takes due sends, sequence steps and provider notices from the queue. Several can run side by side"
+    },
+    {
+      "label": "Channels",
+      "detail": "Resend for email, Meta for WhatsApp and Instagram, or the practice channel, behind one interface"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "A campaign is not a conversation",
+      "body": "One send to a long list would make everyone on it look freshly contacted. So a campaign message never resets the clock. A logged call, email or meeting does, and so does a reply."
+    },
+    {
+      "title": "G then C must never mean C",
+      "body": "G then C opens Contacts. C alone starts a new record. Every part of the page that listens for keys shares one note of what was just pressed, so a two-key shortcut never sets off both."
+    },
+    {
+      "title": "Select the search, not the rows",
+      "body": "Selecting everyone who matches stores the search and the few rows left out, not hundreds of names. The server works out who matches at the moment the change is made."
+    },
+    {
+      "title": "Each channel keeps its own rules",
+      "body": "WhatsApp needs an opt-in and a template Meta has approved. Instagram may only answer someone who wrote in the last 24 hours. Campaign email carries a one-click unsubscribe. The code holds each channel to its rule."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Writing to someone who said stop",
+      "safeguard": "A STOP reply or an unsubscribe closes that channel, and consent is checked again at the moment of sending"
+    },
+    {
+      "risk": "A provider’s key fails halfway through a send",
+      "safeguard": "The connection is flagged, the campaign pauses, and the messages not yet sent wait in the queue"
+    },
+    {
+      "risk": "A total that mixes rupees and dollars",
+      "safeguard": "Totals add only the deals in the workspace’s own currency, and say how many others were left out"
+    },
+    {
+      "risk": "Forged or repeated delivery notices",
+      "safeguard": "Each notice must carry its connection’s own signature. A repeat changes nothing, and a status never moves back"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Foundation",
+      "detail": "Database, sign-in, workspaces, the typed API, and loading screens shaped like the pages"
+    },
+    {
+      "name": "Relationships",
+      "detail": "The shared table, then contacts, companies, the dashboard and team members"
+    },
+    {
+      "name": "Outreach",
+      "detail": "Deals, broadcasts, timed sequences, and credit for the campaign behind a won deal"
+    },
+    {
+      "name": "Connect",
+      "detail": "Senders for real email, WhatsApp and Instagram accounts, and regional formats for each workspace"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "A failed send beats a double one",
+      "body": "Email can carry a key that catches a repeat. WhatsApp has none, so a send that times out there counts as failed and is not tried again."
+    },
+    {
+      "title": "A time zone changes the sums",
+      "body": "“Today” begins at midnight where the team is. That has to be settled in the database query, not in the label above the chart."
+    },
+    {
+      "title": "The answer is the harder half",
+      "body": "Sending is one call. Delivery, reading and replies come later, so the practice channel has to play those out as well as the send."
+    }
+  ],
+  "skills": [
+    "Keyboard-first design",
+    "Data tables",
+    "Job queues",
+    "Messaging APIs",
+    "Signed webhooks",
+    "Regional formats"
+  ],
+  "outcome": "A CRM a small team can run from the keyboard, with outreach on three channels and one list of everyone who is going quiet.",
+  "film": {
+    "line": "Relationships, at the speed of thought.",
+    "poster": 3.05,
+    "moments": [
+      {
+        "at": 2.7,
+        "focus": 0
+      },
+      {
+        "at": 6.3,
+        "focus": 0.6
+      },
+      {
+        "at": 10.2,
+        "focus": 0.5
+      },
+      {
+        "at": 32,
+        "focus": 1
+      }
+    ],
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Nandeska"
+      },
+      {
+        "at": 2.11,
+        "title": "Every touch, counted."
+      },
+      {
+        "at": 5.39,
+        "title": "Someone is going cold."
+      },
+      {
+        "at": 9.14,
+        "title": "Say it. It is on record."
+      },
+      {
+        "at": 13.59,
+        "title": "Built from small, exact parts."
+      },
+      {
+        "at": 31.64,
+        "title": "Dollars here. Rupees there."
+      },
+      {
+        "at": 34.45,
+        "title": "The whole pipeline."
+      },
+      {
+        "at": 36.33,
+        "title": "Lights on."
+      },
+      {
+        "at": 39.38,
+        "title": "The end"
+      }
+    ]
+  }
+}

@@ -1,9 +1,10 @@
 {
   "slug": "pocketbits",
-  "order": 11,
+  "order": 23,
   "title": "PocketBits",
   "description": "Crypto trading and portfolio management, with live prices over WebSockets and Pusher across many concurrent connections.",
   "category": "Fintech · Crypto trading",
+  "field": "money",
   "kind": "web",
   "accent": "oklch(0.74 0.15 80)",
   "start": 2020,

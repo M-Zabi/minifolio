@@ -1,0 +1,217 @@
+{
+  "slug": "jobdilwa",
+  "order": 14,
+  "title": "jobdilwa",
+  "description": "A job board for engineers in Bengaluru, with a map of where the work is, a score for how well each role fits, and a tracker for applications.",
+  "category": "Hiring · Job board",
+  "field": "teams",
+  "kind": "dashboard",
+  "accent": "oklch(0.6 0.215 293)",
+  "logo": "/brands/jobdilwa.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Job search",
+    "Crawler",
+    "Maps"
+  ],
+  "stack": [
+    "ts",
+    "react",
+    "next",
+    "tailwind",
+    "node",
+    "postgres"
+  ],
+  "also": [
+    "Drizzle",
+    "MapLibre",
+    "Better Auth",
+    "TanStack Table",
+    "dnd kit",
+    "Recharts"
+  ],
+  "screen": {
+    "heading": "Engineering jobs",
+    "metric": "184 open roles",
+    "items": [
+      "Job board",
+      "Job map",
+      "Tracker"
+    ]
+  },
+  "brief": [
+    "Engineering jobs in one city are spread over hundreds of company career pages, and no two describe a role the same way. jobdilwa reads the public ones, gives every listing the same fields, hides the copies, and puts them on one board that can be narrowed by area, experience, pay and work mode.",
+    "I built it as one Next.js app over PostgreSQL. It holds the crawler, the public board and its map, a fit score, a desk where admins check the listings for their own area, and a private workspace with a tracker, an interview calendar and emails to recruiters."
+  ],
+  "architecture": [
+    {
+      "label": "Sources",
+      "detail": "290 public company boards and career pages, and two job-search APIs once their keys are set"
+    },
+    {
+      "label": "Crawler",
+      "detail": "Set to run every six hours, six boards at a time, with a time limit and a pause before each retry"
+    },
+    {
+      "label": "Reading a listing",
+      "detail": "Works out the area, experience, pay, work mode and skills, cleans the text and hides copies"
+    },
+    {
+      "label": "PostgreSQL",
+      "detail": "Listings, companies, profiles and applications, and the index behind the search box"
+    },
+    {
+      "label": "Web app",
+      "detail": "Next.js pages for the board, the map, the tracker and the desk where listings are checked"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Ask the company before the search engine",
+      "body": "Company boards and career pages are read first, because they list every role a company has open. Search APIs fill the gaps, and when the same job comes from both, the company’s own copy is the one shown."
+    },
+    {
+      "title": "Leave out the sites that say no",
+      "body": "Career sites are added by hand, after reading robots.txt, the file where a site says what automated readers may open. The crawler sends its own name with each request, and job sites that turn it away are left out."
+    },
+    {
+      "title": "No pin without a source",
+      "body": "Most listings say only “Bengaluru”. A role is pinned at the area it names, or at a company office confirmed from a named source. The rest are counted beside the map as roles that can’t be pinned."
+    },
+    {
+      "title": "A score that shows its working",
+      "body": "Fit adds up skills, experience, work mode, area and pay, and the job page shows each part beside the total. Pay, area or work mode a listing leaves out is marked as missing and scores in between, so silence isn’t read as a no."
+    }
+  ],
+  "care": [
+    {
+      "risk": "A broken page that looks like no jobs",
+      "safeguard": "An empty result closes nothing unless the crawler can tell that the list itself was read, so a redesign can’t clear a company’s roles"
+    },
+    {
+      "risk": "The same job listed twice",
+      "safeguard": "Company, title and city make a fingerprint. The company’s own listing stays up, and copies are hidden for as long as it is open"
+    },
+    {
+      "risk": "A crawl undoing a person’s correction",
+      "safeguard": "Any field an admin corrects is locked, and later crawls update only the fields around it"
+    },
+    {
+      "risk": "Scam listings on the board",
+      "safeguard": "Five warning signs, such as asking for a fee, move a listing to the top of the checking queue, where a person decides"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Gather",
+      "detail": "The crawler, the board, profiles, saved searches and a list of applications"
+    },
+    {
+      "name": "Check",
+      "detail": "Area admins, review states, warning signs, locked fields and an audit log"
+    },
+    {
+      "name": "Track",
+      "detail": "Interview rounds with outcomes, a history of every stage, and emails to recruiters"
+    },
+    {
+      "name": "Place",
+      "detail": "Street addresses and confirmed company offices, for the map and the area filter"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "An empty page can mean two things",
+      "body": "Either a company has no openings or its page has changed shape. A crawler has to know which before it closes anything."
+    },
+    {
+      "title": "One formula, two homes, one drift",
+      "body": "Fit is worked out in the database to sort and in the app to explain. A rounding rule alone can make the two disagree."
+    },
+    {
+      "title": "Unknown is worth saying",
+      "body": "Many listings leave out pay or area. “Not stated” helps a reader more than a guess would, and a score can allow for it."
+    }
+  ],
+  "skills": [
+    "Web crawling",
+    "Data cleaning",
+    "Full-text search",
+    "Interactive maps",
+    "Moderation tools",
+    "Drag and drop"
+  ],
+  "outcome": "A board that gathers engineering roles from 290 company sources, maps the ones it can place, and keeps a person’s applications and interviews in order.",
+  "film": {
+    "line": "Every engineering job in Bengaluru, on one board.",
+    "poster": 54.2,
+    "moments": [
+      {
+        "at": 40,
+        "focus": 0.6
+      },
+      {
+        "at": 3.2,
+        "focus": 0.4
+      },
+      {
+        "at": 19.25,
+        "focus": 0.4
+      },
+      {
+        "at": 15.75,
+        "focus": 0.4
+      }
+    ],
+    "note": "The companies and roles in the film are invented.",
+    "credit": "Map © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap.",
+    "chapters": [
+      {
+        "at": 0,
+        "title": "jobdilwa"
+      },
+      {
+        "at": 2.9,
+        "title": "Every engineering job in Bengaluru."
+      },
+      {
+        "at": 9.68,
+        "title": "Narrow it down."
+      },
+      {
+        "at": 14.76,
+        "title": "See exactly why it fits."
+      },
+      {
+        "at": 17.9,
+        "title": "Then look up."
+      },
+      {
+        "at": 25.89,
+        "title": "Every little thing, placed."
+      },
+      {
+        "at": 44.52,
+        "title": "Carry it to an offer."
+      },
+      {
+        "at": 47.66,
+        "title": "Never miss the next step."
+      },
+      {
+        "at": 52.26,
+        "title": "Goodnight, Bengaluru."
+      },
+      {
+        "at": 55.89,
+        "title": "The end"
+      }
+    ]
+  }
+}

@@ -23,6 +23,7 @@
     "cobe": "^2.2.0",
     "embla-carousel-react": "^8.6.0",
     "gray-matter": "^4.0.3",
+    "hls.js": "^1.7.5",
     "lucide-react": "^1.90.0",
     "motion": "^15.0.2",
     "next": "16.5.1",

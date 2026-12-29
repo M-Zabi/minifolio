@@ -1,0 +1,221 @@
+{
+  "slug": "unitedsaplings",
+  "order": 13,
+  "title": "UnitedSaplings",
+  "description": "A console for running irrigated farms in India: water, soil, backup power and field robots, shown working on simulated estates.",
+  "category": "Agriculture · Irrigation",
+  "field": "places",
+  "kind": "dashboard",
+  "accent": "#9333ea",
+  "logo": "/brands/unitedsaplings.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Irrigation",
+    "Simulation",
+    "Web"
+  ],
+  "stack": [
+    "ts",
+    "vue",
+    "tailwind",
+    "node",
+    "postgres"
+  ],
+  "also": [
+    "Nuxt",
+    "Prisma",
+    "TanStack Table",
+    "Zod"
+  ],
+  "screen": {
+    "heading": "Water flowing now",
+    "metric": "1,461 L/min",
+    "items": [
+      "Irrigation",
+      "Soil health",
+      "Robots & drones"
+    ]
+  },
+  "brief": [
+    "A farm that waters by electric pump has a problem each time the supply drops. UnitedSaplings is a console for that work: it shows where water is flowing, what the soil needs and which of five sources is powering the pumps, in words a newcomer can follow. No real farm is connected. The estates, sensors and robots are simulated.",
+    "I built the whole console and the simulation behind it. Open a valve or cut the power, and the server sets the new flow, pressure or voltage by rule, writes the change in a log, and every page shows it. The simulated farm lives in memory; a farm ledger for money in and out saves its entries to a database."
+  ],
+  "architecture": [
+    {
+      "label": "Sample estates",
+      "detail": "Three invented estates and seven plots, with their valves, sensors, robots and weather, held in memory"
+    },
+    {
+      "label": "Commands",
+      "detail": "Nuxt server routes find the zone, estate or robot, then set its flow, voltage or speed by fixed rules"
+    },
+    {
+      "label": "Activity log",
+      "detail": "Each valve, power or robot command adds a line with a name, the old state and the new one"
+    },
+    {
+      "label": "Console",
+      "detail": "Vue pages share one copy of the farm, and fetch it again after each command"
+    },
+    {
+      "label": "Farm ledger",
+      "detail": "Income and spending per farm, kept in PostgreSQL through Prisma, apart from the simulation"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "The last backup needs no electricity",
+      "body": "The ladder has a fixed order: grid, solar, battery, generator. The fifth step is a raised water tank. In the simulation, open valves stay open and water falls by gravity, more slowly, so a night with no power still gets some water."
+    },
+    {
+      "title": "Rehearse a power cut, move nothing",
+      "body": "A drill plays a whole night’s outage in a few seconds, on screen only, and sends nothing to the server. Tapping a step yourself does switch the simulated farm. Practice and action are kept apart."
+    },
+    {
+      "title": "Numbers come with their meaning",
+      "body": "“34.5% soil moisture” says little to a newcomer, so “Moist enough” sits under it. The limits behind those words are written in one file, and the technical term is a tap away in a guide."
+    },
+    {
+      "title": "An assistant with no language model",
+      "body": "KrishiAI matches words in a question to a topic, fills a prepared answer with the chosen estate’s readings, and links to the guide. The same question about the same farm gets the same answer, and asking never moves a valve."
+    }
+  ],
+  "care": [
+    {
+      "risk": "A demo mistaken for a working farm",
+      "safeguard": "The sign-in page says that buttons change simulated equipment only, and the drill says nothing is switched"
+    },
+    {
+      "risk": "The same command sent twice",
+      "safeguard": "While a command is on its way its button shows a spinner, and a second press of it is ignored"
+    },
+    {
+      "risk": "A command that never went through",
+      "safeguard": "The page changes only after the server has answered. If it fails, a message names the zone or robot"
+    },
+    {
+      "risk": "Rupees lost to rounding",
+      "safeguard": "The ledger stores amounts as whole paise, and refuses an entry for a farm or plot that doesn’t exist"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Language",
+      "detail": "Colour, type and plain-word rules, then the shared tables, charts and guide drawer"
+    },
+    {
+      "name": "Model",
+      "detail": "Estates, plots, zones, robots and devices described as types and filled with sample data"
+    },
+    {
+      "name": "Field",
+      "detail": "Irrigation, the power ladder, the soil health card, weather and robots"
+    },
+    {
+      "name": "Office",
+      "detail": "Devices, sensor history, alerts, automations and the activity log, then the farm ledger"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "A stopped valve needs a reason",
+      "body": "Rain, a dry pump and high pressure each have a status of their own, so a zone that isn’t watering can say why."
+    },
+    {
+      "title": "Name each state once",
+      "body": "With every status worded in one file, a table, a filter and a message all call the same thing by the same name."
+    },
+    {
+      "title": "Model the failure before the hardware",
+      "body": "An outage in a simulation costs nothing to repeat, so the order of the backups can be settled before equipment is bought."
+    }
+  ],
+  "skills": [
+    "Simulation",
+    "Domain modelling",
+    "Vue and Nuxt",
+    "Plain-language interfaces",
+    "Design systems",
+    "Data tables and charts"
+  ],
+  "outcome": "An irrigation console that can be explored from valve to ledger on three simulated estates, with no field equipment connected.",
+  "film": {
+    "line": "Water, soil and machines, in one place.",
+    "poster": 4.75,
+    "moments": [
+      {
+        "at": 41.05,
+        "focus": 0.1
+      },
+      {
+        "at": 8.75,
+        "focus": 1
+      },
+      {
+        "at": 17,
+        "focus": 0.35
+      },
+      {
+        "at": 21.3,
+        "focus": 0.5
+      }
+    ],
+    "note": "The estates, their readings and the robots are simulated. No farm equipment is connected.",
+    "chapters": [
+      {
+        "at": 0,
+        "title": "UnitedSaplings"
+      },
+      {
+        "at": 3.27,
+        "title": "An ordinary evening."
+      },
+      {
+        "at": 6.24,
+        "title": "Then the power goes."
+      },
+      {
+        "at": 8.32,
+        "title": "Something else takes over."
+      },
+      {
+        "at": 11.29,
+        "title": "The water never stops."
+      },
+      {
+        "at": 13.07,
+        "title": "Made for muddy hands."
+      },
+      {
+        "at": 30.89,
+        "title": "Open a valve."
+      },
+      {
+        "at": 33.56,
+        "title": "Read the soil."
+      },
+      {
+        "at": 36.53,
+        "title": "Send in the robots."
+      },
+      {
+        "at": 38.61,
+        "title": "Every estate you run."
+      },
+      {
+        "at": 41.29,
+        "title": "Sleep well."
+      },
+      {
+        "at": 43.07,
+        "title": "The end"
+      }
+    ]
+  }
+}

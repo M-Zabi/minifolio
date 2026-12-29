@@ -1,9 +1,10 @@
 {
   "slug": "minutecrm",
-  "order": 4,
+  "order": 6,
   "title": "MinuteCRM",
   "description": "A CRM you can learn in a minute: leads, follow-ups and visits for field sales teams, with AI that drafts the busywork.",
   "category": "Business · CRM",
+  "field": "teams",
   "kind": "web",
   "accent": "oklch(0.52 0.14 335)",
   "start": 2023,

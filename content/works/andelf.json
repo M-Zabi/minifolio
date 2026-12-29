@@ -1,0 +1,218 @@
+{
+  "slug": "andelf",
+  "order": 4,
+  "title": "Andelf",
+  "description": "An AI assistant that runs open models on your own computer or phone, for people who want their chats to stay with them.",
+  "category": "AI · Local assistant",
+  "field": "ai",
+  "kind": "system",
+  "accent": "oklch(0.55 0.145 238)",
+  "logo": "/brands/andelf.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Android"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Local AI",
+    "Agents",
+    "Desktop"
+  ],
+  "stack": [
+    "ts",
+    "tailwind",
+    "android",
+    "agents",
+    "vitest",
+    "actions"
+  ],
+  "also": [
+    "Rust",
+    "Tauri",
+    "Svelte 5",
+    "llama.cpp",
+    "SQLite",
+    "whisper.cpp"
+  ],
+  "screen": {
+    "heading": "What are you working on?",
+    "metric": "100% GPU",
+    "items": [
+      "Agents",
+      "Images",
+      "Models"
+    ]
+  },
+  "brief": [
+    "A cloud assistant has to be sent everything you ask it about. Andelf runs the model on your own machine instead, so chats, pictures and files stay there. It reads the graphics card, memory and processor, says which models will run well, and helps you download one. It goes online only for models, updates and the agents you start, and one switch blocks all three.",
+    "I built the interface in Svelte and the core in Rust: loading and watching the model, workspaces with files of their own, pictures and dictation made on the device, and agents that browse in a window you can watch. The Android app comes from the same project, with the model engine built in."
+  ],
+  "architecture": [
+    {
+      "label": "Interface",
+      "detail": "Svelte in a Tauri window. It reaches the rest only through a fixed list of commands"
+    },
+    {
+      "label": "Guardrails",
+      "detail": "Messages and attached files are checked for emails, card numbers and keys before the model reads them"
+    },
+    {
+      "label": "Model engine",
+      "detail": "llama.cpp writes the replies: in a program beside the app on a computer, inside the app on Android"
+    },
+    {
+      "label": "Agents",
+      "detail": "One step at a time, in a browser window of their own or in a Windows app, under fixed rules"
+    },
+    {
+      "label": "SQLite",
+      "detail": "Chats, workspaces, settings and agent reports, in one file on the device"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Permission sits outside the model",
+      "body": "A web page can try to give an agent orders, and a model may believe it. So the model only proposes a step, and plain code rules on it: reading is free, sending or booking waits for a yes, paying and passwords are refused."
+    },
+    {
+      "title": "Know it fits before you fetch it",
+      "body": "Model files run to many gigabytes. Andelf adds up the file, the memory a chat needs and a margin, compares that with the graphics card and memory it finds, and shows the verdict before the download starts."
+    },
+    {
+      "title": "Generated pages get a closed box",
+      "body": "Ask for a small web page and it opens beside the chat. It is code nobody has checked, so it runs with no network, no storage and no way into the app. It can draw and answer clicks, and that is all."
+    },
+    {
+      "title": "Two engines, one set of commands",
+      "body": "On a computer the model runs as a separate program, so if it crashes the app stays up and explains why. A phone does not allow that, so on Android the engine is compiled in, behind the same commands."
+    }
+  ],
+  "care": [
+    {
+      "risk": "An agent led astray by a web page",
+      "safeguard": "Only public pages can be opened, never the home network, and an address the model made up is refused"
+    },
+    {
+      "risk": "A figure the model made up",
+      "safeguard": "Figures are checked against the pages it read. One found on none of them is left out, and the report says so"
+    },
+    {
+      "risk": "A download that has been altered",
+      "safeguard": "Model files are checked against the fingerprint their host publishes, and updates against a key built into the app"
+    },
+    {
+      "risk": "Losing sight of what goes online",
+      "safeguard": "Agents ask before their first use of the web, and an offline lock in the Rust core refuses downloads, updates and web agents"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Chat",
+      "detail": "Local chat, models matched to the hardware, and rules that hide personal data"
+    },
+    {
+      "name": "Workspace",
+      "detail": "Files and instructions per project, previews beside the chat, pictures and dictation"
+    },
+    {
+      "name": "Agents",
+      "detail": "Research, trains, flights and products, with every step shown"
+    },
+    {
+      "name": "Android",
+      "detail": "The engine inside the app, with a phone layout, setup and guide of its own"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "A prompt is not a permission",
+      "body": "Telling a model to ignore orders on a web page is worth doing. The check that counts is the one that runs after it has chosen."
+    },
+    {
+      "title": "A shorter menu, fewer mistakes",
+      "body": "A model that is offered a tool will use it, so each step lists only the tools that could work at that moment."
+    },
+    {
+      "title": "Some agents need no model",
+      "body": "Small models mix up the rows of a long timetable. Where a page’s layout is known, ordinary code copies the table instead."
+    }
+  ],
+  "skills": [
+    "Running models locally",
+    "Agent safety",
+    "Rust & Tauri",
+    "Sandboxing",
+    "Hardware detection",
+    "Android"
+  ],
+  "outcome": "A working assistant for desktop and Android that keeps models and chats on the device, with agents that ask before they send, book or delete.",
+  "film": {
+    "line": "Runs entirely on this PC.",
+    "poster": 10.4,
+    "moments": [
+      {
+        "at": 20,
+        "focus": 0.5
+      },
+      {
+        "at": 4.8,
+        "focus": 0
+      },
+      {
+        "at": 9.6,
+        "focus": 0
+      },
+      {
+        "at": 15.2,
+        "focus": 0.8
+      }
+    ],
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Andelf"
+      },
+      {
+        "at": 3.21,
+        "title": "It lives on your own PC."
+      },
+      {
+        "at": 6.96,
+        "title": "Ask for a little solar system."
+      },
+      {
+        "at": 12.32,
+        "title": "It writes one, and runs it."
+      },
+      {
+        "at": 18.48,
+        "title": "Every dial within reach."
+      },
+      {
+        "at": 32.95,
+        "title": "Tune how it chooses words."
+      },
+      {
+        "at": 37.23,
+        "title": "It asks before it goes online."
+      },
+      {
+        "at": 40.98,
+        "title": "And shows its sources."
+      },
+      {
+        "at": 44.46,
+        "title": "Private, day and night."
+      },
+      {
+        "at": 47.14,
+        "title": "The end"
+      }
+    ]
+  }
+}

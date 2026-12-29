@@ -1,0 +1,209 @@
+{
+  "slug": "durov",
+  "order": 12,
+  "title": "Durov",
+  "description": "A money assistant for people who run their own AI model: ask about a purchase, a budget or a debt, and it answers from your own figures.",
+  "category": "AI · Money assistant",
+  "field": "ai",
+  "kind": "dashboard",
+  "accent": "oklch(0.66 0.13 168)",
+  "onAccent": "oklch(0.2 0.02 60)",
+  "logo": "/brands/durov.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "AI",
+    "Money",
+    "Self-hosted"
+  ],
+  "stack": [
+    "ts",
+    "react",
+    "next",
+    "tailwind",
+    "node",
+    "postgres",
+    "vitest"
+  ],
+  "also": [
+    "Vercel AI SDK",
+    "Prisma",
+    "tRPC",
+    "TanStack Query",
+    "Better Auth",
+    "shadcn/ui"
+  ],
+  "screen": {
+    "heading": "Monthly surplus",
+    "metric": "₹62,000",
+    "items": [
+      "Emergency cover",
+      "Net worth",
+      "Debt load"
+    ]
+  },
+  "brief": [
+    "“Can I afford this?” has no general answer. It depends on what comes in, what goes out and what is owed, and those are figures few people want to hand to a stranger’s server. Durov keeps them in a database you run, and puts your question to a model you run too.",
+    "I designed and built the whole of it: the chat, the wallet where you describe your finances, and the server that joins the two. It sets your profile beside each question, shows the answer as the model writes it, and saves the conversation. When no model is running, it says so."
+  ],
+  "architecture": [
+    {
+      "label": "Wallet",
+      "detail": "Income, spending, savings, debt, goals and appetite for risk, in whole units of your currency"
+    },
+    {
+      "label": "Chat",
+      "detail": "Ten ready-made questions, text attachments, and answers that appear as the model writes them"
+    },
+    {
+      "label": "Chat service",
+      "detail": "Checks the sign-in and the message, loads the history, and puts the profile in front of it"
+    },
+    {
+      "label": "Your model",
+      "detail": "Any server with the common OpenAI-style chat interface; a picker lists the models it offers"
+    },
+    {
+      "label": "PostgreSQL",
+      "detail": "The profile, conversations and ratings, with each answer’s model, length and time"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "The owner says where questions go",
+      "body": "Durov speaks the chat format that Ollama, llama.cpp, vLLM and LM Studio share. Questions go to one address, which starts as the machine Durov runs on. Only whoever runs the server can change it."
+    },
+    {
+      "title": "Your profile goes with every question",
+      "body": "Income, spending, savings, debt and goals are read afresh each time and set in front of the model. Change one figure in the wallet and the next answer uses it, with nothing to explain twice."
+    },
+    {
+      "title": "The server holds the conversation",
+      "body": "The browser sends only the newest message, and the server loads the rest from the database. Editing a question or asking again trims the saved conversation too, so the screen and the model follow the same history."
+    },
+    {
+      "title": "Bank exports arrive as plain text",
+      "body": "CSV, text, Markdown and JSON files are written straight into the question, so a small model that can’t see images can still read a statement. Linked files are refused, so the server never fetches what a link points to."
+    }
+  ],
+  "care": [
+    {
+      "risk": "The model server is down or slow",
+      "safeguard": "The chat says which it is, in plain words, and offers to try again. Canned answers appear only in a mode labelled Demo"
+    },
+    {
+      "risk": "Opening someone else’s conversation",
+      "safeguard": "Each one is looked up together with the signed-in account. Anyone else is told it doesn’t exist"
+    },
+    {
+      "risk": "Personal notes that read like commands",
+      "safeguard": "Your notes are set apart in the text the model receives, and labelled as background rather than instructions"
+    },
+    {
+      "risk": "Acting on a wrong figure",
+      "safeguard": "By default the model is told to show its arithmetic and promise no returns. A line under the chat says to check the figures"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Ground",
+      "detail": "Sign-in and the database: profile, conversations, messages and ratings"
+    },
+    {
+      "name": "Model",
+      "detail": "The link to a model server, a demo stand-in, and the standing brief that carries the profile"
+    },
+    {
+      "name": "Screens",
+      "detail": "The chat first, then the wallet, history, templates and settings"
+    },
+    {
+      "name": "Finish",
+      "detail": "Unit tests, a landing page, then a second pass over the chat, the forms and quick search"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Privacy is an address",
+      "body": "A question is only as private as the server it reaches. So the app shows that server, and names the model under each answer."
+    },
+    {
+      "title": "Give the model finished sums",
+      "body": "Subtraction is certain in code and a guess in a language model. The monthly surplus is worked out first, then handed over."
+    },
+    {
+      "title": "A failure should look like one",
+      "body": "A canned answer that stepped in for a missing model would pass for advice. An outage has to read as an outage."
+    }
+  ],
+  "skills": [
+    "Self-hosted AI models",
+    "Streaming answers",
+    "Prompt design",
+    "Conversation storage",
+    "Access control",
+    "Form design"
+  ],
+  "outcome": "A working assistant that answers money questions from your own profile, using a model and a database that you run.",
+  "film": {
+    "line": "Your money. Your own model.",
+    "poster": 4.75,
+    "moments": [
+      {
+        "at": 2.25,
+        "focus": 0.35
+      },
+      {
+        "at": 5.75,
+        "focus": 0.35
+      },
+      {
+        "at": 17,
+        "focus": 0.5
+      },
+      {
+        "at": 26.25,
+        "focus": 0.2
+      }
+    ],
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Durov"
+      },
+      {
+        "at": 3.13,
+        "title": "Ask before you spend."
+      },
+      {
+        "at": 8.13,
+        "title": "It already knows your numbers."
+      },
+      {
+        "at": 12.5,
+        "title": "Quiet, careful details."
+      },
+      {
+        "at": 32.5,
+        "title": "Change one figure."
+      },
+      {
+        "at": 37.19,
+        "title": "Advice that fits your plan."
+      },
+      {
+        "at": 40.63,
+        "title": "Calm, day or night."
+      },
+      {
+        "at": 46.56,
+        "title": "The end"
+      }
+    ]
+  }
+}

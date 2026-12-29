@@ -1,0 +1,214 @@
+{
+  "slug": "triflora",
+  "order": 17,
+  "title": "Triflora",
+  "description": "A fashion house online: tailoring off the rail, hero suits made to measure, and a back office for orders, stock and commissions.",
+  "category": "Fashion · Made to measure",
+  "field": "money",
+  "kind": "commerce",
+  "accent": "#c74150",
+  "logo": "/brands/triflora.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Commerce",
+    "Made to measure",
+    "Back office"
+  ],
+  "stack": [
+    "ts",
+    "vue",
+    "tailwind",
+    "node",
+    "docker"
+  ],
+  "also": [
+    "Nuxt",
+    "Drizzle",
+    "SQLite",
+    "Better Auth",
+    "Razorpay",
+    "TanStack Table"
+  ],
+  "screen": {
+    "heading": "Commission",
+    "metric": "₹4,50,000",
+    "items": [
+      "Cloth",
+      "Colourway",
+      "Crest"
+    ]
+  },
+  "brief": [
+    "Buying a suit off the rail and having one made are two different errands. Triflora takes both in one shop. A jacket goes from the catalogue to checkout like any other order. A commission is built in six steps, from the cut and the cloth to a crest with the client’s initials, with the price in view throughout.",
+    "I designed and built all of it: the storefront, the client’s account, the workroom where staff move each commission from consultation to delivery, and the back office for stock, orders, returns and refunds. It is one TypeScript application on Nuxt, with a SQLite database and payments through Razorpay."
+  ],
+  "architecture": [
+    {
+      "label": "Storefront",
+      "detail": "Nuxt and Vue, rendered on the server first: the catalogue, checkout and commission steps"
+    },
+    {
+      "label": "Server routes",
+      "detail": "Typed routes that check the input, work out the price and ask what the role may do"
+    },
+    {
+      "label": "Payments",
+      "detail": "Razorpay’s own window takes the money. Its signature is checked before an order is made"
+    },
+    {
+      "label": "Database",
+      "detail": "SQLite through Drizzle: products, stock, orders, commissions and a log of who did what"
+    },
+    {
+      "label": "Back office",
+      "detail": "Orders, stock, returns and a board of commissions, each screen opened by role"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Stock is held at payment",
+      "body": "Starting to pay sets the pieces aside for 30 minutes. Closing the payment window puts them back at once, and a check every five minutes returns any hold that ran out. An abandoned order never empties a shelf for long."
+    },
+    {
+      "title": "The browser can’t name its price",
+      "body": "The rules for a commission’s price live in one file, used by the page and by the server. The page shows a new figure at once. The server works it out again and stores its own, whatever the browser sent."
+    },
+    {
+      "title": "A crest drawn in code",
+      "body": "Shape, metal, colour and initials are settings of one SVG drawing. It changes as the client chooses, and the same crest then appears in their account and on the card in the workroom."
+    },
+    {
+      "title": "One shop, one process, one file",
+      "body": "A single house doesn’t need a fleet of servers. The shop runs as one Node process with one SQLite file beside it. Tables update themselves at start, and a copy is taken every night, keeping the last fourteen."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Two shoppers after the last size",
+      "safeguard": "Stock is taken only if enough is left, in the same step that opens the payment. The second shopper is told it just sold out"
+    },
+    {
+      "risk": "Paying, then closing the tab",
+      "safeguard": "A signed message from Razorpay records the payment instead. If both reports arrive, only the first makes an order"
+    },
+    {
+      "risk": "Refunding more than was paid",
+      "safeguard": "Each refund is checked against what is left on the order, returns included, before any money is sent"
+    },
+    {
+      "risk": "Staff reaching beyond their role",
+      "safeguard": "Every back-office route checks the role on the server, and changing someone’s role ends their open sessions"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Shop",
+      "detail": "The house style, the catalogue, product pages, the cart and the first checkout"
+    },
+    {
+      "name": "Atelier",
+      "detail": "The six commission steps, the live crest, and the client’s account to follow the making"
+    },
+    {
+      "name": "Office",
+      "detail": "Stock, orders, returns, customers, offers and team, with a board for commissions"
+    },
+    {
+      "name": "Payments",
+      "detail": "Stock holds and Razorpay, then request limits, nightly backups and a container image"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Ask for the account last",
+      "body": "A visitor can design a whole commission before signing in. The choices wait in the browser, so the sign-in page costs them nothing."
+    },
+    {
+      "title": "Money moves before the record",
+      "body": "Marking an order as refunded only once the provider has accepted it keeps the books from claiming what hasn’t happened."
+    },
+    {
+      "title": "Expect the same news twice",
+      "body": "The browser and the payment provider both report a payment. Making the second report harmless is simpler than guessing which comes first."
+    }
+  ],
+  "skills": [
+    "Commerce & checkout",
+    "Payments & refunds",
+    "Role-based access",
+    "Product configurators",
+    "Motion design",
+    "Design systems"
+  ],
+  "outcome": "One front door for a fashion house: pieces off the rail, commissions made to measure, and a back office that follows both to delivery.",
+  "film": {
+    "line": "Tailored for your myth.",
+    "poster": 19,
+    "moments": [
+      {
+        "at": 24.4,
+        "focus": 0.4
+      },
+      {
+        "at": 8.2,
+        "focus": 0.4
+      },
+      {
+        "at": 19.6,
+        "focus": 0.4
+      },
+      {
+        "at": 30.5,
+        "focus": 0
+      }
+    ],
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Triflora"
+      },
+      {
+        "at": 3.49,
+        "title": "Walk the Tailors’ Hall."
+      },
+      {
+        "at": 7.67,
+        "title": "Close enough to feel the cloth."
+      },
+      {
+        "at": 12.21,
+        "title": "Or have one made for you alone."
+      },
+      {
+        "at": 17.44,
+        "title": "Choose a colour. He wears it."
+      },
+      {
+        "at": 22.67,
+        "title": "Your initials, in brass."
+      },
+      {
+        "at": 28.26,
+        "title": "Finished by hand."
+      },
+      {
+        "at": 44.65,
+        "title": "Every commission, on the table."
+      },
+      {
+        "at": 49.53,
+        "title": "After hours."
+      },
+      {
+        "at": 52.33,
+        "title": "The end"
+      }
+    ]
+  }
+}

@@ -101,3 +101,24 @@ export function slugify(text: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
+
+/** 83.4 → "1:23" */
+export function clock(seconds: number) {
+  const s = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+/** 83.4 → "1 minute 23 seconds", for screen readers. */
+export function spokenClock(seconds: number) {
+  const s = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  const minutes = Math.floor(s / 60);
+  const rest = `${s % 60} second${s % 60 === 1 ? "" : "s"}`;
+  return minutes ? `${minutes} minute${minutes === 1 ? "" : "s"} ${rest}` : rest;
+}
+
+/** Where a work was made, as a label and a value. Two values of `company` name no company. */
+export function madeBy(company: string) {
+  if (company === "Independent") return { label: "Made as", value: "An independent product" };
+  if (company === "In-house") return { label: "Made as", value: "An in-house tool" };
+  return { label: "Built at", value: company };
+}

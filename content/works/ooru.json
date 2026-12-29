@@ -1,0 +1,211 @@
+{
+  "slug": "ooru",
+  "order": 10,
+  "title": "Ooru",
+  "description": "A map of everyday public places, one neighbourhood at a time: the nearest toilet, tap or ATM, with reviews from neighbours.",
+  "category": "Maps · Public amenities",
+  "field": "places",
+  "kind": "web",
+  "accent": "oklch(0.56 0.11 158)",
+  "logo": "/brands/ooru.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Maps",
+    "Open data",
+    "Community"
+  ],
+  "stack": [
+    "ts",
+    "react",
+    "next",
+    "tailwind",
+    "node"
+  ],
+  "also": [
+    "MapLibre",
+    "OpenStreetMap",
+    "Drizzle",
+    "SQLite",
+    "Better Auth",
+    "TanStack Query"
+  ],
+  "screen": {
+    "heading": "RT Nagar",
+    "metric": "120 places",
+    "items": [
+      "Toilets",
+      "Water",
+      "Food"
+    ]
+  },
+  "brief": [
+    "A public tap helps nobody who doesn’t know where it is, or whether it works. Ooru, the Kannada word for one’s home town, maps the everyday places of one area at a time: toilets, drinking water, canteens, ATMs, post offices and bus stops. Neighbours can add a review, a photo, or a place the map has missed.",
+    "The whole product is one Next.js application: the map residents use, the import that fills it from OpenStreetMap, sign-in, reviews and photo uploads, and a staff console for checking contributions and opening new areas. It covers four areas of Bengaluru and three towns in Belagavi district, in the north of Karnataka."
+  ],
+  "architecture": [
+    {
+      "label": "OpenStreetMap import",
+      "detail": "Reads an area’s edge, its places and the nearest road names, and saves them as one file"
+    },
+    {
+      "label": "Database",
+      "detail": "SQLite through Drizzle: areas, places, reviews, photos, reports and the staff log"
+    },
+    {
+      "label": "Map explorer",
+      "detail": "MapLibre in its own quiet style, a list sorted by distance, and search that knows “neeru” is water"
+    },
+    {
+      "label": "Contributions",
+      "detail": "Reviews, photos and missing places, each checked on the server before it is saved"
+    },
+    {
+      "label": "Staff console",
+      "detail": "Queues for new reviews, photos and reports, a place editor, and a log of what staff change"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "An area is what residents call it",
+      "body": "RT Nagar is four city wards joined together. Kudachi’s limits aren’t drawn in OpenStreetMap, so it is a circle of 2.5 km around the town centre. The list of areas says which of the two you are looking at."
+    },
+    {
+      "title": "Ask for the hours, never assume them",
+      "body": "When a place’s hours or fee aren’t recorded, its page says so, beside a link to add them. The person standing at the door is the one who knows, so the question is put there."
+    },
+    {
+      "title": "A correction outlives the import",
+      "body": "Place data comes from OpenStreetMap and can be fetched again at any time. Each field the team has corrected is marked, and the next import leaves that field alone while it refreshes the rest."
+    },
+    {
+      "title": "Reviews show first, get checked after",
+      "body": "A signed-in neighbour’s review is public as soon as it is posted, so word of a broken tap waits for nobody. A moderator can hide it afterwards, giving a reason, and it stops counting in the rating."
+    }
+  ],
+  "care": [
+    {
+      "risk": "The same tap added twice",
+      "safeguard": "A new place within 25 metres of one of the same kind is refused, with a prompt to review that one instead"
+    },
+    {
+      "risk": "Hidden details inside a photo",
+      "safeguard": "Each upload is saved again as a new image, without the location and camera details a phone tucks into the file"
+    },
+    {
+      "risk": "Sample reviews taken for real ones",
+      "safeguard": "Each is labelled Sample and left out of its area’s review count, and one setup option removes them all"
+    },
+    {
+      "risk": "A place shown as open when it is shut",
+      "safeguard": "Opening times are worked out in Indian time on any device, and unknown hours never pass the “Open now” filter"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Pilot",
+      "detail": "RT Nagar and JC Nagar: the import, the map, reviews and adding a missing place"
+    },
+    {
+      "name": "Towns",
+      "detail": "Kudachi first, drawn as a circle, with a list of essentials made for towns"
+    },
+    {
+      "name": "Console",
+      "detail": "Moderation, place editing, opening new areas and the log of staff changes"
+    },
+    {
+      "name": "Site",
+      "detail": "About, contact, guidelines and privacy pages, with share cards for every area"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Refresh the data, keep the identity",
+      "body": "Each place is matched by its OpenStreetMap id, so an import can run again without cutting its reviews and photos loose."
+    },
+    {
+      "title": "A gap is a request for help",
+      "body": "Listing the essentials an area still lacks, each with a way to add it, does more than a thin map left unexplained."
+    },
+    {
+      "title": "A town is not a small city",
+      "body": "A town is asked for its council office and ration shop, a city ward for its public canteen. One list would suit neither."
+    }
+  ],
+  "skills": [
+    "Maps & geodata",
+    "OpenStreetMap",
+    "Community moderation",
+    "Data provenance",
+    "Mobile-first design",
+    "Audit logging"
+  ],
+  "outcome": "Seven areas on one map, from city wards to small towns, each open to its residents’ reviews, photos and missing places.",
+  "film": {
+    "line": "Everything your ooru has, in one place.",
+    "poster": 8,
+    "moments": [
+      {
+        "at": 10.35,
+        "focus": 0.4
+      },
+      {
+        "at": 43.55,
+        "focus": 0.3
+      },
+      {
+        "at": 6.25,
+        "focus": 0.4
+      },
+      {
+        "at": 15.75,
+        "focus": 0.5
+      }
+    ],
+    "credit": "Map © OpenStreetMap contributors, OpenFreeMap. Imagery © Esri.",
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Ooru"
+      },
+      {
+        "at": 2.78,
+        "title": "Follow the sign."
+      },
+      {
+        "at": 6.67,
+        "title": "Find the nearest tap."
+      },
+      {
+        "at": 10.83,
+        "title": "See it from above."
+      },
+      {
+        "at": 12.22,
+        "title": "Tell the neighbours."
+      },
+      {
+        "at": 18.89,
+        "title": "Street-smart little parts."
+      },
+      {
+        "at": 40.28,
+        "title": "City ward to small town."
+      },
+      {
+        "at": 42.78,
+        "title": "Even after dark."
+      },
+      {
+        "at": 44.72,
+        "title": "The end"
+      }
+    ]
+  }
+}

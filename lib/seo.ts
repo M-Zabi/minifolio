@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { contact } from "@/lib/contact";
 import { getAllBlogPosts } from "@/lib/blog";
+import { FILMS_PUBLISHED } from "@/lib/films";
+import type { Film } from "@/lib/reels";
 import { resume, yearsOfExperience } from "@/lib/resume";
 import { site, socialLinks } from "@/lib/site";
 import { getWorks } from "@/lib/works";
@@ -308,7 +310,7 @@ export function resumeJsonLd() {
   };
 }
 
-export function worksCollectionJsonLd(works: WorkItem[] = getWorks()) {
+export function worksCollectionJsonLd(works: WorkItem[] = getWorks(), showreel: Film | null = null) {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -316,7 +318,7 @@ export function worksCollectionJsonLd(works: WorkItem[] = getWorks()) {
         "@type": "CollectionPage",
         url: `${site.url}/works`,
         name: `Selected Engineering Work & Case Studies — ${site.name}`,
-        description: `${works.length} shipped products across fintech, CRM, mobile, cloud infrastructure and AI.`,
+        description: `${works.length} products across AI, team tools, fintech, commerce, mobile and maps.`,
         author: { "@id": PERSON_ID },
         mainEntity: {
           "@type": "ItemList",
@@ -330,6 +332,7 @@ export function worksCollectionJsonLd(works: WorkItem[] = getWorks()) {
           })),
         },
       },
+      ...(showreel ? [videoSchema(showreel, `${site.url}/works`, `${showreel.name}: a two-minute showreel of products by ${site.name}. ${showreel.line}`)] : []),
       breadcrumbJsonLd([
         { name: "Home", path: "/" },
         { name: "Work", path: "/works" },
@@ -338,7 +341,7 @@ export function worksCollectionJsonLd(works: WorkItem[] = getWorks()) {
   };
 }
 
-export function workDetailJsonLd(work: WorkItem) {
+export function workDetailJsonLd(work: WorkItem, film: Film | null = null) {
   const isApp = work.kind === "mobile" || work.kind === "web" || work.kind === "dashboard" || work.kind === "system";
   return {
     "@context": "https://schema.org",
@@ -360,13 +363,41 @@ export function workDetailJsonLd(work: WorkItem) {
         url: `${site.url}/works/${work.slug}`,
         image: `${site.url}/works/${work.slug}/opengraph-image`,
         keywords: [...work.tags, ...work.skills].join(", "),
+        ...(film && { subjectOf: { "@id": `${site.url}/works/${work.slug}#video` } }),
       },
+      ...(film ? [videoSchema(film, `${site.url}/works/${work.slug}`, work.description)] : []),
       breadcrumbJsonLd([
         { name: "Home", path: "/" },
         { name: "Work", path: "/works" },
         { name: work.title, path: `/works/${work.slug}` },
       ]),
     ],
+  };
+}
+
+const absolute = (url: string) => (url.startsWith("/") ? `${site.url}${url}` : url);
+
+/** One film, the way search engines ask for videos: with its poster, length and chapters. */
+function videoSchema(film: Film, page: string, about: string) {
+  return {
+    "@type": "VideoObject",
+    "@id": `${page}#video`,
+    name: `${film.name}: ${film.line}`,
+    description: about,
+    thumbnailUrl: [absolute(`${film.title}/poster.webp`)],
+    uploadDate: FILMS_PUBLISHED,
+    duration: `PT${Math.floor(film.seconds / 60)}M${Math.round(film.seconds % 60)}S`,
+    contentUrl: absolute(`${film.base}/wide-h264.m3u8`),
+    url: page,
+    inLanguage: "en",
+    creator: { "@type": "Person", "@id": PERSON_ID, name: site.fullName, url: site.url },
+    hasPart: film.chapters.map((c, i) => ({
+      "@type": "Clip",
+      name: c.title,
+      startOffset: Math.round(c.at),
+      endOffset: Math.round(film.chapters[i + 1]?.at ?? film.seconds),
+      url: page,
+    })),
   };
 }
 

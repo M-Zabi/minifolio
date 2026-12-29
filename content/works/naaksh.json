@@ -1,9 +1,10 @@
 {
   "slug": "naaksh",
-  "order": 6,
+  "order": 19,
   "title": "Naaksh",
   "description": "A marketplace for traditional Indian art and handcrafted pieces, made for artisans as much as buyers.",
   "category": "Commerce · Marketplace",
+  "field": "money",
   "kind": "commerce",
   "accent": "oklch(0.6 0.13 50)",
   "start": 2022,

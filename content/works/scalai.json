@@ -1,0 +1,206 @@
+{
+  "slug": "scalai",
+  "order": 15,
+  "title": "scalai",
+  "description": "A planner, price estimator and school for engineers who want to build a language model of their own.",
+  "category": "AI · Planning and learning",
+  "field": "ai",
+  "kind": "dashboard",
+  "accent": "#65a30d",
+  "onAccent": "oklch(0.2 0.02 60)",
+  "logo": "/brands/scalai.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "AI",
+    "Cost planning",
+    "Learning"
+  ],
+  "stack": [
+    "ts",
+    "react",
+    "next",
+    "tailwind",
+    "postgres"
+  ],
+  "also": [
+    "Prisma",
+    "Better Auth",
+    "Zod",
+    "KaTeX",
+    "Recharts",
+    "TanStack Table"
+  ],
+  "screen": {
+    "heading": "What will it cost?",
+    "metric": "$190.9K",
+    "items": [
+      "Compute estimator",
+      "Projects",
+      "The School"
+    ]
+  },
+  "brief": [
+    "Before anyone trains a language model, someone has to say what it will cost. The answer depends on the model’s size, how much text it learns from and which chips do the work. scalai turns those choices into a price, a time and a memory check, then shows the sums behind them.",
+    "I built the estimator, the project plans it feeds, and a school of eleven modules and 37 lessons that teaches the maths underneath. scalai plans and teaches; it does not train models. Training happens on whatever hardware you choose, and the lessons cover the tools for doing it."
+  ],
+  "architecture": [
+    {
+      "label": "Estimator",
+      "detail": "A form that reruns the cost model on every change, with charts and the sums written out below"
+    },
+    {
+      "label": "Cost model",
+      "detail": "Plain functions for compute, memory, time and price, in training and in use, across eight AI chips"
+    },
+    {
+      "label": "Project plans",
+      "detail": "One saved plan per model: its route, its price and its stages, each linked to its lessons"
+    },
+    {
+      "label": "The School",
+      "detail": "Lessons written as typed data, each ending in a question with its answer explained"
+    },
+    {
+      "label": "PostgreSQL",
+      "detail": "Accounts, plans and lesson progress, read and written through Prisma"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "One set of formulas, taught and used",
+      "body": "The estimator runs the formulas the lessons teach. Under each result the main sums are filled in with your own numbers, beside a link to the lesson that explains them, so the price can be redone by hand."
+    },
+    {
+      "title": "Price the failures too",
+      "body": "A training budget also pays for experiments, failed runs and restarts, so the estimator adds 30% for them until told otherwise. That share, the hourly price and how hard the chips really work can all be changed."
+    },
+    {
+      "title": "A plan can skip the training",
+      "body": "A plan takes one of four routes: train from scratch, extend an open model, fine-tune one, or let one look answers up in your documents. Each has its own stages, and the last shows a monthly running cost and no training bill."
+    },
+    {
+      "title": "Lessons kept as typed data",
+      "body": "Lessons are TypeScript objects, so the compiler catches a malformed one and every page can be built ahead of time. Formulas become HTML on the server, so the reader’s browser needs no maths library."
+    }
+  ],
+  "care": [
+    {
+      "risk": "A training run that won’t fit in memory",
+      "safeguard": "The memory each chip needs is checked against what it can hold, and the page says how many chips would be enough"
+    },
+    {
+      "risk": "A number that is only half typed",
+      "safeguard": "Each field is checked alone, and one that isn’t valid yet falls back to its starting value, so results never go blank"
+    },
+    {
+      "risk": "A course that points to the wrong place",
+      "safeguard": "A script checks quiz answers, glossary links and the lessons each stage names, and fails on any mistake"
+    },
+    {
+      "risk": "Opening someone else’s plan",
+      "safeguard": "Every read and write works out who is signed in for itself, and looks only among that person’s plans"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Cost",
+      "detail": "The tables, the chip list and the formulas for training a model and for running it"
+    },
+    {
+      "name": "Course",
+      "detail": "Eleven modules of lessons, and the stages that tie each plan to them"
+    },
+    {
+      "name": "Product",
+      "detail": "Sign-in, dashboard, estimator and project plans, then a landing page with a small working estimator"
+    },
+    {
+      "name": "Reading",
+      "detail": "A glossary of 105 terms, drawn figures and a text-size control for the lessons"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "A budget is mostly assumptions",
+      "body": "Model size and data set the amount of compute. Efficiency, hourly price and spare runs decide the bill, so they belong on screen as inputs."
+    },
+    {
+      "title": "Put the lesson beside the number",
+      "body": "A surprising figure is the moment someone wants an explanation, so each estimate links to the lesson behind it."
+    },
+    {
+      "title": "Let a script proofread the course",
+      "body": "With 37 lessons and 105 glossary terms, a broken link is easy to miss by eye and simple to catch in code."
+    }
+  ],
+  "skills": [
+    "Cost modelling",
+    "Technical teaching",
+    "Typed content",
+    "Partial prerendering",
+    "Data visualisation"
+  ],
+  "outcome": "A language model can be priced, planned stage by stage and understood, all before anyone rents a chip to train it.",
+  "film": {
+    "line": "Build the language model your work actually needs.",
+    "poster": 16.5,
+    "moments": [
+      {
+        "at": 17.5,
+        "focus": 0.5
+      },
+      {
+        "at": 5.5,
+        "focus": 0
+      },
+      {
+        "at": 36.3,
+        "focus": 0.5
+      },
+      {
+        "at": 21.5,
+        "focus": 0.6
+      }
+    ],
+    "chapters": [
+      {
+        "at": 0,
+        "title": "scalai"
+      },
+      {
+        "at": 4.35,
+        "title": "What will it cost?"
+      },
+      {
+        "at": 10.08,
+        "title": "Try it lighter."
+      },
+      {
+        "at": 12.37,
+        "title": "Race the hardware."
+      },
+      {
+        "at": 13.74,
+        "title": "Every dial, exact."
+      },
+      {
+        "at": 33.21,
+        "title": "Learn how it works."
+      },
+      {
+        "at": 38.47,
+        "title": "Then go and build it."
+      },
+      {
+        "at": 41.91,
+        "title": "The end"
+      }
+    ]
+  }
+}

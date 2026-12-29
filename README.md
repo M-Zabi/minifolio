@@ -41,9 +41,9 @@ Most engineers specialize in a slice and throw tickets over a wall. **I own prod
 | Project | What shipped | Domain |
 | :--- | :--- | :--- |
 | 🧾 **SmartLedger.AI** | The AI assistant on the Vercel AI SDK and FastAPI, token-metered scanning, and payments on Razorpay, Braintree and Stripe | AI bookkeeping |
-| ⚖️ **Parseus** | Litigation automation: legal documents parsed at the edge into structured, reviewable case data | Legal tech · AI |
+| ⚖️ **Parseus** | Litigation automation: legal documents become facts, each with its page and quote, ready for a person to check | Legal tech · AI |
 | 📱 **MinuteCRM** | Web and mobile CRM for field sales, with AI that drafts visit notes | Field-sales CRM |
-| 🛰️ **OpNex** | Dispatch dashboard and a field app that works without signal, kept in sync by an event pipeline | Field operations |
+| 💬 **OpNex** | Messages, calls, live canvases and tasks in one place, with secret rooms the server can’t read | Team workspace |
 | 🧵 **Fabric** | A mobile-first video ethnography app, the diary-study sibling to Mindswarms | Research |
 | 🎥 **Mindswarms** | Video surveys with in-depth product analysis, on the web and in React Native | Research |
 
@@ -74,7 +74,7 @@ I sweat the details — typography, performance, accessibility, structured SEO, 
     <td width="50%">
       <img src="./docs/screenshots/works-case-study.jpg" alt="SmartLedger.AI engineering case study showing role, platforms, architecture, risks and safeguards" width="100%" />
       <br />
-      <strong>🏗️ 13 Architectural Case Studies (<code>/works</code>)</strong><br />
+      <strong>🏗️ 25 Case Studies, 15 With a Film (<code>/works</code>)</strong><br />
       <sub>Not gallery thumbnails — real briefs, architecture flows, trade-offs, risk safeguards, and lessons carried forward.</sub>
     </td>
   </tr>
@@ -134,7 +134,7 @@ Every tool below earned its spot in production — not on a weekend tutorial.
 | **[Mindswarms](https://zabicode.com/works/mindswarms)** | Web & React Native, later Frontend Lead | `React` · `React Native` · `AWS` | Video-survey platform with in-depth product analysis: the web app and the mobile app, with uploads that never drop an answer. |
 | **[PocketBits](https://zabicode.com/works/pocketbits)** | Frontend Developer | `React` · `WebSockets` · `Pusher` | Crypto trading and portfolio management with live prices across many concurrent connections. |
 
-> 💡 **9 more full case studies** live on [`/works`](https://zabicode.com/works) — each documenting architecture flows, risk registers, and hard-won lessons.
+> 💡 **21 more full case studies** live on [`/works`](https://zabicode.com/works), fifteen of them with a film — each documenting architecture flows, risk registers, and hard-won lessons.
 
 ---
 
@@ -219,12 +219,13 @@ yarn install
 yarn dev        # http://localhost:3000
 yarn typecheck  # tsc --noEmit
 yarn lint       # eslint
-yarn build      # 52/52 static & SSG routes
+yarn build      # 86 prerendered pages
 ```
 
 ### Production Env Vars
 - `NEXT_PUBLIC_BASE_URL=https://zabicode.com` — sets canonical URLs, `sitemap.xml`, `robots.txt`, `llms.txt`, JSON-LD, and printed résumé links at build time.
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` *(optional)* — Google Search Console verification tag.
+- `NEXT_PUBLIC_REELS_URL` *(optional)* — address of a bucket with the contents of `public/films`, if the films move out of the repo.
 
 ### Deploy (Cloudflare Workers + OpenNext)
 - **Automatic:** Connect GitHub in Cloudflare Workers & Pages with build command `npx opennextjs-cloudflare build` and deploy command `npx opennextjs-cloudflare deploy` (`wrangler.jsonc` name: `minifolio`).
@@ -239,7 +240,9 @@ yarn build      # 52/52 static & SSG routes
 | Single-source résumé (feeds `/resume`, `/developer`, `/resume.json`, `/llms.txt`) | `lib/resume.ts` |
 | SEO metadata builders, Schema.org JSON-LD & static OG renderer | `lib/seo.ts`, `lib/og.tsx` |
 | 25 curated mythical artifact plates | `public/artifacts/`, `lib/artifacts.ts` |
-| 13 project case studies | `content/works/*.json` |
+| 25 project case studies, 15 with a film | `content/works/*.json` |
+| The films: converter (needs FFmpeg), what it made, and the showreel's chapters | `scripts/reels.mjs`, `lib/reels.json`, `lib/films.ts` |
+| The film player | `components/reels/`, `lib/reel-engine.ts` |
 | Blot, the assistant: its questions and its jokes (a written script, not an LLM) | `lib/assistant.ts`, `lib/wit.ts` |
 | The commit graph on `/developer` (a year on the work account) | `lib/commit-year.ts` |
 | Engineering essays | `content/blog/*.md` |

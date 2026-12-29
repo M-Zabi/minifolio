@@ -1,9 +1,10 @@
 {
   "slug": "raya",
-  "order": 7,
+  "order": 20,
   "title": "Raya",
   "description": "A community app built around real conversations: profiles, introductions and real-time chat.",
   "category": "Social · Mobile",
+  "field": "places",
   "kind": "mobile",
   "accent": "oklch(0.65 0.16 5)",
   "start": 2021,

@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const dev = process.env.NODE_ENV !== "production";
 
+/** The films' own address, once they move out of /public (see lib/reels.ts). */
+const films = process.env.NEXT_PUBLIC_REELS_URL?.startsWith("https://") ? ` ${new URL(process.env.NEXT_PUBLIC_REELS_URL).origin}` : "";
+
 /**
  * Where the page may load things from. Everything is first-party except two services: TinyAnalytics,
  * which counts visits (lib/consent.ts says what else it may do, and when), and Spotify's player,
@@ -19,11 +22,12 @@ const csp = ({ evalAllowed }: { evalAllowed: boolean }) =>
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${dev || evalAllowed ? " 'unsafe-eval'" : ""} https://dash.tinyanalytics.io https://open.spotify.com https://embed-cdn.spotifycdn.com`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    `img-src 'self' data: blob:${films}`,
     "font-src 'self' data:",
-    `connect-src 'self' https://dash.tinyanalytics.io wss://dash.tinyanalytics.io${dev ? " ws: http://localhost:*" : ""}`,
+    `connect-src 'self' https://dash.tinyanalytics.io wss://dash.tinyanalytics.io${films}${dev ? " ws: http://localhost:*" : ""}`,
     "frame-src https://open.spotify.com",
-    "media-src 'self'",
+    // blob: is how the player feeds a film to the browser piece by piece.
+    `media-src 'self' blob:${films}`,
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",
@@ -65,6 +69,7 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: securityHeaders },
       { source: "/", headers: [{ key: "Content-Security-Policy", value: csp({ evalAllowed: true }) }] },
       { source: "/:path+", headers: [{ key: "Content-Security-Policy", value: csp({ evalAllowed: false }) }] },
+      { source: "/films/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/artifacts/:path*", headers: imageCacheHeader },
       { source: "/designer/:path*", headers: imageCacheHeader },
       { source: "/images/:path*", headers: imageCacheHeader },

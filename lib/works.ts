@@ -1,9 +1,18 @@
 import fs from "node:fs";
 import path from "node:path";
+import { reelOf } from "@/lib/reels";
 import { stackItems } from "@/lib/stack";
-import type { WorkItem } from "@/types/content";
+import type { WorkCard, WorkField, WorkItem } from "@/types/content";
 
 const worksDir = path.join(process.cwd(), "content/works");
+
+/** The shelves of the index, in order. */
+export const fields: { id: WorkField; label: string }[] = [
+  { id: "ai", label: "AI" },
+  { id: "teams", label: "Teams & business" },
+  { id: "money", label: "Money & shops" },
+  { id: "places", label: "People & places" },
+];
 
 const isStrings = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x === "string");
 const isObjects = (v: unknown, keys: string[]) =>
@@ -25,6 +34,15 @@ function validate(file: string, v: Record<string, unknown>): string[] {
   if (!isObjects(v.care, ["risk", "safeguard"])) problems.push("care needs risk and safeguard");
   if (!isObjects(v.phases, ["name", "detail"])) problems.push("phases need name and detail");
   if (!isObjects(v.lessons, ["title", "body"])) problems.push("lessons need title and body");
+  if (!fields.some((f) => f.id === v.field)) problems.push(`unknown field "${v.field}"`);
+  if (v.also !== undefined && !isStrings(v.also)) problems.push("also must be a list of strings");
+  if (v.film !== undefined) {
+    const film = v.film as Partial<WorkItem["film"] & object>;
+    if (typeof film.line !== "string") problems.push("film.line must be a string");
+    if (typeof film.poster !== "number") problems.push("film.poster must be a second");
+    if (film.moments?.length !== 4 || !film.moments.every((m) => typeof m.at === "number" && m.focus >= 0 && m.focus <= 1)) problems.push("film.moments needs four of { at, focus }");
+    if (film.chapters?.[0]?.at !== 0 || !film.chapters.every((c, i, all) => typeof c.title === "string" && (i === 0 || c.at > all[i - 1].at))) problems.push("film.chapters must start at 0 and rise");
+  }
   const known = new Set(stackItems.map((i) => i.id));
   for (const id of (v.stack as string[] | undefined) ?? []) if (!known.has(id)) problems.push(`unknown stack id "${id}"`);
   return problems.map((p) => `content/works/${file}: ${p}`);
@@ -50,7 +68,7 @@ export function getWorks(): WorkItem[] {
       const problems = validate(file, raw);
       if (problems.length) throw new Error(`Invalid work data:\n${problems.join("\n")}`);
       const w = raw as unknown as Omit<WorkItem, "year">;
-      return { ...w, order: typeof w.order === "number" ? w.order : 999, year: yearLabel(w.start, w.end, w.ongoing) } as WorkItem;
+      return { ...w, order: typeof w.order === "number" ? w.order : 999, year: yearLabel(w.start, w.end, w.ongoing), ...(w.film && { reel: reelOf(w.slug) }) } as WorkItem;
     })
     .sort((a, b) => a.order - b.order || b.start - a.start);
   cache = works;
@@ -59,6 +77,13 @@ export function getWorks(): WorkItem[] {
 
 export function getWork(slug: string) {
   return getWorks().find((w) => w.slug === slug);
+}
+
+/** The part of a work that cards, lists and sheets show. The rest stays on its own page. */
+export function toCard(work: WorkItem): WorkCard {
+  const card: Partial<WorkItem> & WorkCard = { ...work };
+  for (const key of ["film", "architecture", "care", "phases", "lessons", "skills"] as const) delete card[key];
+  return card;
 }
 
 /** For each stack id, the projects built with it: feeds the "Built with it" list in tech sheets. */

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRightIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { BlogPost, WorkItem } from "@/types/content";
+import type { BlogPost, WorkCard } from "@/types/content";
 
 /** Everything the landing page can open in place. */
 export type View =
@@ -21,7 +21,7 @@ export type View =
 
 export type PostSummary = Pick<BlogPost, "slug" | "title" | "date" | "excerpt" | "readingMinutes" | "series" | "part">;
 
-export type SheetData = { works: WorkItem[]; posts: PostSummary[]; name: string; updated: string; pages: number; resume: ReactNode };
+export type SheetData = { works: WorkCard[]; posts: PostSummary[]; name: string; updated: string; pages: number; resume: ReactNode };
 
 export type SheetNav = {
   /** The views open in the sheet, the visible one last. */

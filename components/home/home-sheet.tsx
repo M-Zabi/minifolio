@@ -238,7 +238,7 @@ function frameOf(view: View, data: SheetData, nav: SheetNav): Frame | null {
         eyebrow: "Selected work",
         title: (
           <>
-            {data.works.length} projects, <span className="italic">shipped</span>
+            {data.works.length} projects, <span className="italic">built</span>
           </>
         ),
         description: "Open one for the short version.",
@@ -254,7 +254,7 @@ function frameOf(view: View, data: SheetData, nav: SheetNav): Frame | null {
         name: work.title,
         eyebrow: `Project ${pad(index + 1)} of ${pad(data.works.length)}`,
         title: <WorkName work={work} />,
-        body: <ProjectBody work={work} onTech={(id) => nav.open({ kind: "tech", id })} />,
+        body: <ProjectBody work={work} onTech={(id) => nav.open({ kind: "tech", id })} onLeave={nav.leave} />,
         actions: (
           <>
             <Pager what="project" onMove={move} />
@@ -386,7 +386,7 @@ export default function HomeSheet({ data, nav }: { data: SheetData; nav: SheetNa
   const follow = (e: MouseEvent<HTMLDivElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const anchor = (e.target as Element).closest("a");
-    const next = anchor && anchor.target !== "_blank" ? viewFor(anchor.href, data) : null;
+    const next = anchor && anchor.target !== "_blank" && !("fullPage" in anchor.dataset) ? viewFor(anchor.href, data) : null;
     if (!next) return;
     e.preventDefault();
     nav.open(next);

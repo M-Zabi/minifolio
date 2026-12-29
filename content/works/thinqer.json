@@ -1,0 +1,218 @@
+{
+  "slug": "thinqer",
+  "order": 8,
+  "title": "Thinqer",
+  "description": "One chat for local and cloud models, with a terminal, files and other apps’ tools in reach, for people who pick their own AI.",
+  "category": "AI · Assistant & tools",
+  "field": "ai",
+  "kind": "dashboard",
+  "accent": "oklch(0.7 0.125 226)",
+  "onAccent": "oklch(0.2 0.02 60)",
+  "logo": "/brands/thinqer.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "AI assistant",
+    "Local-first",
+    "MCP tools"
+  ],
+  "stack": [
+    "ts",
+    "next",
+    "react",
+    "tailwind",
+    "node",
+    "openai",
+    "agents"
+  ],
+  "also": [
+    "Vercel AI SDK",
+    "MCP",
+    "Prisma",
+    "SQLite",
+    "tRPC",
+    "Better Auth"
+  ],
+  "screen": {
+    "heading": "Tokens per day",
+    "metric": "46.8K",
+    "items": [
+      "Requests",
+      "Tool calls",
+      "Run locally"
+    ]
+  },
+  "brief": [
+    "Some questions suit a small model on your own desk. Others need a larger one in the cloud, a web search or a terminal. Thinqer puts all of them in one chat: you choose the model, it picks up the tools it needs, and by default it asks before it runs a command or changes a file.",
+    "I designed and built it as a web app you host yourself. The chat can search, run commands, work in a folder and call other apps’ tools. The pages, charts and documents it makes, called artifacts, open beside the conversation. Each finished reply shows its tokens and speed, and it all sits in one SQLite database."
+  ],
+  "architecture": [
+    {
+      "label": "Chat",
+      "detail": "Next.js and React: the conversation, a model picker and a switch for each kind of tool"
+    },
+    {
+      "label": "Model routing",
+      "detail": "The chosen model, its key and its abilities become one connection, local or cloud"
+    },
+    {
+      "label": "Built-in tools",
+      "detail": "Web search, page reading, a terminal, a working folder and artifacts"
+    },
+    {
+      "label": "Connected apps",
+      "detail": "Tools from other programs over MCP, an open standard for lending tools to an assistant"
+    },
+    {
+      "label": "SQLite",
+      "detail": "Chats, artifact versions, tool runs and the tokens of each finished reply, through Prisma"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Every model through the same door",
+      "body": "Three local engines, eight cloud services and any server that speaks OpenAI’s format become the same kind of connection. Chat, tools and counting are written once, and a conversation can change model halfway."
+    },
+    {
+      "title": "A yes the server can check",
+      "body": "The answer to “Run this command?” comes back through the browser, where it could be tampered with. The server signs each request, tied to the exact command, so an invented or altered yes is refused."
+    },
+    {
+      "title": "Free requests are a budget",
+      "body": "OpenRouter’s free models allow a set number of calls a day, and one artifact takes at least two. With fewer left, the artifact tools step aside and the work is written in the chat instead of stopping half made."
+    },
+    {
+      "title": "Made things live outside the chat",
+      "body": "A page, chart or document is saved on its own, apart from the message that made it. Each change adds a complete new version, so an earlier one can be reopened, copied or downloaded."
+    }
+  ],
+  "care": [
+    {
+      "risk": "A member reaching the host computer",
+      "safeguard": "The terminal and file tools are handed only to admins; for anyone else, the model is never told they exist"
+    },
+    {
+      "risk": "A link that points inside the network",
+      "safeguard": "The page reader looks up each address first and refuses private ones, including after a redirect"
+    },
+    {
+      "risk": "API keys left readable in the database",
+      "safeguard": "Keys saved in the app are encrypted with AES-256, and the settings page shows only a masked form"
+    },
+    {
+      "risk": "A cloud model that never starts to answer",
+      "safeguard": "Cloud replies have time limits; when one runs out, the chat says so and offers a retry or another model"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Workspace",
+      "detail": "Accounts, chats, projects, tools, artifacts and usage, all in the first database schema"
+    },
+    {
+      "name": "Allowance",
+      "detail": "Settings for each provider, with free-request and time limits for OpenRouter"
+    },
+    {
+      "name": "Front door",
+      "detail": "The public site, with a contact form and an inbox only admins can open"
+    },
+    {
+      "name": "Catalogue",
+      "detail": "264 open models gathered into one list, to search and to filter by size"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Spend scarce calls on purpose",
+      "body": "An automatic retry uses up a free request just as a new question does. On OpenRouter, trying again is left to the person."
+    },
+    {
+      "title": "A slow machine is not a broken one",
+      "body": "Cloud models get a time limit. Local ones get none, because a large model on a small computer may just need longer."
+    },
+    {
+      "title": "Let helpers fail alone",
+      "body": "Each connected app has its own time limit and its own error. One that is down costs its tools, not the whole reply."
+    }
+  ],
+  "skills": [
+    "Tool-calling assistants",
+    "MCP integrations",
+    "Signed approvals",
+    "Streaming interfaces",
+    "Rate limits & quotas",
+    "Prisma & SQLite"
+  ],
+  "outcome": "A working web assistant that moves between local and cloud models, uses a terminal and a folder, and counts what each reply used.",
+  "film": {
+    "line": "Ask anything. Keep everything.",
+    "poster": 4.6,
+    "moments": [
+      {
+        "at": 15.05,
+        "focus": 0.7
+      },
+      {
+        "at": 28.5,
+        "focus": 0.2
+      },
+      {
+        "at": 31.1,
+        "focus": 0.3
+      },
+      {
+        "at": 5.25,
+        "focus": 0.15
+      }
+    ],
+    "note": "The person, the chats and the usage figures in the film are sample data.",
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Thinqer"
+      },
+      {
+        "at": 3.4,
+        "title": "Ask for a timer."
+      },
+      {
+        "at": 8.21,
+        "title": "Watch it think."
+      },
+      {
+        "at": 10.19,
+        "title": "Get a timer."
+      },
+      {
+        "at": 14.72,
+        "title": "Pick up any old thread."
+      },
+      {
+        "at": 18.4,
+        "title": "Small, soft, exact."
+      },
+      {
+        "at": 36.23,
+        "title": "Choose from 264 open models."
+      },
+      {
+        "at": 40.47,
+        "title": "Every token, counted."
+      },
+      {
+        "at": 42.17,
+        "title": "Goodnight, Maya."
+      },
+      {
+        "at": 48.11,
+        "title": "The end"
+      }
+    ]
+  }
+}

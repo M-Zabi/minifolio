@@ -1,136 +1,216 @@
 {
   "slug": "personfinan",
-  "order": 10,
+  "order": 11,
   "title": "Personfinan",
-  "description": "A calm personal finance app: budgets, goals and spending insights that people actually keep using.",
-  "category": "Fintech · Personal finance",
-  "kind": "mobile",
-  "accent": "oklch(0.64 0.11 185)",
-  "start": 2020,
-  "company": "Progton Technologies",
-  "role": "Mobile developer",
+  "description": "A private ledger for an Indian household: every account, card, loan, investment and property in one place, with budgets, bills and goals.",
+  "category": "Fintech · Household ledger",
+  "field": "money",
+  "kind": "dashboard",
+  "accent": "oklch(0.55 0.11 270)",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
   "platforms": [
-    "iOS",
-    "Android"
+    "Web"
   ],
-  "status": "Shipped",
+  "status": "Working build",
   "tags": [
     "Fintech",
-    "Mobile",
-    "Offline-first"
+    "Ledger",
+    "Web"
   ],
   "stack": [
-    "react-native",
-    "ios",
-    "android",
-    "node",
-    "mongo"
+    "ts",
+    "react",
+    "next",
+    "tailwind",
+    "postgres",
+    "vitest",
+    "playwright"
+  ],
+  "also": [
+    "Drizzle",
+    "Better Auth",
+    "Recharts",
+    "TanStack Table",
+    "Zod",
+    "Base UI"
   ],
   "screen": {
-    "heading": "This month",
-    "metric": "₹18,240",
+    "heading": "Net worth",
+    "metric": "₹3,38,95,586",
     "items": [
-      "Food",
-      "Transport",
-      "Bills"
+      "Cash and bank",
+      "Investments",
+      "Property"
     ]
   },
   "brief": [
-    "Most budgeting apps are abandoned within weeks. Personfinan set out to be the one people kept: quick to log, gentle with reminders and honest about where the money went.",
-    "I built the mobile app and its sync service. The brief I kept coming back to was trust: people were handing us the most private numbers in their lives."
+    "Two bank accounts, a home loan, a provident fund, a flat: each shows a household one slice of its money. Personfinan puts them all in one private ledger, which partners share with their own sign-ins, and works out net worth, budgets, bills, goals and a portfolio from it. An accountant can be let in to read, and can change nothing.",
+    "On Next.js and PostgreSQL I built the ledger, the rules that sort payments, the screens that add them up, and tax worksheets for freelance and rental income. It runs end to end today on generated bank data and sample market prices. Real bank data needs a licensed provider, and there is a set place for one to plug in."
   ],
   "architecture": [
     {
-      "label": "Mobile app",
-      "detail": "A cross-platform app with offline-first storage"
+      "label": "Bank connection",
+      "detail": "Consent, one-time password, then balances and payments. A built-in sandbox generates them for now"
     },
     {
-      "label": "Sync service",
-      "detail": "Conflict-aware sync between devices"
+      "label": "PostgreSQL ledger",
+      "detail": "Accounts, payments and daily balances, through Drizzle, each tied to the household that owns it"
     },
     {
-      "label": "Insights",
-      "detail": "Monthly summaries and category trends"
+      "label": "Rules",
+      "detail": "Plain “if this, then that” steps that name, file, hide or split a payment as it arrives"
     },
     {
-      "label": "Notifications",
-      "detail": "Gentle, scheduled nudges the user controls"
+      "label": "Shared queries",
+      "detail": "One set of sums for net worth, income and spending, used by screens, insights and assistant"
+    },
+    {
+      "label": "Web app",
+      "detail": "The page frame is drawn at once, and each section’s figures stream in as its query finishes"
     }
   ],
   "decisions": [
     {
-      "title": "Offline first",
-      "body": "Every entry saves instantly on the device and syncs later, so logging a coffee takes two taps, even on the metro."
+      "title": "Count in paise, never in fractions",
+      "body": "Every balance and payment is stored as a whole number of paise, a hundredth of a rupee, so sums are exact. When a bill is split by percentage, the odd paisa goes to the largest share and the parts still add up."
     },
     {
-      "title": "Privacy by design",
-      "body": "Sensitive data encrypted at rest, analytics stripped of amounts, and export and delete one tap away."
+      "title": "A debt is a negative balance",
+      "body": "Money owed is stored below zero, and each payment is signed from its own account’s side. Net worth then comes from adding up balances, and a new balance is the old one plus the payment, on a card or a loan alike."
     },
     {
-      "title": "Insights over charts",
-      "body": "Instead of ten charts, one clear monthly summary in plain language."
+      "title": "Moving money is not spending it",
+      "body": "Paying a card bill or moving savings changes where money sits, so it is neither income nor spending. That rule is written once and shared by the screens that report both, so a card purchase isn’t counted again at the bill."
     },
     {
-      "title": "Quiet by default",
-      "body": "Users choose how often to hear from the app; the defaults err on the side of quiet."
+      "title": "Build against a stand-in bank",
+      "body": "Reading real bank data in India takes registration and a licensed partner. The app asks for it through one small interface, and a sandbox plays the bank behind it, so the whole journey from consent to ledger works before either exists."
     }
   ],
   "care": [
     {
-      "risk": "Sync conflicts losing entries",
-      "safeguard": "Per-record timestamps and merge rules tested against simulated two-device edits"
+      "risk": "One household seeing another’s money",
+      "safeguard": "The server takes the household from the signed-in session, never from the browser, and checks membership on every request"
     },
     {
-      "risk": "Exposure of financial data",
-      "safeguard": "Encryption at rest and in transit, minimal collection, export and delete on request"
+      "risk": "The same payment arriving twice",
+      "safeguard": "The database allows each provider reference once per account, so fetching the same days again adds nothing"
     },
     {
-      "risk": "Notification fatigue",
-      "safeguard": "User-controlled schedules with quiet defaults"
+      "risk": "Net worth history drifting from balances",
+      "safeguard": "One small module changes balances, and it writes that day’s record in the same step, so chart and total agree"
     },
     {
-      "risk": "Rounding errors in totals",
-      "safeguard": "Integer money values and shared formatting rules across app and server"
+      "risk": "An assistant that oversteps",
+      "safeguard": "It can only look things up: its tools never write, and the server decides whose data they read, whatever the model asks"
     }
   ],
   "phases": [
     {
-      "name": "Research",
-      "detail": "Interviews about why people quit budgeting apps"
+      "name": "Ledger",
+      "detail": "The whole model first: accounts, payments, splits, rules, budgets, goals and holdings"
     },
     {
-      "name": "Prototype",
-      "detail": "The logging flow, tested until it took two taps"
+      "name": "Guide",
+      "detail": "A setup guide that reads its own progress, a glossary of a hundred terms, and help on the main pages"
     },
     {
-      "name": "Build",
-      "detail": "Offline storage, sync and insights"
+      "name": "Harden",
+      "detail": "Sign-in limits counted in the database, and a server that won’t start on unsafe settings"
     },
     {
-      "name": "Release",
-      "detail": "A small group first, refined from their feedback"
+      "name": "Connect",
+      "detail": "Still ahead: a licensed source for bank data, live market prices and notifications"
     }
   ],
   "lessons": [
     {
-      "title": "Offline is a feature",
-      "body": "Designing offline-first made the app faster for everyone, not just people without signal."
+      "title": "Settle the signs first",
+      "body": "Decide once what a minus means, and net worth and running balances become addition instead of a list of special cases."
     },
     {
-      "title": "Habits beat features",
-      "body": "Retention came from making the daily action effortless, not from adding screens."
+      "title": "Make the sample data add up",
+      "body": "Demo households are simulated day by day, and seeding stops if a balance and its payments disagree. Sample data then doubles as a test."
     },
     {
-      "title": "Trust lives in the details",
-      "body": "Exports, deletes and quiet defaults told people we respected their data."
+      "title": "Don’t ask what the data knows",
+      "body": "The setup guide marks a step done when the entries are there, not when someone ticks a box, so it can’t disagree with the ledger."
     }
   ],
   "skills": [
-    "Offline-first",
-    "Sync",
-    "Mobile UX",
-    "Data privacy",
-    "Notifications"
+    "Ledger design",
+    "Multi-tenant data",
+    "Role-based access",
+    "Streaming pages",
+    "Rules engine",
+    "Simulated test data"
   ],
-  "outcome": "An app that made tracking money a two-tap habit, with privacy treated as part of the product."
+  "outcome": "From a simulated bank connection to tax worksheets: one set of books for a whole household, running end to end on sample data.",
+  "film": {
+    "line": "Know exactly where your household stands.",
+    "poster": 13.75,
+    "moments": [
+      {
+        "at": 1.6,
+        "focus": 0.6
+      },
+      {
+        "at": 8.4,
+        "focus": 0.6
+      },
+      {
+        "at": 13.6,
+        "focus": 0.6
+      },
+      {
+        "at": 38.4,
+        "focus": 0.1
+      }
+    ],
+    "note": "The film shows the web app. Every balance in it is made up.",
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Personfinan"
+      },
+      {
+        "at": 3.19,
+        "title": "What you are worth."
+      },
+      {
+        "at": 6.38,
+        "title": "Where it went."
+      },
+      {
+        "at": 9.89,
+        "title": "What is left this month."
+      },
+      {
+        "at": 12.45,
+        "title": "Every entry, exact."
+      },
+      {
+        "at": 31.28,
+        "title": "What is due, and when."
+      },
+      {
+        "at": 34.15,
+        "title": "What you are saving for."
+      },
+      {
+        "at": 37.02,
+        "title": "How it grows."
+      },
+      {
+        "at": 39.26,
+        "title": "One book for the household."
+      },
+      {
+        "at": 42.45,
+        "title": "The end"
+      }
+    ]
+  }
 }

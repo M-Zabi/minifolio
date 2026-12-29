@@ -17,7 +17,10 @@ import { CAREER_START, resume, yearsOfExperience } from "@/lib/resume";
 import { homeGraphJsonLd, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { stackItems } from "@/lib/stack";
-import { getWorks } from "@/lib/works";
+import { getWorks, toCard } from "@/lib/works";
+
+/** The works on the landing card, in order. */
+const SELECTED = ["parseus", "smartledger-ai", "opnex", "andelf", "minutecrm", "jamkhandi", "arcline", "fabric", "ooru", "personfinan"];
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} (${site.fullName}) · Full-Stack Engineer & Frontend Lead, ${site.location.city}` },
@@ -29,6 +32,8 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const works = getWorks();
+  const cards = works.map(toCard);
+  const selected = SELECTED.flatMap((slug) => cards.find((w) => w.slug === slug) ?? []);
   const posts = getAllBlogPosts();
   const latest = posts[0];
   const currentRole = resume.work.find((w) => !w.end);
@@ -49,7 +54,7 @@ export default function HomePage() {
   }));
 
   const sheets = {
-    works,
+    works: cards,
     posts: posts.map(({ slug, title, date, excerpt, readingMinutes, series, part }) => ({ slug, title, date, excerpt, readingMinutes, series, part })),
     name: resume.basics.name,
     updated: formatDate(resume.meta.lastUpdated),
@@ -69,7 +74,7 @@ export default function HomePage() {
           <ProfileTile level={years} careerStart={CAREER_START} projects={works.length} tools={stackItems.length} log={shipLog} />
           <TimeTile />
           <GlobeTile />
-          <WorkTile works={works} />
+          <WorkTile works={selected} />
           <CareerTile
             entries={career}
             years={years}

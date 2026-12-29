@@ -1,9 +1,10 @@
 {
   "slug": "mindswarms",
-  "order": 9,
+  "order": 22,
   "title": "mindswarms",
   "description": "A video-survey platform with in-depth product analysis for companies: people answer in short videos, on the web app or the mobile app.",
   "category": "Research · Video surveys",
+  "field": "teams",
   "kind": "mobile",
   "accent": "#355bda",
   "logo": "/brands/mindswarms.svg",

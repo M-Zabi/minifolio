@@ -102,6 +102,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
+      // Links within a page glide (globals.css); a new page starts at its top at once.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${petrona.variable} ${bricolage.variable} ${geistMono.variable}`}
     >

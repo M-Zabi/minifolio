@@ -4,6 +4,7 @@
   "title": "SmartLedger.AI",
   "description": "AI-powered bookkeeping: document scanning and parsing, GST reconciliation, forecasts and insights, metered by tokens.",
   "category": "AI · Fintech",
+  "field": "ai",
   "kind": "dashboard",
   "accent": "#fd752d",
   "logo": "/brands/smartledger-ai.svg",

@@ -1,0 +1,212 @@
+{
+  "slug": "arcline",
+  "order": 5,
+  "title": "Arcline",
+  "description": "Issues, boards, calendars, docs, chat and a secrets vault in one keyboard-first workspace for product teams.",
+  "category": "Teams · Project workspace",
+  "field": "teams",
+  "kind": "dashboard",
+  "accent": "oklch(0.63 0.2 264)",
+  "logo": "/brands/arcline.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Projects",
+    "Secrets vault",
+    "Chat"
+  ],
+  "stack": [
+    "ts",
+    "react",
+    "next",
+    "tailwind",
+    "node",
+    "postgres",
+    "playwright"
+  ],
+  "also": [
+    "tRPC",
+    "Drizzle",
+    "Better Auth",
+    "Tiptap",
+    "dnd-kit",
+    "Recharts"
+  ],
+  "screen": {
+    "heading": "Sprint Board",
+    "metric": "24 issues",
+    "items": [
+      "To do",
+      "In progress",
+      "In review"
+    ]
+  },
+  "brief": [
+    "A single piece of work leaves traces everywhere: an issue, a due date, a page of notes, a conversation, a password for some server. Arcline keeps them in one workspace, under one set of roles, with keyboard shortcuts for getting around and for filing the next thing.",
+    "I built four views over one set of issues, a document editor with version history, live chat, custom roles and an audit log. The vault encrypts each secret before it is stored and records each time one is revealed. One-time links are sealed in the sender’s own browser."
+  ],
+  "architecture": [
+    {
+      "label": "Workspace",
+      "detail": "Next.js and React: issues, docs, chat and vault, with shortcuts and a command menu"
+    },
+    {
+      "label": "Typed API",
+      "detail": "tRPC and Zod. Workspace calls look up the person’s membership and role on the server"
+    },
+    {
+      "label": "Vault",
+      "detail": "Each workspace has its own AES-256 key, itself encrypted by a master key kept out of the database"
+    },
+    {
+      "label": "PostgreSQL",
+      "detail": "Everything that lasts, through Drizzle. In development, a copy embedded in the app stands in"
+    },
+    {
+      "label": "Live chat",
+      "detail": "Events streamed to open browsers. Private messages are sent only to the people in them"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Storing and sending use different locks",
+      "body": "People and build servers must be able to read a stored secret, so the server can decrypt it. A one-time link has no such need: the browser encrypts it, and the key stays in the part of the link that servers never receive."
+    },
+    {
+      "title": "One filter, four ways to look",
+      "body": "List, board, table and calendar all draw from the same filter. Narrow the work to one person, and it stays narrowed as you switch between them. Each page also remembers its own filter and view."
+    },
+    {
+      "title": "A quick look has an address",
+      "body": "Opening an issue slides it over the list instead of leaving the page, and the address changes with it. Back closes it, the link can be sent to a colleague, and J and K step through the rest of the list."
+    },
+    {
+      "title": "A drop saves one card, not the column",
+      "body": "Each card holds a number for its place. Dropped between two others, it takes the number halfway between theirs, so no other card has to be saved again. The board shows the move at once and undoes it if the server refuses."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Losing the master key",
+      "safeguard": "In production the vault won’t work without one, and the setup guide says plainly that a lost key means lost secrets"
+    },
+    {
+      "risk": "A secret left on screen",
+      "safeguard": "Lists carry no values. Each reveal is a separate request, written to the audit log, and hides itself after 30 seconds"
+    },
+    {
+      "risk": "An encrypted value copied elsewhere",
+      "safeguard": "Each one is tied to its project and environment, so moved into another it fails to decrypt"
+    },
+    {
+      "risk": "Restoring the wrong version of a doc",
+      "safeguard": "The current text is saved as a version first, so a restore can itself be undone"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Foundation",
+      "detail": "One database design for issues, boards, docs, the vault, roles and the audit log"
+    },
+    {
+      "name": "Peek",
+      "detail": "Issues, projects, docs and secrets that open beside the list, checked in a real browser"
+    },
+    {
+      "name": "Invite",
+      "detail": "Invitations with a role, teams and an expiry, tested from the email through to joining"
+    },
+    {
+      "name": "Chat",
+      "detail": "Channels, direct messages and threads, tested with two people in two browsers"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "“Encrypted” is half a sentence",
+      "body": "The other half is who holds the key. A vault that feeds build servers must open its own values, and its wording should say so."
+    },
+    {
+      "title": "Keep the question apart from the view",
+      "body": "With the filter kept outside the views, a calendar is one more way to draw an answer the app already has."
+    },
+    {
+      "title": "Make the first run cost nothing",
+      "body": "With a database embedded for development, a fresh copy sets itself up, fills with sample work and opens."
+    }
+  ],
+  "skills": [
+    "Envelope encryption",
+    "Role-based access",
+    "Optimistic interfaces",
+    "Keyboard-first design",
+    "Realtime chat",
+    "Rich text editing"
+  ],
+  "outcome": "A working workspace where plans, notes, talk and secrets sit together, under one set of people and roles.",
+  "film": {
+    "line": "Less chaos. More shipping.",
+    "poster": 3.75,
+    "moments": [
+      {
+        "at": 11,
+        "focus": 0.3
+      },
+      {
+        "at": 34.55,
+        "focus": 0
+      },
+      {
+        "at": 43.96,
+        "focus": 0.3
+      },
+      {
+        "at": 6.35,
+        "focus": 0.15
+      }
+    ],
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Arcline"
+      },
+      {
+        "at": 2.46,
+        "title": "Everything in motion."
+      },
+      {
+        "at": 4.67,
+        "title": "Think it. File it."
+      },
+      {
+        "at": 8.61,
+        "title": "Move it along."
+      },
+      {
+        "at": 10.57,
+        "title": "Every control, considered."
+      },
+      {
+        "at": 29.26,
+        "title": "Give it a day."
+      },
+      {
+        "at": 34.18,
+        "title": "Secrets, sealed."
+      },
+      {
+        "at": 38.11,
+        "title": "See the flow."
+      },
+      {
+        "at": 41.07,
+        "title": "The end"
+      }
+    ]
+  }
+}
