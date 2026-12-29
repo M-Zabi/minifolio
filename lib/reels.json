@@ -1,0 +1,257 @@
+{
+  "andelf": {
+    "dir": "andelf-aaf8b352",
+    "seconds": 51.967,
+    "poster": 10.4,
+    "frames": 51,
+    "tall": true,
+    "wave": "002ao9130147937hg64fhb38hef29da8qbye9raucaubw99nbz9kjcz8gfawcoelvbjdvp9rbdw9mbax9q8hs8n7jxgr8klap7llfrdzgfldz9itaudbt6wcep9y9arbz9eoaw7gjbwaqlqucjflq9sdahn44cla529di418n623fteq6jqenayjfpcvcntetfftaqfer8yabs9w9fs9z8eqaqbhcki90836371735462700",
+    "rate": {
+      "wide-av1": 1741706,
+      "wide-hevc": 2375566,
+      "wide-h264": 1099984,
+      "tall-av1": 1146860,
+      "tall-hevc": 1649002
+    },
+    "reel": "reel-880801"
+  },
+  "arcline": {
+    "dir": "arcline-e42153c1",
+    "seconds": 45,
+    "poster": 3.75,
+    "frames": 45,
+    "tall": true,
+    "wave": "0004dg113201268b6i15bl591oxamkczbapfxdgm8ri6laatckjezagvbweeqamt9pdjybmdiya9sfybfmaug7nafwbjdgz9hsbyacuaoncr6oy8pajz9gmix9csbxcap7dv9uahz9nkgvcau8zjev8stas7dla36dnka35f84496ck368q954iudaq7zcesbvncs7pxanekw9gubyebnaxjgl9fbk8mfcab4e54f0c83e00",
+    "rate": {
+      "wide-av1": 1324599,
+      "wide-hevc": 1797830,
+      "wide-h264": 942910,
+      "tall-av1": 917209,
+      "tall-hevc": 1257320
+    },
+    "reel": "reel-b8e82f"
+  },
+  "durov": {
+    "dir": "durov-fd400de7",
+    "seconds": 51.567,
+    "poster": 4.75,
+    "frames": 51,
+    "tall": true,
+    "wave": "00069p5630600242ifb6266jb737jbc266a4024ez5z44dqdeb8qegf77jp7969p8j797qgca5oq4w78kz8b83xalc28cr8a68t9pa5cv7b44mcah65bx8f4bxas8aavo685gs7w36cm8i75tckc89gh662ajbc237i9c26gfb965mz9c85yaod55cp7a4au7n67ft7c71pbdd4a9z7b6auebab9cqba597a77d2d4892c00",
+    "rate": {
+      "wide-av1": 1048062,
+      "wide-hevc": 1482598,
+      "wide-h264": 822367,
+      "tall-av1": 747152,
+      "tall-hevc": 1030767
+    },
+    "reel": "reel-657d40"
+  },
+  "jamkhandi": {
+    "dir": "jamkhandi-aed1477d",
+    "seconds": 49.2,
+    "poster": 4.5,
+    "frames": 49,
+    "tall": true,
+    "wave": "00067s3300203773489g137ga9133qabp7fw8ep7ms8jh6vh9j9cz9cn5iz9fl6dw6bm5cw8bn6fy7enbpl9leaxcap8evafl4kz3el5lz8dl6du67r5gt7ngcvhfjdavafp8fz9inagv8fp5mt58p3oz7al8ok8jc8qihoeixaeo5hv7g567dga340w6bm5sp8mg7ykak9bwacl6bq7hl9hd9fft7556564838483765600",
+    "rate": {
+      "wide-av1": 1573535,
+      "wide-hevc": 2107040,
+      "wide-h264": 1142806,
+      "tall-av1": 1061503,
+      "tall-hevc": 1366729
+    },
+    "reel": "reel-ac97b5"
+  },
+  "jobdilwa": {
+    "dir": "jobdilwa-a9c4ed52",
+    "seconds": 60.25,
+    "poster": 54.2,
+    "frames": 60,
+    "tall": true,
+    "wave": "006f3020471c8c6h6d3h4e8g4d7m78eda6ke02oal9xajit7liq8nqjhau9k9zakapalauaietdoipehreiavbl8x7m7zak8s9k9w9kftejrgj9v9oavaj7x7lbycl7s8lgpddtenevaj9w8ncwajes7mfv8jijfcofh5zbl9zbncsanfh5d8m49dfa607mav8j6z9max5lbpakjpjctei8wbl7x6nfbfeq485b759893b30",
+    "rate": {
+      "wide-av1": 1569584,
+      "wide-hevc": 2266465,
+      "wide-h264": 1077390,
+      "tall-av1": 981670,
+      "tall-hevc": 1379060
+    },
+    "reel": "reel-58857f"
+  },
+  "montage": {
+    "dir": "montage-c55c125b",
+    "seconds": 120,
+    "poster": 110.4,
+    "frames": 120,
+    "tall": true,
+    "wave": "0001111007frf4bjg7ad5c9lc88df8c469e66f4a985357aizgc8iq8gcvmkqjuandss8c7v8lfdo9gaidiejzea9id7ac6cakc8ebc88599t7iddn9e9mdkgmob6bjc6bc7cchc9hbc8839cd5aa6a685458dnq97emd7hjkimfjekfhzihahkarkrdgieoenhpzdbkngcglgjmglelddzecbfq7j8niccbkamgpn621110",
+    "rate": {
+      "wide-av1": 1786128,
+      "wide-hevc": 2174027,
+      "wide-h264": 1167551,
+      "tall-av1": 1067635,
+      "tall-hevc": 1404807
+    }
+  },
+  "nandeska": {
+    "dir": "nandeska-cc914db2",
+    "seconds": 43.133,
+    "poster": 3.05,
+    "frames": 43,
+    "tall": true,
+    "wave": "0007km3012202i6ja8f8g99h5af7729zbdifuads5sjcqbimcp9dxcnchx8inbu9ao9ljgm9cz7lbkt9lkazabscrdds9nm9o8hucrbdrajf8ua8p7riaodmnbtadzapcdtahn7ubbnbridmbeqao7asajd9z9aocucbr6rpco8brdmb9nadachb3i8e8626nlfn9bz8kbjvdfkaya6rdsddp9hg7kdll46a46772b61d400",
+    "rate": {
+      "wide-av1": 1525048,
+      "wide-hevc": 2096400,
+      "wide-h264": 1002627,
+      "tall-av1": 1006487,
+      "tall-hevc": 1398155
+    },
+    "reel": "reel-3420bd"
+  },
+  "ooru": {
+    "dir": "ooru-972bac8d",
+    "seconds": 49.167,
+    "poster": 8,
+    "frames": 49,
+    "tall": true,
+    "wave": "0008ej235060164age394o965c7pb631l8t8lfscv3qzdu9qpgojgipdw3oohpdi9zds3xrdt8pkolm7luawartireifwav9qq9u9ncugs6lzcu7qpfnhihy8y4ptaxdgbzav3wrbwbskgok9gw9x5ltjtclev8x2vrhxclgseq5px9w7opimkekp8waqraueh7z450kme827c414akscw8ooikakcqr3j1ea3j1ea4h2f30",
+    "rate": {
+      "wide-av1": 1362487,
+      "wide-hevc": 1656031,
+      "wide-h264": 987394,
+      "tall-av1": 918173,
+      "tall-hevc": 1118640
+    },
+    "reel": "reel-0ef016"
+  },
+  "opnex": {
+    "dir": "opnex-00f26c6e",
+    "seconds": 47.75,
+    "poster": 14.1,
+    "frames": 47,
+    "tall": true,
+    "wave": "0003id0140638458k35cl681d9e548h51576j318g424erckchu9qakw9jdfz7megrbkchs8fdep8gcdl6ccerbaggv9iigz9djdz9ejdv6fjdu89l9r98sep68l9vacm8zacpdzcal9z9fq9x8eo9uaak9jfc34h7445agb34jddobxdcn6zfamatden9sgblamebp9mc7h8oh9j7mj8ib7ca9l7b597a68c2g3ab5c6a00",
+    "rate": {
+      "wide-av1": 1097520,
+      "wide-hevc": 1478282,
+      "wide-h264": 825390,
+      "tall-av1": 766897,
+      "tall-hevc": 1033561
+    },
+    "reel": "reel-928e89"
+  },
+  "parseus": {
+    "dir": "parseus-1bfd01e8",
+    "seconds": 50.333,
+    "poster": 12,
+    "frames": 50,
+    "tall": true,
+    "wave": "00054ki32602540357edg725en8642behc99eozah77gw9eb9crm6db7ew6be6euee76fomakd8fz6ed3jzb99bauxae9afv6ha8etf8888euba57lv8g66eogc96ghx8e76qx9d48fzjed6bhv9i78jv9ee4cvgbbdccx6273ndcg25cig935alvfdb6pzcg99bnma9cbdyal86eucbb8cen68d5qf19854d18c48992f00",
+    "rate": {
+      "wide-av1": 1518906,
+      "wide-hevc": 2128461,
+      "wide-h264": 1100719,
+      "tall-av1": 1060509,
+      "tall-hevc": 1448640
+    },
+    "reel": "reel-a81918"
+  },
+  "personfinan": {
+    "dir": "personfinan-a1e5bc75",
+    "seconds": 47.55,
+    "poster": 13.75,
+    "frames": 47,
+    "tall": true,
+    "wave": "00054eh31412120165ejca73bid86242r8cdbevgcb6aoz8c88ixb8b89ht78cadu8h77gwi9be7hy6ab7frdacbcbz9h75lzaab5cow6888bwaf788ml7b7aevce95eui7968bq9cb8dvedc5cqy7f56lx9bb47bca557ci9872lxfcj5afz5b55fsebaeafy8e68jzbf68epy9e49mz9h87b3ij51c438927b36891d400",
+    "rate": {
+      "wide-av1": 1791998,
+      "wide-hevc": 2478960,
+      "wide-h264": 1258534,
+      "tall-av1": 1443619,
+      "tall-hevc": 1913629
+    },
+    "reel": "reel-3e7a7a"
+  },
+  "progzon": {
+    "dir": "progzon-bb02eecd",
+    "seconds": 47.55,
+    "poster": 8,
+    "frames": 47,
+    "tall": true,
+    "wave": "0008mh01603225gmh47bf763bdba36h945liukikezaoelrgm8sqbv4rscz9qqcqbkmhpammnoemisjmkgz9qcovbo7tteu5ptevbuqct8jnfqdijpogmithrfiz6q7oqcu4sqbt8ptfwbprcr7kmfqelirphmdzjlijq927fpa288g715dim379b475jpgqdlgslhlftiqflz9q4rrcp6rwes8g9bbml653b1c46a3c4910",
+    "rate": {
+      "wide-av1": 1173929,
+      "wide-hevc": 1741977,
+      "wide-h264": 913591,
+      "tall-av1": 754552,
+      "tall-hevc": 1142646
+    },
+    "reel": "reel-ccba02"
+  },
+  "scalai": {
+    "dir": "scalai-ff8036ba",
+    "seconds": 46.483,
+    "poster": 16.5,
+    "frames": 46,
+    "tall": true,
+    "wave": "002aj400321355j2e66m446zcboczcqgbubqaof7s7qeegdy7mbes8nbte8sezcjbnz9ocklbpapfbnfwbtcfvakcocfr9udjfly7m8qxcpdpe9w9sbjc6w7k8lm8p9v9el9z9napw9o9zgaqercmcet8nehnfnbshap8r8ka8y4e7rh6g7o7d9ar5d59h3g5de034o9obltanalkbqar8lld9dfuf42d43c69a5c72c9230",
+    "rate": {
+      "wide-av1": 1290075,
+      "wide-hevc": 1888364,
+      "wide-h264": 943024,
+      "tall-av1": 853923,
+      "tall-hevc": 1270215
+    },
+    "reel": "reel-a22fed"
+  },
+  "thinqer": {
+    "dir": "thinqer-ca67f97a",
+    "seconds": 53.2,
+    "poster": 4.6,
+    "frames": 53,
+    "tall": true,
+    "wave": "001anb031065a53fj547i892e7ib58je45214t3bzsg76g8u87czd97hay88dq8c8dhmbbdybc8dlhh6bz9c67i5v78pkf59i7v5aap9e7o7paaeydc4lhma8gzaa4ddfi3cxdea8j4x78rce79k7qa9mxb77nar82qo7637cf444n8547fa446rah5ej7q9axkg67r7s75ozab3iaqc1fx7hejcixa85d1d3a4b3983b340",
+    "rate": {
+      "wide-av1": 959128,
+      "wide-hevc": 1361321,
+      "wide-h264": 745046,
+      "tall-av1": 665972,
+      "tall-hevc": 942227
+    },
+    "reel": "reel-10629b"
+  },
+  "triflora": {
+    "dir": "triflora-8758c161",
+    "seconds": 57.217,
+    "poster": 19,
+    "frames": 57,
+    "tall": true,
+    "wave": "0017cy9336140242faa551amba35ee5267qu9g3eumc99czgbb3gxbga8it7b65lw8d56iy7f5bssb97dtlcd2lzdd87iz8c63twac8ajv694alu8739nucb5ezgd87eydh77ow8f77tuce49kt7j6cms5c5dtm890cyhg84jz8d74ot9la7xt9i5epl863edng286la752988241kz9k47nw9gkbd9jmd9b6e7a9c5c7920",
+    "rate": {
+      "wide-av1": 1351931,
+      "wide-hevc": 1710296,
+      "wide-h264": 918238,
+      "tall-av1": 909104,
+      "tall-hevc": 1127948
+    },
+    "reel": "reel-e404b0"
+  },
+  "unitedsaplings": {
+    "dir": "unitedsaplings-8a3a4a1f",
+    "seconds": 47.817,
+    "poster": 4.75,
+    "frames": 47,
+    "tall": true,
+    "wave": "00065n82240345c597hd938hf832407ae9atidg8bwgd58fufd94hzbf9dczdg86jxdea5iyaaa2lx6ca8dubg9ajvae79ksag85ez7d86az8h4cixadb9gz7e3aeua7c8dw9g7blu8d7blsbc5djrc99bgk9979g7e46442a65dpfbf4bqhd99dxgf78guef93exee92bxbf76hz7j76gw9qbcbdt6f1b57966c1e1c7420",
+    "rate": {
+      "wide-av1": 1470920,
+      "wide-hevc": 2156782,
+      "wide-h264": 1097685,
+      "tall-av1": 1000242,
+      "tall-hevc": 1507293
+    },
+    "reel": "reel-0071d8"
+  }
+}

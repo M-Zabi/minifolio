@@ -1,0 +1,2 @@
+# The films are finished files: git must never touch their line endings.
+/public/films/** -text
