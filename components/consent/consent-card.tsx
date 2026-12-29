@@ -52,13 +52,13 @@ function Card({ onClose }: { onClose: () => void }) {
     setChoice(next);
     saveConsent(next);
     const later = (ms: number, run: () => void) => timers.current.push(window.setTimeout(run, ms));
-    if (next === "yes") {
+    if (next === "all") {
       setBites(1);
       later(380, () => setBites(2));
     }
-    later(next === "yes" ? 1700 : 1350, () => {
+    later(next === "all" ? 1700 : 1350, () => {
       onClose();
-      // The script can't be stopped once it runs; a fresh page starts without it.
+      // What already runs can't be stopped; a fresh page starts with only the count.
       if (reload) window.setTimeout(() => window.location.reload(), 450);
     });
   };
@@ -79,13 +79,13 @@ function Card({ onClose }: { onClose: () => void }) {
       <motion.div
         className="absolute -top-16 left-2 w-32 sm:left-3"
         initial={still ? false : { x: -190, rotate: -300 }}
-        animate={choice === "no" && !still ? { x: -240, rotate: -380, transition: { duration: 0.95, ease: [0.5, 0, 0.85, 0.4] } } : { x: 0, rotate: 0 }}
+        animate={choice === "essential" && !still ? { x: -240, rotate: -380, transition: { duration: 0.95, ease: [0.5, 0, 0.85, 0.4] } } : { x: 0, rotate: 0 }}
         transition={{ duration: 1.25, ease: EASE_OUT_EXPO, delay: 0.1 }}
       >
         <motion.div animate={still ? undefined : { scale: bites === 0 ? 1 : [1, 0.92, 1], rotate: bites * -5 }} transition={{ duration: 0.28 }} key={bites}>
           <Cookie bites={bites} />
         </motion.div>
-        {choice === "yes" &&
+        {choice === "all" &&
           !still &&
           CRUMBS.map(([x, y, size], i) => (
             <motion.span
@@ -110,7 +110,7 @@ function Card({ onClose }: { onClose: () => void }) {
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
             className="my-auto pb-6 text-center font-serif text-[1.75rem] leading-tight text-balance"
           >
-            {choice === "yes" ? "Delicious. Thank you." : "No cookie, then. Nothing is kept."}
+            {choice === "all" ? "Delicious. Thank you." : "Just the count, then. No cookie."}
           </motion.p>
         ) : (
           <motion.div key="ask" exit={{ opacity: 0, y: -6, transition: { duration: 0.14 } }} className="flex flex-col gap-4">
@@ -119,16 +119,16 @@ function Card({ onClose }: { onClose: () => void }) {
                 One small <span className="italic">cookie?</span>
               </p>
               <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
-                With your OK, TinyAnalytics keeps an ID in your browser and tells me which pages people visit, what they click
-                and what they copy. Everything works the same if you decline.
+                Every visit is counted, with no cookie and no ID in your browser. Accept all, and TinyAnalytics keeps an ID
+                there and also shows me what people read, click and copy. The site works the same either way.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <Button variant="outline" onClick={() => answer("no")} className="h-11 sm:h-9">
-                Decline
+              <Button variant="outline" onClick={() => answer("essential")} className="h-11 sm:h-9">
+                Accept essential
               </Button>
-              <Button variant="outline" onClick={() => answer("yes")} className="h-11 sm:h-9">
-                Accept
+              <Button variant="outline" onClick={() => answer("all")} className="h-11 sm:h-9">
+                Accept all
               </Button>
             </div>
           </motion.div>

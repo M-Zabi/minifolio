@@ -120,7 +120,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <BootLoader projects={getWorks().length} />
           <RouteProgress />
           {children}
-          {/* Asks first, then loads TinyAnalytics (see lib/consent.ts). */}
+          {/* Counts the visit, and asks before recording more (see lib/consent.ts). */}
           <Consent />
         </Providers>
       </body>

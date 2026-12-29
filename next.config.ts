@@ -3,9 +3,10 @@ import type { NextConfig } from "next";
 const dev = process.env.NODE_ENV !== "production";
 
 /**
- * Where the page may load things from. Everything is first-party except two services, each
- * loaded only after the visitor asks: TinyAnalytics (after cookie consent) and Spotify's player,
- * whose loader on open.spotify.com fetches the player script from embed-cdn.spotifycdn.com.
+ * Where the page may load things from. Everything is first-party except two services: TinyAnalytics,
+ * which counts visits (lib/consent.ts says what else it may do, and when), and Spotify's player,
+ * loaded only when asked for, whose loader on open.spotify.com fetches the player script from
+ * embed-cdn.spotifycdn.com.
  * Scripts keep 'unsafe-inline' because Next.js streams its page data in inline scripts, and nonces
  * would force every page to render per request instead of from the static cache.
  *

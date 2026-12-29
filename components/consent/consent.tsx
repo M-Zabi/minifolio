@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 const ConsentCard = dynamic(() => import("./consent-card"), { ssr: false });
 
 /**
- * Asks before any analytics load. Someone who has answered never sees it again (for about six
- * months), and the card isn't even downloaded for them.
+ * Counts the visit, then asks whether more than that is all right. Someone who has answered never
+ * sees the question again (for about six months), and the card isn't even downloaded for them.
  */
 export function Consent() {
   const booted = useBooted();
@@ -25,11 +25,11 @@ export function Consent() {
     return onOpenConsent(show);
   }, []);
 
+  // At once, so a short visit counts too.
+  useEffect(() => startAnalytics(readConsent()), []);
+
   useEffect(() => {
-    if (!booted) return;
-    const choice = readConsent();
-    if (choice === "yes") startAnalytics();
-    if (choice) return;
+    if (!booted || readConsent()) return;
     // Let the page arrive first.
     const timer = window.setTimeout(openConsent, 1600);
     return () => window.clearTimeout(timer);
