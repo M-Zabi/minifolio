@@ -230,7 +230,7 @@ yarn build      # 86 prerendered pages
 ### Deploy (Cloudflare Workers + OpenNext)
 - **Automatic:** Connect GitHub in Cloudflare Workers & Pages with build command `npx opennextjs-cloudflare build` and deploy command `npx opennextjs-cloudflare deploy` (`wrangler.jsonc` name: `minifolio`).
 - **Manual:** `yarn deploy` *(uses WSL / Linux for OpenNext builds)*.
-- **Analytics:** TinyAnalytics counts every visit without a cookie or an ID in the browser. Clicks, copies and reading time are recorded only after "Accept all" (`lib/consent.ts`). Visits to `localhost` aren't counted.
+- **Analytics:** TinyAnalytics counts every visit without a cookie or an ID in the browser. Clicks, copies and reading time are recorded only after "Accept all" (`lib/consent.ts`). Visits to `localhost` aren't counted. Cloudflare Web Analytics, also cookieless, runs while it's switched on in the dashboard.
 - **Contact inbox:** the contact form and the assistant's notes are stored by `app/api/messages/route.ts` in the `MESSAGES` KV namespace. The first deploy creates it as `minifolio-messages`; read it in the Cloudflare dashboard under **Storage & databases → KV**. Locally, messages go to `.wrangler/state`.
 
 ### Key Content & Config Paths

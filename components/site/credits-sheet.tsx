@@ -18,7 +18,7 @@ const TYPE: Row[] = [
 ];
 
 const SERVICES: Row[] = [
-  { name: "Cloudflare", detail: "Hosting", note: "Serves the site and keeps the messages you send", url: "https://www.cloudflare.com" },
+  { name: "Cloudflare", detail: "Hosting", note: "Serves the site, keeps the messages you send, and counts visits without a cookie", url: "https://www.cloudflare.com" },
   { name: "TinyAnalytics", detail: "Statistics", note: "Counts visits without a cookie, and more only if you accept all", url: "https://tinyanalytics.io" },
   { name: "Spotify", detail: "Music", note: "Contacted only once you press play", url: "https://www.spotify.com" },
 ];

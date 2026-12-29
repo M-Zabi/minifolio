@@ -6,10 +6,11 @@ const dev = process.env.NODE_ENV !== "production";
 const films = process.env.NEXT_PUBLIC_REELS_URL?.startsWith("https://") ? ` ${new URL(process.env.NEXT_PUBLIC_REELS_URL).origin}` : "";
 
 /**
- * Where the page may load things from. Everything is first-party except two services: TinyAnalytics,
- * which counts visits (lib/consent.ts says what else it may do, and when), and Spotify's player,
- * loaded only when asked for, whose loader on open.spotify.com fetches the player script from
- * embed-cdn.spotifycdn.com.
+ * Where the page may load things from. Everything is first-party except three services: TinyAnalytics,
+ * which counts visits (lib/consent.ts says what else it may do, and when); Cloudflare's Web Analytics,
+ * which Cloudflare adds to pages by itself while it's on in the dashboard, and which keeps nothing in
+ * the browser; and Spotify's player, loaded only when asked for, whose loader on open.spotify.com
+ * fetches the player script from embed-cdn.spotifycdn.com.
  * Scripts keep 'unsafe-inline' because Next.js streams its page data in inline scripts, and nonces
  * would force every page to render per request instead of from the static cache.
  *
@@ -20,11 +21,11 @@ const films = process.env.NEXT_PUBLIC_REELS_URL?.startsWith("https://") ? ` ${ne
 const csp = ({ evalAllowed }: { evalAllowed: boolean }) =>
   [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${dev || evalAllowed ? " 'unsafe-eval'" : ""} https://dash.tinyanalytics.io https://open.spotify.com https://embed-cdn.spotifycdn.com`,
+    `script-src 'self' 'unsafe-inline'${dev || evalAllowed ? " 'unsafe-eval'" : ""} https://dash.tinyanalytics.io https://static.cloudflareinsights.com https://open.spotify.com https://embed-cdn.spotifycdn.com`,
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob:${films}`,
     "font-src 'self' data:",
-    `connect-src 'self' https://dash.tinyanalytics.io wss://dash.tinyanalytics.io${films}${dev ? " ws: http://localhost:*" : ""}`,
+    `connect-src 'self' https://dash.tinyanalytics.io wss://dash.tinyanalytics.io https://cloudflareinsights.com${films}${dev ? " ws: http://localhost:*" : ""}`,
     "frame-src https://open.spotify.com",
     // blob: is how the player feeds a film to the browser piece by piece.
     `media-src 'self' blob:${films}`,
