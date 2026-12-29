@@ -13,7 +13,8 @@ import { WorkVisual } from "@/components/works/work-cover";
 import { WorkName } from "@/components/works/work-logo";
 import { clock, madeBy } from "@/lib/format";
 import { arm } from "@/lib/reel-engine";
-import { stackItems } from "@/lib/stack";
+import { PlainChip } from "@/components/stack/tech-sheet";
+import { splitAlso, stackItems } from "@/lib/stack";
 import type { WorkCard } from "@/types/content";
 
 type ProjectSheetProps = {
@@ -195,6 +196,11 @@ export function ProjectBody({ work, onTech, onLeave }: { work: WorkCard; onTech?
           <SheetItem className="flex flex-col gap-3">
             <p className="eyebrow">Built with</p>
             <ul className="flex flex-wrap gap-2">
+              {splitAlso(work.also).base.map((name) => (
+                <li key={name}>
+                  <PlainChip name={name} className="h-10 pr-4 pl-3 text-sm sm:h-9" />
+                </li>
+              ))}
               {work.stack.map((id) => {
                 const tool = stackItems.find((item) => item.id === id);
                 return (

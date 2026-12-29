@@ -30,6 +30,7 @@
     "vitest"
   ],
   "also": [
+    "shadcn/ui",
     "Claude API",
     "Prisma",
     "tRPC",

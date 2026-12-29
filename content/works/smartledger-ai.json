@@ -35,10 +35,17 @@
   "stack": [
     "ts",
     "react",
-    "next",
     "python",
     "agents",
     "aws"
+  ],
+  "also": [
+    "Vite",
+    "TanStack",
+    "Material UI",
+    "Sentry",
+    "Mixpanel",
+    "FullStory"
   ],
   "screen": {
     "heading": "Total bank balance",

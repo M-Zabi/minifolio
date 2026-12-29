@@ -200,7 +200,7 @@ export const resume: Resume = {
       href: "/works/smartledger-ai",
       tags: "AI · Fintech",
       summary: "AI-powered bookkeeping: document scanning and parsing, GST reconciliation, forecasts and insights, metered by tokens.",
-      stack: ["Next.js", "React", "Python", "FastAPI", "Vercel AI SDK"],
+      stack: ["React", "Vite", "TanStack", "Python", "FastAPI", "Vercel AI SDK"],
     },
     {
       name: "Mindswarms",

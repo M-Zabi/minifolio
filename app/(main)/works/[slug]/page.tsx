@@ -11,7 +11,8 @@ import { ReadingProgress } from "@/components/site/article-tools";
 import { InkCta } from "@/components/site/ink-cta";
 import { Container, SectionHeading } from "@/components/site/primitives";
 import { ReelPlayer } from "@/components/reels/reel-player";
-import { TechChip, TechSheetProvider } from "@/components/stack/tech-sheet";
+import { PlainChip, TechChip, TechSheetProvider } from "@/components/stack/tech-sheet";
+import { splitAlso } from "@/lib/stack";
 import { Decisions } from "@/components/works/decisions";
 import { ArchitectureFlow, CareRegister, LessonTiles, SkillsUnlocked } from "@/components/works/project-parts";
 import { SectionDock } from "@/components/works/section-dock";
@@ -60,6 +61,7 @@ export default async function WorkPage({ params }: Params) {
   const prev = works[(i - 1 + works.length) % works.length];
   const next = works[(i + 1) % works.length];
   const film = filmOf(work);
+  const tools = splitAlso(work.also);
   /** The next work with a film, offered when this one's ends. */
   const nextFilm = film && [...works.slice(i + 1), ...works.slice(0, i)].map(filmOf).find((f) => f !== null);
   const external = work.url && /^https?:/.test(work.url);
@@ -210,9 +212,14 @@ export default async function WorkPage({ params }: Params) {
 
         {/* 04 · Stack */}
         <section aria-labelledby="stack" className="mt-24 flex flex-col gap-8 md:mt-32">
-          <SectionHeading id="stack" index={4} title="The stack" description="Open any tool to see how it earned its place." />
+          <SectionHeading id="stack" index={4} title="The stack" description={`Open any ${tools.base.length ? "shaded " : ""}tool to see how it earned its place.`} />
           <TechSheetProvider builtWith={worksByTech()}>
             <ul className="flex flex-wrap gap-2">
+              {tools.base.map((name) => (
+                <li key={name}>
+                  <PlainChip name={name} />
+                </li>
+              ))}
               {work.stack.map((id) => (
                 <li key={id}>
                   <TechChip id={id} />
@@ -220,9 +227,9 @@ export default async function WorkPage({ params }: Params) {
               ))}
             </ul>
           </TechSheetProvider>
-          {work.also && work.also.length > 0 && (
+          {tools.others.length > 0 && (
             <p className="-mt-3 max-w-[70ch] text-sm text-pretty text-muted-foreground">
-              Also built with <span className="text-foreground">{listFormat.format(work.also)}</span>.
+              Also built with <span className="text-foreground">{listFormat.format(tools.others)}</span>.
             </p>
           )}
         </section>

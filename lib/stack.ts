@@ -14,15 +14,19 @@ import {
   IconBrandMongodb,
   IconBrandNextjs,
   IconBrandNodejs,
+  IconBrandNuxt,
   IconBrandOpenai,
   IconBrandPhp,
   IconBrandPython,
   IconBrandReact,
   IconBrandReactNative,
+  IconBrandRust,
+  IconBrandSvelte,
   IconBrandTailwind,
   IconBrandTerraform,
   IconBrandTypescript,
   IconBrandUbuntu,
+  IconBrandVite,
   IconBrandVue,
   IconDatabase,
   IconRobot,
@@ -103,3 +107,11 @@ export const stackGroups: StackGroup[] = [
 ];
 
 export const stackItems: StackItem[] = stackGroups.flatMap((g) => g.items);
+
+/** What a project is built on, when that isn't in the toolbelt above. Keyed by the names in a work's `also`. */
+export const foundations: Record<string, TablerIcon> = { Rust: IconBrandRust, "Svelte 5": IconBrandSvelte, Nuxt: IconBrandNuxt, Vite: IconBrandVite };
+
+/** Splits a work's `also`: foundations lead its chips, the rest are named in a sentence. */
+export function splitAlso(also: string[] = []) {
+  return { base: also.filter((name) => name in foundations), others: also.filter((name) => !(name in foundations)) };
+}

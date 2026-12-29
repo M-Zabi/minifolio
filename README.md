@@ -129,7 +129,7 @@ Every tool below earned its spot in production — not on a weekend tutorial.
 
 | Product | Role | Stack | What Made It Hard *(and How It Shipped)* |
 | :--- | :--- | :--- | :--- |
-| **[SmartLedger.AI](https://zabicode.com/works/smartledger-ai)** | Frontend Lead | `Next.js` · `Vercel AI SDK` · `FastAPI` · `Python` | AI-powered bookkeeping: document scanning and parsing, GST reconciliation, forecasts and insights, metered by tokens. |
+| **[SmartLedger.AI](https://zabicode.com/works/smartledger-ai)** | Frontend Lead | `React` · `Vite` · `Vercel AI SDK` · `FastAPI` | AI-powered bookkeeping: document scanning and parsing, GST reconciliation, forecasts and insights, metered by tokens. |
 | **[MinuteCRM](https://zabicode.com/works/minutecrm)** | Full-Stack Lead | `Next.js` · `React Native` · `Laravel` · `PostgreSQL` | Multi-tenant field-sales CRM across web & mobile with LLM visit-note drafting & support triage. |
 | **[Mindswarms](https://zabicode.com/works/mindswarms)** | Web & React Native, later Frontend Lead | `React` · `React Native` · `AWS` | Video-survey platform with in-depth product analysis: the web app and the mobile app, with uploads that never drop an answer. |
 | **[PocketBits](https://zabicode.com/works/pocketbits)** | Frontend Developer | `React` · `WebSockets` · `Pusher` | Crypto trading and portfolio management with live prices across many concurrent connections. |

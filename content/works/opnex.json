@@ -12,7 +12,9 @@
   "company": "Progton Software",
   "role": "Full-stack lead",
   "platforms": [
-    "Web"
+    "Web",
+    "Android",
+    "iOS"
   ],
   "status": "Working build",
   "tags": [
@@ -24,6 +26,7 @@
     "ts",
     "react",
     "next",
+    "flutter",
     "tailwind",
     "node",
     "postgres",
@@ -48,7 +51,7 @@
   },
   "brief": [
     "Most work starts as a conversation, then moves to another app to get done. OpNex lets it stay: any conversation can become a call, its canvas and whiteboard open beside it, and a task posted in the chat stays current as it moves across the board.",
-    "I led the full stack: the web app, the realtime gateway behind it, the encryption in secret rooms, and calls that run from one browser to another. Secret rooms do without search, canvases and tasks, because each of those needs a server that can read the words."
+    "I led the full stack: the web app, the Flutter app for phones, the realtime gateway behind them, the encryption in secret rooms, and calls that run from one browser to another. Secret rooms do without search, canvases and tasks, because each of those needs a server that can read the words."
   ],
   "architecture": [
     {

@@ -8,7 +8,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { PaperSheet, SheetItem } from "@/components/site/paper-sheet";
-import { stackItems } from "@/lib/stack";
+import { foundations, stackItems } from "@/lib/stack";
 import { techEntry, type TechEntry } from "@/lib/tech";
 import { cn } from "@/lib/utils";
 
@@ -186,6 +186,17 @@ export function TechBody({ entry, onPick }: { entry: TechEntry; onPick: (id: str
         </SheetItem>
       )}
     </motion.div>
+  );
+}
+
+/** A chip for what a project is built on, when that has no sheet of its own. */
+export function PlainChip({ name, className }: { name: string; className?: string }) {
+  const Icon = foundations[name];
+  return (
+    <span className={cn("inline-flex h-9 items-center gap-2 rounded-full pr-3.5 pl-2.5 text-[0.8125rem] ring-1 ring-foreground/[0.1]", className)}>
+      <Icon className="size-[1.05rem] text-muted-foreground" stroke={1.5} aria-hidden />
+      {name}
+    </span>
   );
 }
 
