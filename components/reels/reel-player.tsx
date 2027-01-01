@@ -47,6 +47,10 @@ type Props = {
   film: Film;
   /** Offered when the film ends. */
   next?: NextFilm | null;
+  /** Puts the next film on in this one's place. Without it, the offer leads to the next film's page. */
+  onNext?: () => void;
+  /** What fills the screen, when it is to stay filled from one film to the next. Otherwise the player itself. */
+  room?: HTMLElement | null;
   /** The poster is the first thing on the page. */
   priority?: boolean;
   className?: string;
@@ -56,11 +60,12 @@ type Props = {
  * A film in a paper mount. Nothing but the poster is fetched until someone presses play. The controls sit under the
  * picture, never over it, except in full screen, where they step aside when the pointer rests.
  */
-export function ReelPlayer({ film, next, priority = false, className }: Props) {
+export function ReelPlayer({ film, next, onNext, room, priority = false, className }: Props) {
   const { seconds } = film;
   const reduce = useReducedMotion() ?? false;
   /** Menus render inside the player, or they'd be out of sight in full screen. */
   const [host, setHost] = useState<HTMLElement | null>(null);
+  const screen = room ?? host;
   const video = useRef<HTMLVideoElement>(null);
   /** Holds the last frame while another version of the film takes over, so a switch never shows black. */
   const still = useRef<HTMLCanvasElement>(null);
@@ -79,7 +84,7 @@ export function ReelPlayer({ film, next, priority = false, className }: Props) {
   const [sound, setSound] = useState({ volume: 1, muted: false });
   const [rate, setRate] = useState(1);
   const [quality, setQuality] = useState<Quality>("full");
-  const [full, setFull] = useState(false);
+  const [full, setFull] = useState(() => !!room && document.fullscreenElement === room);
   const [awake, setAwake] = useState(true);
   const [help, setHelp] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -286,7 +291,7 @@ export function ReelPlayer({ film, next, priority = false, className }: Props) {
   const toggleFull = () => {
     const el = video.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
     if (document.fullscreenElement) void document.exitFullscreen();
-    else if (host?.requestFullscreen) void host.requestFullscreen().catch(() => {});
+    else if (screen?.requestFullscreen) void screen.requestFullscreen().catch(() => {});
     // iPhones only give the whole screen to the video itself, with their own controls.
     else if (phase === "ready") el?.webkitEnterFullscreen?.();
   };
@@ -300,12 +305,12 @@ export function ReelPlayer({ film, next, priority = false, className }: Props) {
 
   useEffect(() => {
     const read = () => {
-      setFull(document.fullscreenElement !== null && document.fullscreenElement === host);
+      setFull(document.fullscreenElement !== null && document.fullscreenElement === screen);
       setAwake(true);
     };
     document.addEventListener("fullscreenchange", read);
     return () => document.removeEventListener("fullscreenchange", read);
-  }, [host]);
+  }, [screen]);
 
   const rest = useRef(0);
   const wake = () => {
@@ -441,7 +446,7 @@ export function ReelPlayer({ film, next, priority = false, className }: Props) {
   const Speaker = sound.muted || sound.volume === 0 ? VolumeXIcon : sound.volume < 0.5 ? Volume1Icon : Volume2Icon;
 
   return (
-    <div className={cn("relative mx-auto w-full min-w-0", FITS, className)}>
+    <div className={cn("relative mx-auto w-full min-w-0", full ? "h-full" : FITS, className)}>
       <Glow video={video} poster={`${film.title}/poster-small.webp`} playing={playing && !full} still={reduce} />
       <section
         ref={setHost}
@@ -451,7 +456,7 @@ export function ReelPlayer({ film, next, priority = false, className }: Props) {
         onPointerEnter={warm}
         className={cn(
           "relative outline-none",
-          full ? "dark bg-[oklch(0.08_0_0)] text-foreground" : "rounded-[1.5rem] bg-card p-2 shadow-paper ring-1 ring-foreground/[0.07] md:p-3",
+          full ? "dark h-full bg-[oklch(0.08_0_0)] text-foreground" : "rounded-[1.5rem] bg-card p-2 shadow-paper ring-1 ring-foreground/[0.07] md:p-3",
           full && !showControls && "cursor-none"
         )}
       >
@@ -570,7 +575,7 @@ export function ReelPlayer({ film, next, priority = false, className }: Props) {
                   {notice}
                 </motion.p>
               )}
-              {ended && !help && <ReelEnd key="end" next={next} onReplay={() => seek(0)} />}
+              {ended && !help && <ReelEnd key="end" next={next} onNext={onNext} onReplay={() => seek(0)} />}
               {help && <ReelKeys key="help" onClose={() => setHelp(false)} />}
             </AnimatePresence>
 

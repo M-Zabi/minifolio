@@ -3,7 +3,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRightIcon, KeyboardIcon, RotateCcwIcon, Settings2Icon, XIcon } from "lucide-react";
+import { ArrowRightIcon, KeyboardIcon, PlayIcon, RotateCcwIcon, Settings2Icon, XIcon } from "lucide-react";
 import { DropdownMenu as Menu } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -166,7 +166,28 @@ export function ReelKeys({ onClose }: { onClose: () => void }) {
  * ------------------------------------------------------------------------- */
 
 /** After the last frame: again, or the next film. */
-export function ReelEnd({ next, onReplay }: { next?: NextFilm | null; onReplay: () => void }) {
+export function ReelEnd({ next, onNext, onReplay }: { next?: NextFilm | null; /** Puts the next film on here, instead of going to its page. */ onNext?: () => void; onReplay: () => void }) {
+  const card = next && (
+    <>
+      <span className="eyebrow">Watch next</span>
+      <CoverMorph id="end" slug={next.slug}>
+        <span className="relative block overflow-hidden rounded-xl ring-1 ring-foreground/15 [@container(height<20rem)]:hidden">
+          <ReelPoster from={next.title} sizes="28rem" className="aspect-video w-full transition-transform duration-700 ease-out-expo group-hover/next:scale-[1.03]" />
+          <span aria-hidden className="absolute bottom-3 left-3 grid size-10 place-items-center rounded-full bg-[oklch(0.985_0.005_78)] text-[oklch(0.2_0.012_55)] transition-colors duration-300 group-hover/next:bg-vermilion group-hover/next:text-vermilion-foreground">
+            <PlayIcon className="size-4 translate-x-px fill-current" strokeWidth={1.5} />
+          </span>
+          <span className="absolute right-3 bottom-3 rounded-full bg-[oklch(0.14_0_0/0.7)] px-2.5 py-1 text-xs numerals">{clock(next.seconds)}</span>
+        </span>
+      </CoverMorph>
+      <span className="flex items-baseline justify-between gap-4 font-serif text-title transition-colors duration-300 group-hover/next:text-vermilion">
+        {next.name}
+        <ArrowRightIcon aria-hidden className="size-5 shrink-0 self-center transition-transform duration-300 ease-out-expo group-hover/next:translate-x-1" />
+      </span>
+    </>
+  );
+  /** As wide as leaves room for the words and the button, whatever the stage. */
+  const shape = "group/next flex w-full max-w-[clamp(15rem,calc((100cqh-13rem)*16/9),28rem)] cursor-pointer flex-col gap-3 rounded-xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-8 focus-visible:ring-offset-transparent";
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -174,30 +195,41 @@ export function ReelEnd({ next, onReplay }: { next?: NextFilm | null; onReplay: 
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
       onClick={(e) => e.stopPropagation()}
-      className="dark absolute inset-0 z-10 flex cursor-default flex-col items-center justify-center gap-6 bg-[oklch(0.12_0_0/0.78)] p-6 text-foreground backdrop-blur-2xl"
+      className="dark absolute inset-0 z-10 flex cursor-default flex-col items-center justify-center gap-6 bg-[oklch(0.12_0_0/0.78)] p-6 text-foreground backdrop-blur-2xl [container-type:size]"
     >
       {next && (
-        <Link
-          href={`/works/${next.slug}`}
-          transitionTypes={WORK_TRANSITION}
-          onClick={() => {
-            arm(next.slug);
-            lift("end");
-          }}
-          className="group/next flex w-full max-w-sm flex-col gap-3 outline-none sm:max-w-md"
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.12 }}
+          className="flex w-full justify-center"
         >
-          <span className="eyebrow">Next film</span>
-          <CoverMorph id="end" slug={next.slug}>
-            <span className="relative overflow-hidden rounded-xl ring-1 ring-foreground/15 max-sm:hidden">
-              <ReelPoster from={next.title} sizes="28rem" className="aspect-video w-full transition-transform duration-700 ease-out-expo group-hover/next:scale-[1.03]" />
-              <span className="absolute right-3 bottom-3 rounded-full bg-[oklch(0.14_0_0/0.7)] px-2.5 py-1 text-xs numerals">{clock(next.seconds)}</span>
-            </span>
-          </CoverMorph>
-          <span className="flex items-baseline justify-between gap-4 font-serif text-title transition-colors group-hover/next:text-vermilion">
-            {next.name}
-            <ArrowRightIcon className="size-5 shrink-0 self-center transition-transform duration-300 ease-out-expo group-hover/next:translate-x-1" />
-          </span>
-        </Link>
+          {onNext ? (
+            <button
+              type="button"
+              aria-label={`Watch next: ${next.name}, ${clock(next.seconds)}`}
+              onClick={() => {
+                lift("end");
+                onNext();
+              }}
+              className={shape}
+            >
+              {card}
+            </button>
+          ) : (
+            <Link
+              href={`/works/${next.slug}`}
+              transitionTypes={WORK_TRANSITION}
+              onClick={() => {
+                arm(next.slug);
+                lift("end");
+              }}
+              className={shape}
+            >
+              {card}
+            </Link>
+          )}
+        </motion.div>
       )}
       <Button variant="outline" size="lg" onClick={onReplay}>
         <RotateCcwIcon data-icon="inline-start" />

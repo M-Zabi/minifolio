@@ -1048,6 +1048,9 @@ html:active-view-transition-type(work) {
   &::view-transition-new(root) {
     animation: work-arrive 620ms var(--ease-out-expo) 120ms both;
   }
+}
+/* One film giving way to another: the same travelling picture, with the page around it holding still. */
+html:active-view-transition-type(work, film) {
   &::view-transition-group(.cover) {
     animation-duration: 720ms;
     animation-timing-function: var(--ease-out-expo);
@@ -1067,9 +1070,9 @@ html:active-view-transition-type(work) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html:active-view-transition-type(work)::view-transition-group(*),
-  html:active-view-transition-type(work)::view-transition-old(*),
-  html:active-view-transition-type(work)::view-transition-new(*) {
+  html:active-view-transition-type(work, film)::view-transition-group(*),
+  html:active-view-transition-type(work, film)::view-transition-old(*),
+  html:active-view-transition-type(work, film)::view-transition-new(*) {
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
   }

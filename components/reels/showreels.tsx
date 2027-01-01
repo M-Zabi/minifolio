@@ -1,71 +1,52 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
-import { PlayIcon } from "lucide-react";
+import { addTransitionType, startTransition, useEffect, useRef, useState } from "react";
 import { ReelPlayer } from "@/components/reels/reel-player";
-import { ReelPoster } from "@/components/reels/reel-parts";
-import { clock } from "@/lib/format";
 import { arm } from "@/lib/reel-engine";
 import type { ShowreelFilm } from "@/lib/reels";
-import { cn } from "@/lib/utils";
 
-/** The showreels on one screen: choosing one below puts it on and starts it. */
+/**
+ * One showreel at a time. The next is neither loaded nor mentioned until this one has played to its end; then it is
+ * offered, and goes on in the same place, in full screen too if that is where the first was watched.
+ */
 export function Showreels({ films }: { films: ShowreelFilm[] }) {
-  const [on, setOn] = useState({ index: 0, run: 0 });
-  const stage = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const film = films[on.index];
-  if (!film) return null;
+  const [index, setIndex] = useState(0);
+  const [room, setRoom] = useState<HTMLDivElement | null>(null);
+  const moved = useRef(false);
+  const film = films[index];
 
-  const play = (index: number) => {
-    arm(films[index].slug);
-    setOn(({ run }) => ({ index, run: run + 1 }));
-    stage.current?.scrollIntoView({ block: "center", behavior: reduce ? "instant" : "smooth" });
+  // The button that was pressed is gone with the first film, so the keyboard goes on with the second.
+  useEffect(() => {
+    if (moved.current) room?.querySelector<HTMLElement>("section")?.focus({ preventScroll: true });
+  }, [index, room]);
+
+  if (!film) return null;
+  const then = (index + 1) % films.length;
+  const play = () => {
+    moved.current = true;
+    arm(films[then].slug);
+    // A transition draws over the page and leaves out what fills the screen, so there the films simply change over.
+    if (document.fullscreenElement) return setIndex(then);
+    startTransition(() => {
+      addTransitionType("film");
+      setIndex(then);
+    });
   };
 
   return (
-    <div className="flex flex-col gap-8 md:gap-10">
-      <div ref={stage}>
-        <ReelPlayer key={`${film.slug}-${on.run}`} film={film} />
+    <div className="flex flex-col gap-6">
+      <div ref={setRoom}>
+        <ReelPlayer key={film.slug} film={film} room={room} {...(films.length > 1 && { next: films[then], onNext: play })} />
       </div>
-      {films.length > 1 && (
-        <ul className="grid gap-x-10 border-t border-rule md:grid-cols-2">
-          {films.map((f, i) => {
-            const here = i === on.index;
-            return (
-              <li key={f.slug} className="relative flex max-md:border-b max-md:border-rule">
-                <button
-                  type="button"
-                  onClick={() => play(i)}
-                  aria-current={here}
-                  aria-label={`Play ${f.name}, ${clock(f.seconds)}`}
-                  className="group/film grid w-full cursor-pointer grid-cols-[7.5rem_minmax(0,1fr)] content-start gap-x-5 py-6 text-left outline-none sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-6"
-                >
-                  <span aria-hidden className={cn("absolute inset-x-0 -top-px h-px origin-left bg-vermilion transition-transform duration-700 ease-out-expo", here ? "scale-x-100" : "scale-x-0")} />
-                  <span className="relative self-start overflow-hidden rounded-xl bg-ink-surface ring-1 ring-foreground/10 group-focus-visible/film:ring-3 group-focus-visible/film:ring-ring/60">
-                    <ReelPoster from={f.title} sizes="11rem" className="aspect-video w-full transition-transform duration-700 ease-out-expo group-hover/film:scale-[1.04]" />
-                    <span aria-hidden className="absolute bottom-2 left-2 grid size-8 place-items-center rounded-full bg-[oklch(0.985_0.005_78)] text-[oklch(0.2_0.012_55)] transition-colors duration-300 group-hover/film:bg-vermilion group-hover/film:text-vermilion-foreground">
-                      <PlayIcon className="size-3.5 translate-x-px fill-current" strokeWidth={1.5} />
-                    </span>
-                  </span>
-                  <span className="flex flex-col gap-2">
-                    <span className="flex items-baseline justify-between gap-4">
-                      <span className={cn("font-serif text-[1.375rem] leading-tight transition-colors duration-300 group-hover/film:text-vermilion", here && "text-foreground")}>{f.name}</span>
-                      <span className="text-xs text-muted-foreground numerals">{clock(f.seconds)}</span>
-                    </span>
-                    <span className="text-sm leading-relaxed text-pretty text-muted-foreground max-sm:hidden">{f.about}</span>
-                  </span>
-                  <span className="col-span-full pt-4 text-sm leading-relaxed text-pretty text-muted-foreground sm:hidden">{f.about}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      <p className="-mt-2 max-w-[80ch] text-xs leading-relaxed text-pretty text-muted-foreground">
-        {film.note} {film.credit}
-      </p>
+      <div className="grid gap-x-16 gap-y-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <h3 className="font-serif text-[1.75rem] leading-tight tracking-tight">{film.name}</h3>
+        <div className="flex max-w-[70ch] flex-col gap-3">
+          <p className="leading-relaxed text-pretty text-muted-foreground">{film.about}</p>
+          <p className="text-xs leading-relaxed text-pretty text-muted-foreground">
+            {film.note} {film.credit}
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
