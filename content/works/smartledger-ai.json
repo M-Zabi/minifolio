@@ -9,6 +9,8 @@
   "accent": "#fd752d",
   "logo": "/brands/smartledger-ai.svg",
   "scene": "ledger",
+  "url": "https://www.smartledger.ai/",
+  "urlLabel": "Live demo",
   "shots": [
     {
       "src": "/works/smartledger-sign-in.webp",
@@ -16,6 +18,48 @@
       "caption": "The sign-in page, with the dashboard it opens onto. The figures are the product’s own demo data.",
       "width": 2550,
       "height": 1308
+    },
+    {
+      "src": "/works/smartledger-dashboard.webp",
+      "alt": "SmartLedger.AI’s dashboard with the SmartAuditor assistant open over it. The assistant answers a question about top spends with a total and a bar for each vendor.",
+      "caption": "SmartAuditor open over the dashboard, answering a question about spending.",
+      "width": 2200,
+      "height": 1689
+    },
+    {
+      "src": "/works/smartledger-gst.webp",
+      "alt": "The GST reconciliation screen: totals, a compliance score of 88, and a table that matches each invoice with its GST record and marks it matched, missing or mismatched.",
+      "caption": "GST reconciliation. Each invoice is matched with the government’s record, and every mismatch is marked.",
+      "width": 2200,
+      "height": 1689
+    },
+    {
+      "src": "/works/smartledger-insights.webp",
+      "alt": "The SmartInsights screen: a list of insights such as unpaid invoices and invalid GST numbers, with the details and a recommendation for the one selected.",
+      "caption": "SmartInsights. Each one opens to its figures, a recommendation and the next step.",
+      "width": 2200,
+      "height": 1689
+    },
+    {
+      "src": "/works/smartledger-uploads.webp",
+      "alt": "The Smart Uploads screen: a table of uploaded bills, statements and spreadsheets, each with its type, amount, parsing status and review status.",
+      "caption": "Smart Uploads, where every file keeps its own status.",
+      "width": 2200,
+      "height": 1689
+    },
+    {
+      "src": "/works/smartledger-steps.webp",
+      "alt": "A diagram from SmartLedger.AI’s home page. WhatsApp, Zoho Books, Tally and Google Drive feed into SmartLedger.AI, and the assistant answers a question from the result.",
+      "caption": "From the home page: books arrive from the tools a firm already uses, and the assistant answers from them.",
+      "width": 2200,
+      "height": 1238
+    },
+    {
+      "src": "/works/smartledger-calculator.webp",
+      "alt": "SmartLedger.AI’s free GST calculator, with ₹1,25,000 entered at 5% and the tax worked out beside it.",
+      "caption": "The free GST calculator. The breakdown follows every keystroke.",
+      "width": 2200,
+      "height": 1238
     }
   ],
   "start": 2025,
@@ -158,5 +202,29 @@
     "Document workflows",
     "Frontend leadership"
   ],
-  "outcome": "Bookkeeping where documents become forecasts and insights, every scan is metered fairly, and customers pay the way they prefer."
+  "outcome": "Bookkeeping where documents become forecasts and insights, every scan is metered fairly, and customers pay the way they prefer.",
+  "film": {
+    "line": "Ask your books.",
+    "poster": 8.3,
+    "moments": [
+      {
+        "at": 8.1,
+        "focus": 0.5
+      },
+      {
+        "at": 12,
+        "focus": 1
+      },
+      {
+        "at": 14.5,
+        "focus": 0.5
+      },
+      {
+        "at": 4.4,
+        "focus": 1
+      }
+    ],
+    "note": "Filmed on SmartLedger.AI’s public site on 1 January 2027. The companies and figures are the product’s own demo data.",
+    "published": "2027-01-01"
+  }
 }

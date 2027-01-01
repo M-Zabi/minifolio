@@ -1,12 +1,51 @@
 {
   "slug": "world-long-drive",
-  "order": 21,
+  "order": 20,
   "title": "World Long Drive",
   "description": "Golf leaderboard management and ticketing for the sport of long-drive golf: event pages, live leaderboards and tickets.",
   "category": "Sports · Live events",
   "field": "places",
   "kind": "web",
-  "accent": "oklch(0.44 0.12 275)",
+  "accent": "oklch(0.55 0.21 26)",
+  "logo": "/brands/world-long-drive.svg",
+  "url": "https://www.worldlongdrive.com/",
+  "shots": [
+    {
+      "src": "/works/world-long-drive-home.webp",
+      "alt": "The World Long Drive home page: a glass trophy on the grass in front of a sponsor’s board, and the line “Golf. At full throttle.”",
+      "caption": "The tour’s public site today.",
+      "width": 2560,
+      "height": 1678
+    },
+    {
+      "src": "/works/world-long-drive-rankings.webp",
+      "alt": "The men’s rankings on the World Long Drive site: portraits of the first eight players on black, each with a flag, a name and a world ranking.",
+      "caption": "The world rankings, updated every month.",
+      "width": 2200,
+      "height": 1540
+    },
+    {
+      "src": "/works/world-long-drive-events.webp",
+      "alt": "The World Long Drive events page: four ways to compete, from a local qualifier to the international tour, above cards for two events.",
+      "caption": "Events, from a first local qualifier to the championship.",
+      "width": 2200,
+      "height": 1540
+    },
+    {
+      "src": "/works/world-long-drive-membership.webp",
+      "alt": "The World Long Drive membership page: “Become a member. Go the distance.” beside a photograph of players, with two memberships and their prices below.",
+      "caption": "Membership, for players who want ranking points.",
+      "width": 2200,
+      "height": 1705
+    },
+    {
+      "src": "/works/world-long-drive-news.webp",
+      "alt": "The World Long Drive news page, with a row of articles and their pictures.",
+      "caption": "News from the tour.",
+      "width": 2200,
+      "height": 1705
+    }
+  ],
   "start": 2021,
   "company": "Progton Software",
   "role": "Frontend lead",
@@ -137,5 +176,30 @@
     "Headless CMS",
     "SEO"
   ],
-  "outcome": "Event days where the leaderboard kept up with the action and the site stayed fast for every fan who showed up."
+  "outcome": "Event days where the leaderboard kept up with the action and the site stayed fast for every fan who showed up.",
+  "film": {
+    "line": "One drive.",
+    "poster": 2.15,
+    "moments": [
+      {
+        "at": 0.9,
+        "focus": 0.4
+      },
+      {
+        "at": 4.45,
+        "focus": 0.5
+      },
+      {
+        "at": 8.5,
+        "focus": 0.5
+      },
+      {
+        "at": 12.6,
+        "focus": 0.4
+      }
+    ],
+    "note": "Filmed on the tour’s public site on 1 January 2027, where the rankings and events are from that day.",
+    "credit": "Photographs, footage and marks belong to World Long Drive.",
+    "published": "2027-01-01"
+  }
 }

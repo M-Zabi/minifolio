@@ -1,12 +1,58 @@
 {
   "slug": "pocketbits",
-  "order": 23,
+  "order": 19,
   "title": "PocketBits",
   "description": "Crypto trading and portfolio management, with live prices over WebSockets and Pusher across many concurrent connections.",
   "category": "Fintech · Crypto trading",
   "field": "money",
   "kind": "web",
-  "accent": "oklch(0.74 0.15 80)",
+  "accent": "oklch(0.72 0.12 172)",
+  "logo": "/brands/pocketbits.svg",
+  "url": "https://pocketbits.in/",
+  "shots": [
+    {
+      "src": "/works/pocketbits-terminal.webp",
+      "alt": "The PocketBits terminal on a desktop. A list of coins with live prices and the day’s change fills the left third; a candlestick chart of Solana fills the rest, with its high, low and volume above it.",
+      "caption": "The terminal today, with the market list beside the chart. Prices are live, and anyone can read them without signing in.",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "src": "/works/pocketbits-workspace.webp",
+      "alt": "The same terminal with every panel open: markets, chart, trade, wallet and open orders, the last three asking the visitor to log in.",
+      "caption": "Every panel open. Trading, wallet and orders wait for a sign-in.",
+      "width": 2200,
+      "height": 1238
+    },
+    {
+      "src": "/works/pocketbits-daily.webp",
+      "alt": "Bitcoin’s daily candles in the PocketBits chart, with a crosshair resting on one of them.",
+      "caption": "Bitcoin by the day, with the crosshair on one candle.",
+      "width": 2200,
+      "height": 1238
+    },
+    {
+      "src": "/works/pocketbits-phone-markets.webp",
+      "alt": "PocketBits on a phone: a search field above a list of coins, with prices and the day’s change.",
+      "caption": "The market list on a phone.",
+      "width": 1170,
+      "height": 2079
+    },
+    {
+      "src": "/works/pocketbits-phone-hour.webp",
+      "alt": "PocketBits on a phone: Bitcoin’s hourly chart with a crosshair, above the tabs for markets, chart, trade and wallet.",
+      "caption": "The hourly chart, read with a thumb.",
+      "width": 1170,
+      "height": 2079
+    },
+    {
+      "src": "/works/pocketbits-phone-day.webp",
+      "alt": "PocketBits on a phone: Bitcoin’s daily chart.",
+      "caption": "The same coin by the day.",
+      "width": 1170,
+      "height": 2079
+    }
+  ],
   "start": 2020,
   "company": "CognitiveClouds",
   "role": "Frontend developer",
@@ -130,5 +176,29 @@
     "React performance",
     "Trading UX"
   ],
-  "outcome": "Live prices that stayed fast and honest under load, and a portfolio people could trust at a glance."
+  "outcome": "Live prices that stayed fast and honest under load, and a portfolio people could trust at a glance.",
+  "film": {
+    "line": "Every market, live.",
+    "poster": 7,
+    "moments": [
+      {
+        "at": 6.62,
+        "focus": 0.4
+      },
+      {
+        "at": 8.62,
+        "focus": 0.5
+      },
+      {
+        "at": 10.45,
+        "focus": 0.7
+      },
+      {
+        "at": 2.5,
+        "focus": 0.4
+      }
+    ],
+    "note": "Filmed on the public terminal on 1 January 2027, without signing in. Prices are from that day, and none of this is financial advice.",
+    "published": "2027-01-01"
+  }
 }
