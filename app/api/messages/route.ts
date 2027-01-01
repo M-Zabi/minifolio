@@ -13,7 +13,8 @@ type Bindings = {
   MESSAGE_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
 };
 
-const MAX_BODY = 40_000;
+/** In bytes. */
+const MAX_BODY = 64_000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ID = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}_[a-z0-9-]{1,32}_[0-9a-f]{8}$/;
 
@@ -34,6 +35,37 @@ function fromThisSite(request: Request) {
     return from === new URL(request.url).host || from === request.headers.get("host");
   } catch {
     return false;
+  }
+}
+
+/**
+ * Who a request counts against. On IPv6 every home and every server has a whole /64 of addresses to itself, so those
+ * count as one visitor; counting single addresses would limit nobody.
+ */
+function visitorOf(request: Request) {
+  const ip = request.headers.get("cf-connecting-ip") ?? "local";
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [front, back] = ip.toLowerCase().split("::").map((part) => (part ? part.split(":") : []));
+  const groups = back ? [...front, ...Array<string>(Math.max(0, 8 - front.length - back.length)).fill("0"), ...back] : front;
+  return `${groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
+/** The body as text, or null once it passes the limit: the rest is never read, whatever size was declared. */
+async function readBody(request: Request) {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const decoder = new TextDecoder();
+  let size = 0;
+  let read = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return read + decoder.decode();
+    size += value.byteLength;
+    if (size > MAX_BODY) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    read += decoder.decode(value, { stream: true });
   }
 }
 
@@ -96,40 +128,42 @@ function toEntry(body: Record<string, unknown>, now: Date): { id: string; key: s
   return null;
 }
 
+/** The object in a JSON body, or null. */
+function parse(raw: string) {
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function POST(request: Request) {
   if (!fromThisSite(request)) return fail(403, "Send messages from zabicode.com.");
   if (!request.headers.get("content-type")?.startsWith("application/json")) return fail(415, "Send JSON.");
   // Refuse an oversized body before reading it, when its size is declared.
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return fail(413, "Too long.");
-  const raw = await request.text();
-  if (raw.length > MAX_BODY) return fail(413, "Too long.");
-
-  let body: Record<string, unknown>;
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return fail(400, "Invalid message.");
-    body = parsed as Record<string, unknown>;
-  } catch {
-    return fail(400, "Invalid JSON.");
-  }
-
-  const item = toEntry(body, new Date());
-  if (!item) return fail(422, "Invalid message.");
-  // A filled-in honeypot is a bot: it gets a normal-looking answer and nothing is stored.
-  if (body.website) return Response.json({ id: item.id }, { status: 201, headers: NO_STORE });
 
   try {
     const { env } = await getCloudflareContext({ async: true });
     const { MESSAGES, MESSAGE_LIMITER } = env as unknown as Bindings;
     if (!MESSAGES) throw new Error("The MESSAGES binding is missing from wrangler.jsonc.");
 
-    const visitor = request.headers.get("cf-connecting-ip") ?? "local";
-    if (MESSAGE_LIMITER && !(await MESSAGE_LIMITER.limit({ key: visitor })).success) return fail(429, "Too many messages. Try again in a minute.");
+    // Counted before anything is read, so a flood costs next to nothing.
+    if (MESSAGE_LIMITER && !(await MESSAGE_LIMITER.limit({ key: visitorOf(request) })).success) return fail(429, "Too many messages. Try again in a minute.");
 
-    await MESSAGES.put(item.key, JSON.stringify(item.entry, null, 2));
+    const raw = await readBody(request);
+    if (raw === null) return fail(413, "Too long.");
+    const body = parse(raw);
+    if (!body) return fail(400, "Invalid JSON.");
+    const item = toEntry(body, new Date());
+    if (!item) return fail(422, "Invalid message.");
+
+    // A filled-in honeypot is a bot: it gets a normal-looking answer and nothing is stored.
+    if (!body.website) await MESSAGES.put(item.key, JSON.stringify(item.entry, null, 2));
+    return Response.json({ id: item.id }, { status: 201, headers: NO_STORE });
   } catch (error) {
     console.error("Could not store a message:", error);
     return fail(503, "The inbox is unavailable.");
   }
-  return Response.json({ id: item.id }, { status: 201, headers: NO_STORE });
 }
