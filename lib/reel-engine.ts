@@ -63,6 +63,19 @@ export function warm() {
   if (!isSafari()) void library().catch(() => {});
 }
 
+/**
+ * How long to wait for a file before asking again. A piece nobody nearby has asked for yet is fetched from far away, and
+ * now and then that stalls. A second request often gets through while the first is stuck, so it isn't waited out.
+ */
+const PATIENCE = {
+  default: {
+    maxTimeToFirstByteMs: 4500,
+    maxLoadTimeMs: 90_000,
+    timeoutRetry: { maxNumRetry: 14, retryDelayMs: 0, maxRetryDelayMs: 0 },
+    errorRetry: { maxNumRetry: 10, retryDelayMs: 400, maxRetryDelayMs: 4000 },
+  },
+};
+
 /** Points the video at a version of the film. Resolves to a function that lets go of it again. */
 export async function attach(video: HTMLVideoElement, film: Film, source: Source, { at, onFail }: { at: number; onFail: () => void }): Promise<() => void> {
   const url = `${film.base}/${source.picture}.m3u8`;
@@ -87,9 +100,13 @@ export async function attach(video: HTMLVideoElement, film: Film, source: Source
     startPosition: at,
     // The pieces are MP4 already, so there is nothing for a worker to repackage.
     enableWorker: false,
-    maxBufferLength: 24,
+    // Far enough ahead that a stalled piece has time to come through before it is needed.
+    maxBufferLength: 40,
     maxMaxBufferLength: 60,
     backBufferLength: 60,
+    manifestLoadPolicy: PATIENCE,
+    playlistLoadPolicy: PATIENCE,
+    fragLoadPolicy: PATIENCE,
   });
   let retries = 0;
   hls.on(Hls.Events.ERROR, (_event, error) => {
