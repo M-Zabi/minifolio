@@ -128,18 +128,18 @@
     "reel": "reel-f2c476"
   },
   "montage": {
-    "dir": "montage-e12fab4e",
+    "dir": "montage-0f50c2a7",
     "seconds": 120,
     "poster": 110.4,
     "frames": 120,
     "tall": true,
-    "wave": "0001111007frf4bjg7ad5c9lc88df8c469e66f4a985357aizgc8iq8gcvmkqjuancss8c7v8lfdo9gaidiejzea9id7ac6cakc8ebc88599s7iddn9e9mdkgmob6bjc6bc7cchc9gbc8839cd5aa6a685458dnq97emd7hjkimfjekfhzihahkarkrdgieoenhpzdbkngcglgjmglekddzecbfq7j8niccbkalgpn621110",
+    "wave": "0001111007frf4bjg7ad5c9lc88df8c469e66f4a985357aizgc8iq8gcwmkqjuandss8c7v8lfdo9gaidiejzea9id7ac6cakc8ebc8859at7iddn9e9mdkgmob6bjc6bc7cchc9gbc8839cd5aa6a685458dnq97emd7hjkimfjekfhzihahkarkrdgieoenhpzdbkngcglgjmglelddzecbfq7j8niccbkamgpn621110",
     "rate": {
-      "wide-av1": 1784486,
-      "wide-hevc": 2168598,
-      "wide-h264": 1166821,
-      "tall-av1": 1066531,
-      "tall-hevc": 1403756
+      "wide-av1": 1809951,
+      "wide-hevc": 2203525,
+      "wide-h264": 1176052,
+      "tall-av1": 1073177,
+      "tall-hevc": 1423110
     }
   },
   "montage-six": {
