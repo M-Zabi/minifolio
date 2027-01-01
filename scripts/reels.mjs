@@ -2,7 +2,7 @@
  * Turns finished films into streams the site can play from plain static files.
  *
  *   node scripts/reels.mjs <folder with the masters> [slug …]      # all, or only the ones named
- *   node scripts/reels.mjs <folder> montage --cut doors --poster 6 # another cut than usual, and its poster's second
+ *   node scripts/reels.mjs <folder> montage-six --poster 58       # a showreel, and its poster's second
  *
  * A product's poster and the moments of its quick reel are chosen in content/works/<slug>.json, under "film".
  * Finished streams are kept, so running it again only redraws the stills, the quick reel and the manifest.
@@ -43,10 +43,10 @@ const PIECE = 4, GROUP = 2;
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };
 const posterAt = flag("--poster");
-const asked = flag("--cut");
-/** Each product's film is its tour. The showreel is the drive down the street. */
-const usual = (slug) => (slug === "montage" ? "street" : "tour");
-const cuts = asked ? [asked] : ["tour", "street"];
+/** The films of many products together, by the name of their master. */
+const SHOWREELS = { "montage-street": "montage", "montage-six": "montage-six" };
+/** What a master is called after its product: the long film of the first fifteen, the half-minute one of those since. */
+const CUTS = ["tour", "film"];
 const [source, ...only] = args;
 if (!source) { console.error("Which folder are the films in?  node scripts/reels.mjs <folder> [slug …]"); process.exit(1); }
 
@@ -111,9 +111,10 @@ function wave(file) {
 }
 
 /** Four moments of the caption-free film, cropped to 3:2 where each one looks, straight from one to the next. */
-function quickReel(home, slug, moments) {
-  const name = fs.readdirSync(source).find((f) => f.startsWith(`${slug}-pure-16x9-`) && f.endsWith(".mp4"));
-  if (!name || !moments?.length) return undefined;
+/** From the cut without captions where there is one, else from the film itself. */
+function quickReel(home, slug, wide, moments) {
+  const name = fs.readdirSync(source).find((f) => f.startsWith(`${slug}-pure-16x9-`) && f.endsWith(".mp4")) ?? path.basename(wide);
+  if (!moments?.length) return undefined;
   const from = path.join(source, name);
   const mark = createHash("sha256").update(JSON.stringify([RECIPE, name, fs.statSync(from).size, moments, REELS])).digest("hex").slice(0, 6);
   const dir = `reel-${mark}`, at = path.join(home, dir), half = path.join(home, `.${dir}`);
@@ -137,12 +138,17 @@ function quickReel(home, slug, moments) {
 }
 
 const readManifest = () => (fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : {});
-const masters = cuts.flatMap((cut) => fs.readdirSync(source).map((f) => f.match(new RegExp(`^(.+)-${cut}-16x9-.*\\.mp4$`))).filter(Boolean).map((m) => ({ slug: m[1], cut, wide: path.join(source, m[0]) })));
-const jobs = masters.filter((m) => (asked || m.cut === usual(m.slug)) && (!only.length || only.includes(m.slug)));
-if (!jobs.length) { console.error(`No “…-${cuts.join(" or ")}-16x9-….mp4” in ${source}.`); process.exit(1); }
+const masters = fs.readdirSync(source).flatMap((file) => {
+  const name = file.match(/^(.+)-16x9-.*\.mp4$/)?.[1];
+  const cut = CUTS.find((c) => name?.endsWith(`-${c}`));
+  const slug = SHOWREELS[name] ?? (cut && !name.startsWith("montage-") ? name.slice(0, -cut.length - 1) : undefined);
+  return slug ? [{ slug, name, wide: path.join(source, file) }] : [];
+});
+const jobs = masters.filter((m) => !only.length || only.includes(m.slug));
+if (!jobs.length) { console.error(`No film of ${only.join(", ") || "anything"} in ${source}.`); process.exit(1); }
 
-for (const { slug, cut, wide } of jobs) {
-  const tallName = fs.readdirSync(source).find((f) => f.startsWith(`${slug}-${cut}-9x16-`) && f.endsWith(".mp4"));
+for (const { slug, name: master, wide } of jobs) {
+  const tallName = fs.readdirSync(source).find((f) => f.startsWith(`${master}-9x16-`) && f.endsWith(".mp4"));
   const files = { wide, tall: tallName && path.join(source, tallName) };
   const seconds = +probe(wide, ["-select_streams", "v", "-show_entries", "stream=duration"]);
   const mark = createHash("sha256").update([RECIPE, ...Object.values(files).filter(Boolean).map((f) => { const s = fs.statSync(f); return `${path.basename(f)}:${s.size}`; })].join("|")).digest("hex").slice(0, 8);
@@ -201,14 +207,14 @@ for (const { slug, cut, wide } of jobs) {
   if (!fs.existsSync(path.join(home, "frames.webp"))) ffmpeg(["-i", wide, "-frames:v", "1", "-vf", `fps=1,scale=256:144:flags=lanczos,tile=10x${Math.ceil(frames / 10)}`, ...webp(70), path.join(home, "frames.webp")]);
   // Title cards of an earlier choice, and what earlier versions of this script made: nothing shows them any more.
   for (const f of fs.readdirSync(home)) if ((/^\.?title-/.test(f) && f !== title) || /^(preview\.mp4|poster.*\.webp)$/.test(f)) fs.rmSync(path.join(home, f), { recursive: true, force: true });
-  const reel = quickReel(home, slug, film?.moments);
+  const reel = quickReel(home, slug, wide, film?.moments);
 
   // Read again just before writing, so two runs side by side keep each other's films.
   const manifest = readManifest();
   manifest[slug] = { dir, seconds: +seconds.toFixed(3), poster: still, frames, tall: Boolean(files.tall), wave: wave(wide), rate: Object.fromEntries(Object.keys(PICTURES).filter((n) => sizes[n]).map((n) => [n, rates(path.join(home, n), seconds).mean + heard.mean])), ...(reel && { reel }) };
   fs.writeFileSync(MANIFEST, JSON.stringify(Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b))), null, 2) + "\n");
   // Earlier cuts of the same film are no longer pointed at.
-  for (const d of fs.readdirSync(OUT)) if (d.startsWith(`${slug}-`) && d !== dir && /-[0-9a-f]{8}$/.test(d)) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
+  for (const d of fs.readdirSync(OUT)) if (d !== dir && d.slice(0, -9) === slug && /-[0-9a-f]{8}$/.test(d)) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
 
   const total = Object.values(sizes).reduce((a, b) => a + b, 0), was = Object.values(files).filter(Boolean).reduce((n, f) => n + fs.statSync(f).size, 0);
   console.log(`${dir}  ${seconds.toFixed(1)} s, ${(was / 1e6).toFixed(0)} MB → ${(total / 1e6).toFixed(1)} MB  (${Object.entries(sizes).map(([k, v]) => `${k} ${(v / 1e6).toFixed(1)}`).join(", ")})  in ${Math.round((Date.now() - began) / 1000)} s`);
