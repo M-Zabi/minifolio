@@ -8,6 +8,7 @@
   "kind": "web",
   "accent": "oklch(0.72 0.15 90)",
   "onAccent": "oklch(0.2 0.02 90)",
+  "logo": "/brands/muel.svg",
   "start": 2026,
   "company": "Independent",
   "role": "Design & engineering",
