@@ -43,7 +43,7 @@ Prefer many small, specific tools to a few powerful ones. "Schedule a follow-up 
 
 ## Least privilege, per task
 
-An agent should never hold more authority than the person it acts for, and usually much less. In MinuteCRM the assistant that drafts follow-ups can read a rep's own leads and create drafts. It cannot send anything, and it cannot see another team's pipeline, because the credentials it runs with simply do not allow it.
+An agent should never hold more authority than the person it acts for, and usually much less. Take an assistant in a CRM that drafts follow-ups. It needs to read one rep's own leads and create drafts. It should not be able to send anything or see another team's pipeline, and the way to be sure is to run it with credentials that simply do not allow it.
 
 The practical rules:
 

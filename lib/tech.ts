@@ -36,8 +36,8 @@ export const techNotes: Record<string, TechNote> = {
   php: {
     role: "The first production language",
     story:
-      "PHP shipped my first real client work: server-rendered apps where I set up the server, designed the schema and wrote every page. It taught me to deliver whole products, and it still powers the CRM work through Laravel.",
-    wins: ["Early client ordering sites and storefronts", "The backend of MinuteCRM through Laravel"],
+      "PHP shipped my first real client work: server-rendered apps where I set up the server, designed the schema and wrote every page. It taught me to deliver whole products, and it still earns its keep through Laravel.",
+    wins: ["Early client ordering sites and storefronts", "Business back ends through Laravel"],
   },
   python: {
     role: "Automation, data and AI glue",
@@ -91,7 +91,7 @@ export const techNotes: Record<string, TechNote> = {
   vue: {
     role: "The CRM front end",
     story:
-      "Vue paired naturally with Laravel on the CRM work: approachable, fast to build forms and tables with, and easy for a small team to maintain.",
+      "Vue paired naturally with Laravel on business software: approachable, fast to build forms and tables with, and easy for a small team to maintain.",
     wins: ["CRM and admin interfaces", "Data-heavy forms and tables built quickly"],
   },
   tailwind: {
@@ -110,8 +110,8 @@ export const techNotes: Record<string, TechNote> = {
   laravel: {
     role: "Business platforms, quickly and properly",
     story:
-      "Laravel is the fastest route I know from a business requirement to a well-structured, secure backend: auth, queues, migrations and an ORM, all with good defaults. MinuteCRM’s API and data model are built on it.",
-    wins: ["MinuteCRM’s multi-tenant API", "Business data with sensible defaults"],
+      "Laravel is the fastest route I know from a business requirement to a well-structured, secure backend: auth, queues, migrations and an ORM, all with good defaults. What is left to decide is the part that matters: the data model.",
+    wins: ["Multi-tenant APIs for business software", "Business data with sensible defaults"],
   },
   postgres: {
     role: "Where the truth is kept",

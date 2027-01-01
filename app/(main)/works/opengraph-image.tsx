@@ -12,7 +12,7 @@ export default async function Image() {
     title: "Shipped products, engineered end to end.",
     subtitle: "Architecture, trade-offs and safeguards across AI, fintech, team tools, mobile, commerce and cloud infrastructure, many with a film.",
     badge: `${yearsOfExperience()}+ Years Shipping`,
-    tags: ["SmartLedger.AI", "Parseus", "OpNex", "KubeGuardian", "Zigurat", "MinuteCRM"],
+    tags: ["SmartLedger.AI", "Parseus", "OpNex", "KubeGuardian", "Zigurat", "Nandeska"],
     stats: [
       { label: "Stack", value: "Rust to React" },
       { label: "Platforms", value: "iOS · Android · Web · Cloud" },

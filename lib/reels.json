@@ -269,22 +269,6 @@
     },
     "reel": "reel-7974aa"
   },
-  "progzon": {
-    "dir": "progzon-bb02eecd",
-    "seconds": 47.55,
-    "poster": 8,
-    "frames": 47,
-    "tall": true,
-    "wave": "0008mh01603225gmh47bf763bdba36h945liukikezaoelrgm8sqbv4rscz9qqcqbkmhpammnoemisjmkgz9qcovbo7tteu5ptevbuqct8jnfqdijpogmithrfiz6q7oqcu4sqbt8ptfwbprcr7kmfqelirphmdzjlijq927fpa288g715dim379b475jpgqdlgslhlftiqflz9q4rrcp6rwes8g9bbml653b1c46a3c4910",
-    "rate": {
-      "wide-av1": 1173929,
-      "wide-hevc": 1741977,
-      "wide-h264": 913591,
-      "tall-av1": 754552,
-      "tall-hevc": 1142646
-    },
-    "reel": "reel-ccba02"
-  },
   "rasa": {
     "dir": "rasa-c2e465b7",
     "seconds": 30,

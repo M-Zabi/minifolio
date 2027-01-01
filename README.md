@@ -32,7 +32,7 @@
 Most engineers specialize in a slice and throw tickets over a wall. **I own products end to end** — from the first messy requirement and database schema, through mobile and web clients, down to the Terraform modules, AWS ECS Fargate clusters, Playwright pipelines, and production LLM features that users actually depend on.
 
 - 🧠 **Engineer at heart:** Trained in **Electronics & Communication Engineering (BE)** — physics taught me that a perspective only counts once it makes the system measurable.
-- 🚀 **Full-workflow ownership:** **8+ years** shipping production software across fintech, AI accounting, field-sales CRM, qualitative research, commerce, and sport.
+- 🚀 **Full-workflow ownership:** **8+ years** shipping production software across fintech, AI accounting, CRM, qualitative research, commerce, and sport.
 - 🤖 **Pragmatically AI-native:** I pair with models and agents daily to explore faster and write deeper tests — while keeping architecture, security boundaries, and the final read strictly human.
 - 🤝 **High-trust collaborator:** Clear technical writer and calm on production pagers, working from Bengaluru (IST).
 
@@ -42,7 +42,7 @@ Most engineers specialize in a slice and throw tickets over a wall. **I own prod
 | :--- | :--- | :--- |
 | 🧾 **SmartLedger.AI** | The AI assistant on the Vercel AI SDK and FastAPI, token-metered scanning, and payments on Razorpay, Braintree and Stripe | AI bookkeeping |
 | ⚖️ **Parseus** | Litigation automation: legal documents become facts, each with its page and quote, ready for a person to check | Legal tech · AI |
-| 📱 **MinuteCRM** | Web and mobile CRM for field sales, with AI that drafts visit notes | Field-sales CRM |
+| ⌨️ **Nandeska** | A keyboard-first CRM that keeps the date of the last real contact beside every name, and lists who is going quiet | CRM |
 | 💬 **OpNex** | Messages, calls, live canvases and tasks in one place, with secret rooms the server can’t read | Team workspace |
 | 🧵 **Fabric** | A mobile-first video ethnography app, the diary-study sibling to Mindswarms | Research |
 | 🎥 **Mindswarms** | Video surveys with in-depth product analysis, on the web and in React Native | Research |
@@ -130,7 +130,7 @@ Every tool below earned its spot in production — not on a weekend tutorial.
 | Product | Role | Stack | What Made It Hard *(and How It Shipped)* |
 | :--- | :--- | :--- | :--- |
 | **[SmartLedger.AI](https://zabicode.com/works/smartledger-ai)** | Frontend Lead | `React` · `Vite` · `Vercel AI SDK` · `FastAPI` | AI-powered bookkeeping: document scanning and parsing, GST reconciliation, forecasts and insights, metered by tokens. |
-| **[MinuteCRM](https://zabicode.com/works/minutecrm)** | Full-Stack Lead | `Next.js` · `React Native` · `Laravel` · `PostgreSQL` | Multi-tenant field-sales CRM across web & mobile with LLM visit-note drafting & support triage. |
+| **[Nandeska](https://zabicode.com/works/nandeska)** | Design & Engineering | `Next.js` · `React` · `tRPC` · `PostgreSQL` | Keyboard-first CRM with campaigns over email, WhatsApp and Instagram: a durable job queue, signed webhooks, and each channel held to its own consent rules. |
 | **[Mindswarms](https://zabicode.com/works/mindswarms)** | Web & React Native, later Frontend Lead | `React` · `React Native` · `AWS` | Video-survey platform with in-depth product analysis: the web app and the mobile app, with uploads that never drop an answer. |
 | **[PocketBits](https://zabicode.com/works/pocketbits)** | Frontend Developer | `React` · `WebSockets` · `Pusher` | Crypto trading and portfolio management with live prices across many concurrent connections. |
 

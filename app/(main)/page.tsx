@@ -21,7 +21,7 @@ import { stackItems } from "@/lib/stack";
 import { getWorks, toCard } from "@/lib/works";
 
 /** The works on the landing card, in order. */
-const SELECTED = ["parseus", "smartledger-ai", "opnex", "kubeguardian", "andelf", "zigurat", "minutecrm", "jamkhandi", "rasa", "arcline", "ooru", "personfinan"];
+const SELECTED = ["parseus", "smartledger-ai", "opnex", "kubeguardian", "andelf", "zigurat", "nandeska", "jamkhandi", "rasa", "arcline", "ooru", "personfinan"];
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} (${site.fullName}) · Full-Stack Engineer & Frontend Lead, ${site.location.city}` },

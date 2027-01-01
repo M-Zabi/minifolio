@@ -58,11 +58,13 @@ const nextConfig: NextConfig = {
     qualities: [75, 85],
     minimumCacheTTL: 2678400,
   },
-  // Case studies became the project pages under /works.
+  // Case studies became the project pages under /works, and a few projects have left it.
   async redirects() {
     return [
       { source: "/case-studies", destination: "/works", permanent: true },
       { source: "/case-studies/:slug", destination: "/works", permanent: true },
+      { source: "/works/minutecrm", destination: "/works/nandeska", permanent: true },
+      { source: "/works/:slug(progzon|raya|naaksh)", destination: "/works", permanent: true },
     ];
   },
   async headers() {
