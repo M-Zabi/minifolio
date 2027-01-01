@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRightIcon, EyeIcon, PlayIcon } from "lucide-react";
-import { EASE_OUT_EXPO, Reveal } from "@/components/motion/reveal";
+import { EASE_OUT_EXPO } from "@/components/motion/reveal";
+import { ShowMore, useArrivals, useMore } from "@/components/works/ledger";
 import { ProjectSheet } from "@/components/works/project-sheet";
 import { WorkVisual } from "@/components/works/work-cover";
 import { WorkName } from "@/components/works/work-logo";
@@ -14,6 +15,8 @@ import { useIsDesktop, useMounted } from "@/hooks/use-client";
 import { clock } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { WorkCard, WorkField } from "@/types/content";
+
+type Filter = WorkField | "all" | "film";
 
 /** Cursor-following preview, portalled so page transforms never offset it. */
 function HoverPreview({ work, x, y }: { work: WorkCard | null; x: ReturnType<typeof useSpring>; y: ReturnType<typeof useSpring> }) {
@@ -61,7 +64,7 @@ function HoverPreview({ work, x, y }: { work: WorkCard | null; x: ReturnType<typ
 }
 
 /** The fields, as a row of filters. The marker slides to the one chosen. */
-function Filters({ options, value, onChange }: { options: { id: WorkField | "all" | "film"; label: string }[]; value: string; onChange: (id: WorkField | "all" | "film") => void }) {
+function Filters({ options, value, onChange }: { options: { id: Filter; label: string }[]; value: Filter; onChange: (id: Filter) => void }) {
   return (
     <div role="group" aria-label="Filter the projects" className="-mx-5 flex gap-1 overflow-x-auto px-5 py-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
       {options.map((o) => {
@@ -87,15 +90,112 @@ function Filters({ options, value, onChange }: { options: { id: WorkField | "all
   );
 }
 
+/** A project in the list. It renders once: the pointer moving over the list, or the list growing, leaves it alone. */
+const Row = memo(function Row({ work, wide, settled, onPoint, onLook, onLeave }: {
+  work: WorkCard;
+  wide: boolean;
+  /** Seen before, so it is simply there. */
+  settled: boolean;
+  onPoint: (work: WorkCard) => void;
+  onLook: (work: WorkCard) => void;
+  onLeave: () => void;
+}) {
+  return (
+    <li
+      data-in={settled ? "settled" : undefined}
+      onPointerEnter={() => onPoint(work)}
+      className="ledger-row group/row grid gap-4 py-8 sm:grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_14rem_6.5rem] md:gap-6 md:py-9"
+    >
+      <span aria-hidden className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-vermilion transition-transform duration-700 ease-out-expo group-hover/row:scale-x-100 max-md:hidden" />
+      <div className="flex min-w-0 flex-col gap-2">
+        {!wide && (
+          <CoverMorph id={`row-${work.slug}`} slug={work.slug}>
+            <span className="ledger-line mb-3 block overflow-hidden rounded-xl">
+              <WorkVisual work={work} still={!work.reel} light sizes="90vw" className="aspect-[16/10]" />
+            </span>
+          </CoverMorph>
+        )}
+        <span className="ledger-line flex items-center gap-2.5 text-xs text-muted-foreground">
+          {work.category}
+          {work.reel && (
+            <span className="inline-flex items-center gap-1 text-foreground/80 numerals">
+              <PlayIcon className="size-2.5 fill-vermilion text-vermilion" aria-hidden />
+              <span className="sr-only">Film, </span>
+              {clock(work.reel.film)}
+            </span>
+          )}
+          <span className="ml-auto numerals sm:hidden">{work.year}</span>
+        </span>
+        <h3 className="font-serif text-[clamp(2rem,1.3rem+2.6vw,3.5rem)] leading-[1.02] tracking-[-0.025em]">
+          {/* The link covers the whole row, so what moves is inside it: a moving parent would take the cover along. */}
+          <Link
+            href={`/works/${work.slug}`}
+            transitionTypes={WORK_TRANSITION}
+            onClick={() => {
+              onLeave();
+              lift(wide ? "glimpse" : `row-${work.slug}`);
+            }}
+            className="outline-none after:absolute after:inset-0 after:rounded-lg after:content-[''] focus-visible:outline-none focus-visible:after:ring-3 focus-visible:after:ring-ring/60"
+          >
+            <span className="-my-[0.18em] block overflow-y-clip py-[0.18em]">
+              <span className="ledger-title flex items-baseline gap-3 transition-[translate] duration-500 ease-out-expo group-hover/row:translate-x-2">
+                <WorkName work={work} />
+                <ArrowUpRightIcon aria-hidden className="size-6 shrink-0 -translate-x-2 text-vermilion opacity-0 transition-[translate,opacity] duration-500 ease-out-expo group-hover/row:translate-x-0 group-hover/row:opacity-100" />
+              </span>
+            </span>
+          </Link>
+        </h3>
+        <p className="ledger-line max-w-[56ch] text-muted-foreground [--n:1]">{work.description}</p>
+        <span className="ledger-line flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground [--n:2] md:hidden">
+          <span>{work.role}</span>
+          <span>{work.tags.join(" · ")}</span>
+        </span>
+      </div>
+      <div className="ledger-line hidden flex-col items-end gap-1 pt-3 text-right text-sm [--n:2] md:flex">
+        <span>{work.role}</span>
+        <span className="text-muted-foreground">{work.tags.join(" · ")}</span>
+      </div>
+      <div className="ledger-line flex flex-col items-end gap-3 pt-3 text-right [--n:3] max-sm:hidden">
+        <span className="text-sm text-muted-foreground numerals">{work.year}</span>
+        <button
+          type="button"
+          onClick={() => onLook(work)}
+          aria-label={`Quick look at ${work.title}`}
+          className="relative z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-xs whitespace-nowrap text-muted-foreground ring-1 ring-border transition-all duration-300 outline-none hover:bg-foreground hover:text-background hover:ring-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:opacity-0 md:group-hover/row:opacity-100 md:focus-visible:opacity-100"
+        >
+          <EyeIcon className="size-3.5" aria-hidden />
+          Quick look
+        </button>
+      </div>
+    </li>
+  );
+});
+
+/** Where the list was left for a project's page, so the way back finds it in place, with nothing arriving twice. */
+const left: { filter: Filter; now: boolean } = { filter: "all", now: false };
+
 export function WorksIndex({ works, fields }: { works: WorkCard[]; fields: { id: WorkField; label: string }[] }) {
-  const [filter, setFilter] = useState<WorkField | "all" | "film">("all");
+  const { shown, more, reset } = useMore("works");
+  const [filter, setFilter] = useState<Filter>(() => left.filter);
+  const [settled, setSettled] = useState(() => (left.now ? shown : 0));
   const [active, setActive] = useState<WorkCard | null>(null);
   const [quick, setQuick] = useState<number | null>(null);
   const wide = useIsDesktop("(min-width: 48rem)");
+  const list = useRef<HTMLOListElement>(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const x = useSpring(mx, { stiffness: 260, damping: 28, mass: 0.6 });
   const y = useSpring(my, { stiffness: 260, damping: 28, mass: 0.6 });
+
+  useArrivals(list, `${filter} ${shown}`);
+  useEffect(() => {
+    left.now = false;
+  }, []);
+
+  const look = useCallback((work: WorkCard) => setQuick(works.indexOf(work)), [works]);
+  const leave = useCallback(() => {
+    left.now = true;
+  }, []);
 
   if (!works.length) {
     return (
@@ -106,95 +206,41 @@ export function WorksIndex({ works, fields }: { works: WorkCard[]; fields: { id:
     );
   }
 
-  const shown = works.filter((w) => (filter === "all" ? true : filter === "film" ? w.reel : w.field === filter));
+  const chosen = works.filter((w) => (filter === "all" ? true : filter === "film" ? w.reel : w.field === filter));
   const options = [
     { id: "all" as const, label: "Everything" },
     ...(works.some((w) => w.reel) ? [{ id: "film" as const, label: "On film" }] : []),
     ...fields.filter((f) => works.some((w) => w.field === f.id)),
   ];
+  const choose = (to: Filter) => {
+    if (to === filter) return;
+    left.filter = to;
+    setFilter(to);
+    setSettled(0);
+    setActive(null);
+    reset();
+  };
 
   return (
     <>
-      <Filters options={options} value={filter} onChange={setFilter} />
-      <Reveal
-        y={12}
-        onPointerMove={(e) => {
-          mx.set(e.clientX);
-          my.set(e.clientY);
-        }}
-        onPointerLeave={() => setActive(null)}
-      >
-        <ol className="border-b border-rule">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {shown.map((work) => (
-              <motion.li
-                key={work.slug}
-                layout="position"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, transition: { duration: 0.18 } }}
-                transition={{ duration: 0.6, ease: EASE_OUT_EXPO, layout: { duration: 0.6, ease: EASE_OUT_EXPO } }}
-                onPointerEnter={() => setActive(work)}
-                className="group/row relative grid gap-4 border-t sm:grid-cols-[minmax(0,1fr)_auto] border-rule py-8 md:grid-cols-[minmax(0,1fr)_14rem_6.5rem] md:gap-6 md:py-9"
-              >
-                <span className="flex min-w-0 flex-col gap-2">
-                  {!wide && (
-                    <CoverMorph id={`row-${work.slug}`} slug={work.slug}>
-                      <span className="mb-3 block overflow-hidden rounded-xl">
-                        <WorkVisual work={work} still={!work.reel} light sizes="90vw" className="aspect-[16/10]" />
-                      </span>
-                    </CoverMorph>
-                  )}
-                  <span className="flex items-center gap-2.5 text-xs text-muted-foreground">
-                    {work.category}
-                    {work.reel && (
-                      <span className="inline-flex items-center gap-1 text-foreground/80 numerals">
-                        <PlayIcon className="size-2.5 fill-vermilion text-vermilion" aria-hidden />
-                        <span className="sr-only">Film, </span>
-                        {clock(work.reel.film)}
-                      </span>
-                    )}
-                    <span className="ml-auto numerals sm:hidden">{work.year}</span>
-                  </span>
-                  <span className="font-serif text-[clamp(2rem,1.3rem+2.6vw,3.5rem)] leading-[1.02] tracking-[-0.025em] transition-transform duration-500 ease-out-expo group-hover/row:translate-x-2">
-                    <Link
-                      href={`/works/${work.slug}`}
-                      transitionTypes={WORK_TRANSITION}
-                      onClick={() => lift(wide ? "glimpse" : `row-${work.slug}`)}
-                      className="outline-none after:absolute after:inset-0 after:content-['']"
-                    >
-                      <span className="flex items-baseline gap-3">
-                        <WorkName work={work} />
-                        <ArrowUpRightIcon className="size-6 shrink-0 -translate-x-2 text-vermilion opacity-0 transition-all duration-500 ease-out-expo group-hover/row:translate-x-0 group-hover/row:opacity-100" />
-                      </span>
-                    </Link>
-                  </span>
-                  <span className="max-w-[56ch] text-muted-foreground">{work.description}</span>
-                  <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground md:hidden">
-                    <span>{work.role}</span>
-                    <span>{work.tags.join(" · ")}</span>
-                  </span>
-                </span>
-                <span className="hidden flex-col items-end gap-1 pt-3 text-right text-sm md:flex">
-                  <span>{work.role}</span>
-                  <span className="text-muted-foreground">{work.tags.join(" · ")}</span>
-                </span>
-                <span className="flex flex-col items-end gap-3 pt-3 text-right max-sm:hidden">
-                  <span className="text-sm text-muted-foreground numerals">{work.year}</span>
-                  <button
-                    type="button"
-                    onClick={() => setQuick(works.indexOf(work))}
-                    className="relative z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs whitespace-nowrap text-muted-foreground ring-1 ring-border transition-all duration-300 outline-none hover:bg-foreground hover:text-background hover:ring-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:opacity-0 md:group-hover/row:opacity-100 md:focus-visible:opacity-100"
-                  >
-                    <EyeIcon className="size-3.5" aria-hidden />
-                    Quick look
-                  </button>
-                </span>
-              </motion.li>
-            ))}
-          </AnimatePresence>
+      <Filters options={options} value={filter} onChange={choose} />
+      <div>
+        <ol
+          key={filter}
+          ref={list}
+          onPointerMove={(e) => {
+            mx.set(e.clientX);
+            my.set(e.clientY);
+          }}
+          onPointerLeave={() => setActive(null)}
+          className="border-b border-rule"
+        >
+          {chosen.slice(0, shown).map((work, i) => (
+            <Row key={work.slug} work={work} wide={wide} settled={i < settled} onPoint={setActive} onLook={look} onLeave={leave} />
+          ))}
         </ol>
-      </Reveal>
+        <ShowMore list={list} next={chosen.slice(shown)} onMore={more} />
+      </div>
       <HoverPreview work={quick === null ? active : null} x={x} y={y} />
       <ProjectSheet works={works} index={quick} onIndexChange={setQuick} />
     </>

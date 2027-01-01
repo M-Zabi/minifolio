@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon, DownloadIcon, MailIcon } from "lucide-react";
@@ -11,6 +11,7 @@ import { highlight } from "@/components/resume/metrics";
 import { PaperSheet, SheetItem } from "@/components/site/paper-sheet";
 import { TechBody } from "@/components/stack/tech-sheet";
 import { Button } from "@/components/ui/button";
+import { ShowMore, useArrivals, useMore } from "@/components/works/ledger";
 import { ProjectBody } from "@/components/works/project-sheet";
 import { WorkVisual } from "@/components/works/work-cover";
 import { WorkName } from "@/components/works/work-logo";
@@ -43,28 +44,38 @@ function viewFor(href: string, { works, posts }: SheetData): View | null {
 const list: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.045 } } };
 
 function Works({ data, nav }: { data: SheetData; nav: SheetNav }) {
+  const { shown, more } = useMore("panel");
+  const rows = useRef<HTMLOListElement>(null);
+  useArrivals(rows, String(shown));
   return (
-    <motion.ol variants={list} className="-my-4 divide-y divide-rule">
-      {data.works.map((work) => (
-        <li key={work.slug}>
-          <SheetItem>
+    <div className="-my-4">
+      <ol ref={rows}>
+        {data.works.slice(0, shown).map((work) => (
+          <li key={work.slug} className="ledger-row first:before:hidden">
             <button type="button" className={ROW} onClick={() => nav.open({ kind: "project", slug: work.slug })}>
-              <WorkVisual work={work} still mark={false} sizes="9rem" className="aspect-[16/10] w-24 shrink-0 rounded-lg sm:w-36" />
+              <span className="ledger-line block shrink-0">
+                <WorkVisual work={work} still mark={false} sizes="9rem" className="aspect-[16/10] w-24 rounded-lg sm:w-36" />
+              </span>
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-xs text-muted-foreground numerals">
+                <span className="ledger-line text-xs text-muted-foreground numerals">
                   {work.category} · {work.year}
                 </span>
-                <span className="font-serif text-xl leading-tight sm:text-2xl">
-                  <WorkName work={work} />
+                <span className="-my-[0.14em] overflow-y-clip py-[0.14em] font-serif text-xl leading-tight sm:text-2xl">
+                  <span className="ledger-title block">
+                    <WorkName work={work} />
+                  </span>
                 </span>
-                <span className="line-clamp-2 text-sm text-muted-foreground max-sm:text-[0.8125rem] max-sm:leading-snug">{work.description}</span>
+                <span className="ledger-line line-clamp-2 text-sm text-muted-foreground [--n:1] max-sm:text-[0.8125rem] max-sm:leading-snug">{work.description}</span>
               </span>
               <ChevronRightIcon className={CHEVRON} aria-hidden />
             </button>
-          </SheetItem>
-        </li>
-      ))}
-    </motion.ol>
+          </li>
+        ))}
+      </ol>
+      <div className="border-t border-rule">
+        <ShowMore list={rows} next={data.works.slice(shown)} onMore={more} compact />
+      </div>
+    </div>
   );
 }
 

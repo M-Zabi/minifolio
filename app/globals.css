@@ -602,6 +602,39 @@
  * Components
  * ------------------------------------------------------------------------- */
 @layer components {
+  /* The ledger: a list whose rows arrive as they are scrolled into view (components/works/ledger.tsx). The rule is drawn
+   * across, the title rises from behind it, and the smaller lines (.ledger-line, in the order of --n) come up after.
+   * Without scripts, in print or with reduced motion, the rows are simply there. */
+  .ledger-row {
+    --wait: calc(var(--i, 0) * 80ms);
+    position: relative;
+  }
+  .ledger-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--rule);
+    transform-origin: left;
+  }
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .ledger-row:not([data-in]) :is(.ledger-title, .ledger-line) {
+      opacity: 0;
+    }
+    .ledger-row:not([data-in])::before {
+      transform: scaleX(0);
+    }
+    .ledger-row[data-in=""]::before {
+      animation: ledger-rule 1200ms var(--ease-out-expo) var(--wait) backwards;
+    }
+    .ledger-row[data-in=""] .ledger-title {
+      animation: ledger-title 1000ms var(--ease-out-expo) calc(var(--wait) + 70ms) backwards;
+    }
+    .ledger-row[data-in=""] .ledger-line {
+      animation: ledger-line 900ms var(--ease-out-expo) calc(var(--wait) + 140ms + var(--n, 0) * 60ms) backwards;
+    }
+  }
+
   /* Home bento: named areas per breakpoint so reading order stays meaningful.
    * 1 col (mobile) -> 2 cols (sm) -> 4 cols (lg) -> 12 cols (xl). */
   .bento {
@@ -1039,6 +1072,22 @@ html:active-view-transition-type(work) {
   html:active-view-transition-type(work)::view-transition-new(*) {
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
+  }
+}
+@keyframes ledger-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes ledger-title {
+  from {
+    transform: translateY(112%);
+  }
+}
+@keyframes ledger-line {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
   }
 }
 @keyframes work-leave {
