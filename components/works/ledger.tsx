@@ -86,17 +86,12 @@ export function ShowMore({ list, next, onMore, compact = false }: { list: RefObj
     >
       <span className={cn("shrink-0 font-serif leading-none tracking-tight transition-colors duration-300 group-hover/more:text-vermilion", compact ? "text-xl" : "text-[1.75rem] md:text-[2rem]")}>Show more</span>
       <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">{coming.map((work) => work.title).join(", ")}</span>
-      <span
-        aria-hidden
-        className={cn(
-          "grid shrink-0 place-items-center overflow-hidden rounded-full ring-1 ring-border transition-[background-color,color,box-shadow] duration-300 group-hover/more:bg-foreground group-hover/more:text-background group-hover/more:ring-foreground",
-          compact ? "size-9" : "size-12"
-        )}
-      >
-        {/* The arrow leaves below as its twin comes in from above. */}
-        <span className="grid [grid-template-areas:'arrow'] transition-transform duration-500 ease-out-expo group-hover/more:translate-y-6">
-          <ArrowDownIcon className="size-4 -translate-y-6 [grid-area:arrow]" />
-          <ArrowDownIcon className="size-4 [grid-area:arrow]" />
+      <span aria-hidden className={cn("ledger-drop", compact ? "size-9" : "size-12")}>
+        <span>
+          <ArrowDownIcon className="size-4" />
+        </span>
+        <span>
+          <ArrowDownIcon className="size-4" />
         </span>
       </span>
     </button>

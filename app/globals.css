@@ -635,6 +635,69 @@
     }
   }
 
+  /* The disc on "Show more". Ink pours in from above with an arrow of its own, and pushes the first one out below. Both
+   * move by the disc's full height, so nothing is left at its edge whatever its size. --in is 1 once it is filled. */
+  .ledger-drop {
+    --in: 0;
+    position: relative;
+    isolation: isolate;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 9999px;
+    transition: scale 500ms var(--ease-out-expo);
+  }
+  /* The ring lies over the ink, so the two meet without a seam. */
+  .ledger-drop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) calc(var(--in) * 100%), var(--border));
+    transition: box-shadow 400ms var(--ease-out-quart);
+  }
+  @media (hover: hover) {
+    button:hover > .ledger-drop {
+      --in: 1;
+    }
+  }
+  button:is(:focus-visible, :active) > .ledger-drop {
+    --in: 1;
+  }
+  .ledger-drop > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+  }
+  .ledger-drop > span + span {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button:active > .ledger-drop {
+      scale: 0.92;
+    }
+    .ledger-drop > span {
+      translate: 0 calc(var(--in) * 102%);
+      transition: translate 700ms var(--ease-out-expo);
+    }
+    .ledger-drop > span + span {
+      translate: 0 calc((var(--in) - 1) * 102%);
+    }
+    /* Its arrow falls a little behind the ink. */
+    .ledger-drop > span + span svg {
+      translate: 0 calc((var(--in) - 1) * 150%);
+      transition: translate 900ms var(--ease-out-expo);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ledger-drop > span + span {
+      opacity: var(--in);
+      transition: opacity 200ms linear;
+    }
+  }
+
   /* Home bento: named areas per breakpoint so reading order stays meaningful.
    * 1 col (mobile) -> 2 cols (sm) -> 4 cols (lg) -> 12 cols (xl). */
   .bento {
