@@ -58,7 +58,7 @@ export function GET() {
     `- [Résumé (Printable A4/Letter)](${site.url}/resume)`,
     `- [JSON Resume v1](${site.url}/resume.json)`,
     `- [Engineering & Stack](${site.url}/developer)`,
-    `- [Shipped Work (${works.length} Case Studies)](${site.url}/works)`,
+    `- [Shipped Work & Case Studies](${site.url}/works)`,
     `- [Writing & Essays](${site.url}/blog)`,
     `- [About](${site.url}/about)`,
     `- [Contact & Hiring FAQ](${site.url}/contact)`,

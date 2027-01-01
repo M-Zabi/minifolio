@@ -386,7 +386,7 @@ export function DesignGallery() {
 
         <TabsContent value={category} forceMount>
           <p className="sr-only" role="status">
-            {items.length} {items.length === 1 ? "project" : "projects"} shown
+            {items.length === 0 ? "No projects match" : `Showing ${items.map((item) => item.title).join(", ")}`}
           </p>
           {items.length === 0 ? (
             <motion.div

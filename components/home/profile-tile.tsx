@@ -381,7 +381,7 @@ function Medallion({ a, i, show }: { a: (typeof site.achievements)[number]; i: n
 }
 
 /* ----------------------------------------------------------------------------
- * Ship log: projects in flight each year, from the project data
+ * Ship log: how the work on this site spreads over the years
  * ------------------------------------------------------------------------- */
 
 function ShipLog({ log, show }: { log: { year: number; count: number }[]; show: boolean }) {
@@ -389,16 +389,15 @@ function ShipLog({ log, show }: { log: { year: number; count: number }[]; show: 
   const max = Math.max(1, ...log.map((l) => l.count));
   const first = log[0].year;
   const last = log[log.length - 1].year;
-  const peak = log.reduce((a, b) => (b.count > a.count ? b : a));
   return (
     <div className={cn(PANEL, "flex flex-col gap-3 p-4")}>
       <div className="flex items-baseline justify-between gap-3">
         <p className={cn(LABEL, MUTED, "whitespace-nowrap")}>Ship log</p>
         <p className={cn("truncate text-xs numerals", SUBTLE)}>
-          <span className="hidden @[24rem]:inline">Projects in flight · </span>peak <span className={MUTED}>{peak.count}</span> in {peak.year}
+          <span className="hidden @[24rem]:inline">Selected work, </span>year by year
         </p>
       </div>
-      <ul className="flex h-14 items-end gap-1.5" aria-label="Projects in flight by year">
+      <ul className="flex h-14 items-end gap-1.5" aria-label="Selected work, year by year">
         {log.map((l, i) => {
           const current = i === log.length - 1;
           return (
@@ -407,7 +406,7 @@ function ShipLog({ log, show }: { log: { year: number; count: number }[]; show: 
                 <TooltipTrigger asChild>
                   <span
                     tabIndex={0}
-                    aria-label={`${l.year}: ${l.count} ${l.count === 1 ? "project" : "projects"}`}
+                    aria-label={current ? `${l.year}, still shipping` : String(l.year)}
                     className="group/bar flex h-full w-full items-end rounded-[3px] outline-none focus-visible:ring-1 focus-visible:ring-[oklch(0.86_0.11_82/0.7)]"
                   >
                     <motion.span
@@ -426,7 +425,8 @@ function ShipLog({ log, show }: { log: { year: number; count: number }[]; show: 
                   </span>
                 </TooltipTrigger>
                 <TooltipContent>
-                  {l.year}: {l.count} {l.count === 1 ? "project" : "projects"} in flight
+                  {l.year}
+                  {current && ", still shipping"}
                 </TooltipContent>
               </Tooltip>
             </li>
@@ -448,13 +448,14 @@ function ShipLog({ log, show }: { log: { year: number; count: number }[]; show: 
 type ProfileTileProps = {
   level: number;
   careerStart: string;
-  projects: number;
+  /** How many layers of the stack he works in. */
+  layers: number;
   tools: number;
-  /** Projects in flight per year, oldest first: drives the ship log. */
+  /** Selected work running in each year, oldest first: drives the ship log. */
   log: { year: number; count: number }[];
 };
 
-export function ProfileTile({ level, careerStart, projects, tools, log }: ProfileTileProps) {
+export function ProfileTile({ level, careerStart, layers, tools, log }: ProfileTileProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const booted = useBooted();
@@ -484,7 +485,7 @@ export function ProfileTile({ level, careerStart, projects, tools, log }: Profil
 
   const stats = [
     { label: "Years", value: level, suffix: "+" },
-    { label: "Shipped", value: projects, pad: 2 },
+    { label: "Layers", value: layers, pad: 2 },
     { label: "Loadout", value: tools },
     { label: "Badges", value: unlocked, of: site.achievements.length },
   ];

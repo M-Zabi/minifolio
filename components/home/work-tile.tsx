@@ -231,8 +231,6 @@ export function WorkTile({ works }: { works: WorkCard[] }) {
               className="flex flex-col gap-3"
             >
               <p className={cn("flex items-center gap-2 text-xs numerals", onInk)}>
-                <span className="font-serif italic">{String(index + 1).padStart(2, "0")}</span>
-                <span aria-hidden className="h-px w-6 bg-[oklch(1_0_0/0.3)]" />
                 {current.category} · {current.year}
               </p>
               <SheetLink
@@ -284,9 +282,8 @@ export function WorkTile({ works }: { works: WorkCard[] }) {
               <ArrowRightIcon className="size-4 transition-transform duration-300 ease-out-expo group-hover/cta:translate-x-1" />
             </SheetLink>
             <div className="flex items-center gap-3">
-              <p className="font-serif text-sm whitespace-nowrap italic numerals max-sm:sr-only" aria-live={held ? "polite" : "off"}>
-                {String(index + 1).padStart(2, "0")}
-                <span className="text-[oklch(0.92_0_0/0.5)]"> / {String(works.length).padStart(2, "0")}</span>
+              <p className="sr-only" aria-live={held ? "polite" : "off"}>
+                {current.title}
               </p>
               <div className="flex gap-1.5">
                 <Button size="icon" variant="ghost" onClick={() => setChoice(!moving)} aria-label={moving ? "Pause the reel" : "Play the reel"} className={round}>

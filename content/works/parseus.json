@@ -171,48 +171,6 @@
         "focus": 0.5
       }
     ],
-    "note": "The law firm, its clients and its cases are made up for the film.",
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Parseus"
-      },
-      {
-        "at": 3.33,
-        "title": "A practice, at a glance."
-      },
-      {
-        "at": 6.67,
-        "title": "Notice in. Facts out."
-      },
-      {
-        "at": 10.33,
-        "title": "Press a fact."
-      },
-      {
-        "at": 14.33,
-        "title": "See the line it came from."
-      },
-      {
-        "at": 18,
-        "title": "Order in the small things."
-      },
-      {
-        "at": 35,
-        "title": "One word finds the matter."
-      },
-      {
-        "at": 38.33,
-        "title": "Know the court and the day."
-      },
-      {
-        "at": 42.33,
-        "title": "Chambers, after dark."
-      },
-      {
-        "at": 45.33,
-        "title": "The end"
-      }
-    ]
+    "note": "The law firm, its clients and its cases are made up for the film."
   }
 }

@@ -30,7 +30,7 @@ function waitForPage() {
  * First-visit boot sequence. The inline head script decides (before paint) whether it shows;
  * this component runs the counter, log and curtain, then hands over to the page.
  */
-export function BootLoader({ projects }: { projects: number }) {
+export function BootLoader() {
   const booted = useBooted();
   const [phase, setPhase] = useState<Phase>("idle");
   const [logged, setLogged] = useState(0);
@@ -42,7 +42,7 @@ export function BootLoader({ projects }: { projects: number }) {
     { label: "Setting type", detail: "serif · sans · mono" },
     { label: "Mixing inks", detail: "paper · ink · vermilion" },
     { label: "Mounting components", detail: "shadcn/ui nova" },
-    { label: "Indexing work", detail: `${String(projects).padStart(2, "0")} projects` },
+    { label: "Indexing work", detail: "web · mobile · cloud · AI" },
     { label: "Syncing clock", detail: `${site.location.city} · IST` },
     { label: "Ready", detail: "welcome in" },
   ];

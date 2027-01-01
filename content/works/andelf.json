@@ -1,6 +1,6 @@
 {
   "slug": "andelf",
-  "order": 4,
+  "order": 5,
   "title": "Andelf",
   "description": "An AI assistant that runs open models on your own computer or phone, for people who want their chats to stay with them.",
   "category": "AI · Local assistant",
@@ -170,48 +170,6 @@
       {
         "at": 15.2,
         "focus": 0.8
-      }
-    ],
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Andelf"
-      },
-      {
-        "at": 3.21,
-        "title": "It lives on your own PC."
-      },
-      {
-        "at": 6.96,
-        "title": "Ask for a little solar system."
-      },
-      {
-        "at": 12.32,
-        "title": "It writes one, and runs it."
-      },
-      {
-        "at": 18.48,
-        "title": "Every dial within reach."
-      },
-      {
-        "at": 32.95,
-        "title": "Tune how it chooses words."
-      },
-      {
-        "at": 37.23,
-        "title": "It asks before it goes online."
-      },
-      {
-        "at": 40.98,
-        "title": "And shows its sources."
-      },
-      {
-        "at": 44.46,
-        "title": "Private, day and night."
-      },
-      {
-        "at": 47.14,
-        "title": "The end"
       }
     ]
   }

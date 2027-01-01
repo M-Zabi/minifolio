@@ -74,7 +74,7 @@ I sweat the details — typography, performance, accessibility, structured SEO, 
     <td width="50%">
       <img src="./docs/screenshots/works-case-study.jpg" alt="SmartLedger.AI engineering case study showing role, platforms, architecture, risks and safeguards" width="100%" />
       <br />
-      <strong>🏗️ 25 Case Studies, 15 With a Film (<code>/works</code>)</strong><br />
+      <strong>🏗️ Case Studies, Many With a Film (<code>/works</code>)</strong><br />
       <sub>Not gallery thumbnails — real briefs, architecture flows, trade-offs, risk safeguards, and lessons carried forward.</sub>
     </td>
   </tr>
@@ -134,7 +134,7 @@ Every tool below earned its spot in production — not on a weekend tutorial.
 | **[Mindswarms](https://zabicode.com/works/mindswarms)** | Web & React Native, later Frontend Lead | `React` · `React Native` · `AWS` | Video-survey platform with in-depth product analysis: the web app and the mobile app, with uploads that never drop an answer. |
 | **[PocketBits](https://zabicode.com/works/pocketbits)** | Frontend Developer | `React` · `WebSockets` · `Pusher` | Crypto trading and portfolio management with live prices across many concurrent connections. |
 
-> 💡 **21 more full case studies** live on [`/works`](https://zabicode.com/works), fifteen of them with a film — each documenting architecture flows, risk registers, and hard-won lessons.
+> 💡 **Every case study** lives on [`/works`](https://zabicode.com/works), many with a film — each documenting architecture flows, risk registers, and hard-won lessons.
 
 ---
 
@@ -219,7 +219,7 @@ yarn install
 yarn dev        # http://localhost:3000
 yarn typecheck  # tsc --noEmit
 yarn lint       # eslint
-yarn build      # 86 prerendered pages
+yarn build      # prerenders every page
 ```
 
 ### Production Env Vars
@@ -240,8 +240,8 @@ yarn build      # 86 prerendered pages
 | Single-source résumé (feeds `/resume`, `/developer`, `/resume.json`, `/llms.txt`) | `lib/resume.ts` |
 | SEO metadata builders, Schema.org JSON-LD & static OG renderer | `lib/seo.ts`, `lib/og.tsx` |
 | 25 curated mythical artifact plates | `public/artifacts/`, `lib/artifacts.ts` |
-| 25 project case studies, 15 with a film | `content/works/*.json` |
-| The films: converter (needs FFmpeg), what it made, and the showreel's chapters | `scripts/reels.mjs`, `lib/reels.json`, `lib/films.ts` |
+| Project case studies, each with its links, screens and film | `content/works/*.json` |
+| The films: converter (needs FFmpeg), what it made, and the showreels | `scripts/reels.mjs`, `lib/reels.json`, `lib/films.ts` |
 | The film player | `components/reels/`, `lib/reel-engine.ts` |
 | Blot, the assistant: its questions and its jokes (a written script, not an LLM) | `lib/assistant.ts`, `lib/wit.ts` |
 | The commit graph on `/developer` (a year on the work account) | `lib/commit-year.ts` |

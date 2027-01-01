@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeftIcon, ArrowRightIcon, MailIcon, PlayIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, MailIcon, PlayIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
@@ -38,7 +38,7 @@ export function ProjectSheet({ works, index, onIndexChange }: ProjectSheetProps)
       open={work !== null && work !== undefined}
       onOpenChange={(o) => !o && onIndexChange(null)}
       size="lg"
-      eyebrow={work ? `Project ${String((index ?? 0) + 1).padStart(2, "0")} of ${String(works.length).padStart(2, "0")}` : ""}
+      eyebrow="Quick look"
       title={work ? <WorkName work={work} /> : ""}
       description={work?.description}
       footer={
@@ -145,12 +145,23 @@ export function ProjectBody({ work, onTech, onLeave }: { work: WorkCard; onTech?
         <p className="max-w-[52ch] font-serif text-[1.375rem] leading-[1.5]">{work.description}</p>
         <p className="max-w-[56ch] text-pretty text-muted-foreground">{work.outcome}</p>
       </SheetItem>
-      <SheetItem className="flex flex-wrap gap-1.5">
-        {work.tags.map((t) => (
-          <span key={t} className="rounded-full bg-paper-shade px-3 py-1 text-xs text-muted-foreground ring-1 ring-foreground/[0.06]">
-            {t}
-          </span>
-        ))}
+      <SheetItem className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+        <span className="flex flex-wrap gap-1.5">
+          {work.tags.map((t) => (
+            <span key={t} className="rounded-full bg-paper-shade px-3 py-1 text-xs text-muted-foreground ring-1 ring-foreground/[0.06]">
+              {t}
+            </span>
+          ))}
+        </span>
+        {work.url && (
+          <Button asChild variant="outline" size="sm">
+            <a href={work.url} target="_blank" rel="noopener noreferrer">
+              {work.urlLabel ?? "Visit the site"}
+              <ArrowUpRightIcon data-icon="inline-end" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Button>
+        )}
       </SheetItem>
       {onTech && (
         <>

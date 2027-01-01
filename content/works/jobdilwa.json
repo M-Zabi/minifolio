@@ -1,6 +1,6 @@
 {
   "slug": "jobdilwa",
-  "order": 14,
+  "order": 22,
   "title": "jobdilwa",
   "description": "A job board for engineers in Bengaluru, with a map of where the work is, a score for how well each role fits, and a tracker for applications.",
   "category": "Hiring · Job board",
@@ -170,48 +170,6 @@
       }
     ],
     "note": "The companies and roles in the film are invented.",
-    "credit": "Map © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap.",
-    "chapters": [
-      {
-        "at": 0,
-        "title": "jobdilwa"
-      },
-      {
-        "at": 2.9,
-        "title": "Every engineering job in Bengaluru."
-      },
-      {
-        "at": 9.68,
-        "title": "Narrow it down."
-      },
-      {
-        "at": 14.76,
-        "title": "See exactly why it fits."
-      },
-      {
-        "at": 17.9,
-        "title": "Then look up."
-      },
-      {
-        "at": 25.89,
-        "title": "Every little thing, placed."
-      },
-      {
-        "at": 44.52,
-        "title": "Carry it to an offer."
-      },
-      {
-        "at": 47.66,
-        "title": "Never miss the next step."
-      },
-      {
-        "at": 52.26,
-        "title": "Goodnight, Bengaluru."
-      },
-      {
-        "at": 55.89,
-        "title": "The end"
-      }
-    ]
+    "credit": "Map © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap."
   }
 }

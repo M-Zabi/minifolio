@@ -24,7 +24,7 @@ export function FeaturedWork({ work }: { work: WorkItem }) {
         </div>
         <div className="flex flex-col justify-between gap-10 p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col gap-5">
-            <TileHeader label="Featured project" folio={1} />
+            <TileHeader label="Featured project" />
             <WorkLogo work={work} className="size-14 self-start sm:size-16" />
             <p className="text-sm text-muted-foreground numerals">
               {work.category} · {work.year} · {work.role}
@@ -55,7 +55,7 @@ export function FeaturedWork({ work }: { work: WorkItem }) {
                 />
               </Link>
             </Button>
-            <span className="font-serif text-sm text-muted-foreground italic numerals">01</span>
+            <span className="text-right text-xs text-muted-foreground">{work.platforms.join(" · ")}</span>
           </div>
         </div>
       </div>

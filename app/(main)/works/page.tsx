@@ -3,10 +3,11 @@ import { FactGrid } from "@/components/site/fact-grid";
 import { InkCta } from "@/components/site/ink-cta";
 import { PageHeader } from "@/components/site/page-header";
 import { Container, SectionHeading } from "@/components/site/primitives";
+import { CraftMap } from "@/components/works/craft-map";
 import { DisciplineBand, FeaturedWork } from "@/components/works/featured-work";
 import { WorksIndex } from "@/components/works/works-index";
-import { ReelPlayer } from "@/components/reels/reel-player";
-import { getShowreel } from "@/lib/reels";
+import { Showreels } from "@/components/reels/showreels";
+import { getShowreels } from "@/lib/reels";
 import { yearsOfExperience } from "@/lib/resume";
 import { buildPageMetadata, recruiterKeywords, serializeJsonLd, worksCollectionJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -14,7 +15,7 @@ import { fields, getWorks, toCard } from "@/lib/works";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Shipped Work & Engineering Case Studies",
-  description: `${getWorks().length} engineering case studies by ${site.name}, ${getWorks().filter((w) => w.film).length} of them on film: AI assistants, team tools, CRM, fintech, mobile apps, commerce and maps, with the architecture, trade-offs and safeguards behind each.`,
+  description: `Engineering case studies by ${site.name}, many with a film: AI assistants, infrastructure agents, team tools, fintech, mobile apps, commerce and maps, with the architecture, trade-offs and safeguards behind each.`,
   path: "/works",
   useDefaultImage: false,
   keywords: recruiterKeywords(["Software Engineering Portfolio", "Architecture Case Studies", "Shipped Products"]),
@@ -22,8 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function WorksPage() {
   const works = getWorks();
-  const showreel = getShowreel();
-  const filmed = works.filter((w) => w.reel);
+  const showreels = getShowreels();
   const [featured] = works;
   const starts = works.map((w) => w.start);
   const span = starts.length ? `${Math.min(...starts)}–${String(new Date().getFullYear()).slice(2)}` : "—";
@@ -32,7 +32,7 @@ export default function WorksPage() {
     <Container>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(worksCollectionJsonLd(works, showreel)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(worksCollectionJsonLd(works, showreels)) }}
       />
       <PageHeader
         index={1}
@@ -42,8 +42,8 @@ export default function WorksPage() {
         aside={
           <FactGrid
             facts={[
-              { label: "Projects", value: works.length, pad: 2, caption: "Each with the full story" },
-              { label: "On film", value: filmed.length, pad: 2, caption: "About a minute each" },
+              { label: "Depth", value: "End to end", caption: "From the schema to the store listing" },
+              { label: "Stack", value: "Rust to React", caption: "With Python, Node.js and SQL between" },
               { label: "Shipping", value: yearsOfExperience(), suffix: "+", caption: "Years, mobile to cloud" },
               { label: "Range", value: span, caption: "Years covered here", ink: true },
             ]}
@@ -61,15 +61,15 @@ export default function WorksPage() {
         <DisciplineBand items={site.disciplines} />
       </div>
 
-      {showreel && (
+      {showreels.length > 0 && (
         <section aria-labelledby="showreel-title" className="mt-20 flex flex-col gap-8 md:mt-28">
           <SectionHeading
             id="showreel-title"
             index={2}
-            title={showreel.name}
-            description="A two-minute drive through a wet city, lit only by their own pages. Every chapter opens the project it shows."
+            title="Engineering, in motion"
+            description="The interface, the data and the machinery behind them, filmed from software that runs."
           />
-          <ReelPlayer film={showreel} chapters />
+          <Showreels films={showreels} />
         </section>
       )}
 
@@ -78,22 +78,14 @@ export default function WorksPage() {
         <WorksIndex works={works.map(toCard)} fields={fields} />
       </section>
 
-      <section aria-labelledby="unlocked" className="mt-24 flex flex-col gap-8 md:mt-32">
+      <section aria-labelledby="underneath" className="mt-24 flex flex-col gap-10 md:mt-32">
         <SectionHeading
-          id="unlocked"
+          id="underneath"
           index={4}
-          title="What the work added up to"
-          description="Every project page ends with what it taught me. Together, they read like a skill tree."
+          title="The engineering underneath"
+          description="What the work is made of, and the project each part comes from."
         />
-        <FactGrid
-          className="lg:w-full lg:grid-cols-4"
-          facts={[
-            { label: "Risks respected", value: works.reduce((n, w) => n + w.care.length, 0), caption: "Each with a written safeguard" },
-            { label: "Decisions", value: works.reduce((n, w) => n + w.decisions.length, 0), caption: "Explained, not just made" },
-            { label: "Lessons", value: works.reduce((n, w) => n + w.lessons.length, 0), caption: "Carried into the next project" },
-            { label: "Skills unlocked", value: new Set(works.flatMap((w) => w.skills)).size, caption: "Across mobile, web, cloud and AI", ink: true },
-          ]}
-        />
+        <CraftMap works={works} />
       </section>
 
       <InkCta

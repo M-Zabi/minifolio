@@ -1,6 +1,6 @@
 {
   "slug": "progzon",
-  "order": 16,
+  "order": 24,
   "title": "Progzon",
   "description": "An internal system for the people side of a company: records, attendance, leave, payroll and documents in one place.",
   "category": "HR · People & payroll",
@@ -168,48 +168,6 @@
         "focus": 0.4
       }
     ],
-    "note": "The company of 22 in the film is made up.",
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Progzon"
-      },
-      {
-        "at": 2.8,
-        "title": "Who is in today."
-      },
-      {
-        "at": 6.86,
-        "title": "When they arrived."
-      },
-      {
-        "at": 9.15,
-        "title": "Every day accounted for."
-      },
-      {
-        "at": 10.93,
-        "title": "Leave, approved."
-      },
-      {
-        "at": 13.22,
-        "title": "Every control, exact."
-      },
-      {
-        "at": 32.54,
-        "title": "Payday, in one press."
-      },
-      {
-        "at": 37.12,
-        "title": "A year of pay on one chart."
-      },
-      {
-        "at": 39.41,
-        "title": "Ready for the night shift."
-      },
-      {
-        "at": 43.47,
-        "title": "The end"
-      }
-    ]
+    "note": "The company of 22 in the film is made up."
   }
 }

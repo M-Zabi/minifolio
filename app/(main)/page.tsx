@@ -12,6 +12,7 @@ import { TimeTile } from "@/components/home/time-tile";
 import { WorkTile } from "@/components/home/work-tile";
 import { Container } from "@/components/site/primitives";
 import { getAllBlogPosts } from "@/lib/blog";
+import { disciplines } from "@/lib/disciplines";
 import { formatDate, formatYearMonth } from "@/lib/format";
 import { CAREER_START, resume, yearsOfExperience } from "@/lib/resume";
 import { homeGraphJsonLd, serializeJsonLd } from "@/lib/seo";
@@ -20,7 +21,7 @@ import { stackItems } from "@/lib/stack";
 import { getWorks, toCard } from "@/lib/works";
 
 /** The works on the landing card, in order. */
-const SELECTED = ["parseus", "smartledger-ai", "opnex", "andelf", "minutecrm", "jamkhandi", "arcline", "fabric", "ooru", "personfinan"];
+const SELECTED = ["parseus", "smartledger-ai", "opnex", "kubeguardian", "andelf", "zigurat", "minutecrm", "jamkhandi", "rasa", "arcline", "ooru", "personfinan"];
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} (${site.fullName}) · Full-Stack Engineer & Frontend Lead, ${site.location.city}` },
@@ -71,7 +72,7 @@ export default function HomePage() {
       <HomeSheets data={sheets}>
         <div className="bento">
           <IntroTile years={years} company={currentRole?.company} />
-          <ProfileTile level={years} careerStart={CAREER_START} projects={works.length} tools={stackItems.length} log={shipLog} />
+          <ProfileTile level={years} careerStart={CAREER_START} layers={disciplines.length} tools={stackItems.length} log={shipLog} />
           <TimeTile />
           <GlobeTile />
           <WorkTile works={selected} />

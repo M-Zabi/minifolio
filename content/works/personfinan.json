@@ -1,6 +1,6 @@
 {
   "slug": "personfinan",
-  "order": 11,
+  "order": 17,
   "title": "Personfinan",
   "description": "A private ledger for an Indian household: every account, card, loan, investment and property in one place, with budgets, bills and goals.",
   "category": "Fintech · Household ledger",
@@ -169,48 +169,6 @@
         "focus": 0.1
       }
     ],
-    "note": "The film shows the web app. Every balance in it is made up.",
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Personfinan"
-      },
-      {
-        "at": 3.19,
-        "title": "What you are worth."
-      },
-      {
-        "at": 6.38,
-        "title": "Where it went."
-      },
-      {
-        "at": 9.89,
-        "title": "What is left this month."
-      },
-      {
-        "at": 12.45,
-        "title": "Every entry, exact."
-      },
-      {
-        "at": 31.28,
-        "title": "What is due, and when."
-      },
-      {
-        "at": 34.15,
-        "title": "What you are saving for."
-      },
-      {
-        "at": 37.02,
-        "title": "How it grows."
-      },
-      {
-        "at": 39.26,
-        "title": "One book for the household."
-      },
-      {
-        "at": 42.45,
-        "title": "The end"
-      }
-    ]
+    "note": "The film shows the web app. Every balance in it is made up."
   }
 }

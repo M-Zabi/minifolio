@@ -1,6 +1,6 @@
 {
   "slug": "scalai",
-  "order": 15,
+  "order": 23,
   "title": "scalai",
   "description": "A planner, price estimator and school for engineers who want to build a language model of their own.",
   "category": "AI · Planning and learning",
@@ -166,40 +166,6 @@
       {
         "at": 21.5,
         "focus": 0.6
-      }
-    ],
-    "chapters": [
-      {
-        "at": 0,
-        "title": "scalai"
-      },
-      {
-        "at": 4.35,
-        "title": "What will it cost?"
-      },
-      {
-        "at": 10.08,
-        "title": "Try it lighter."
-      },
-      {
-        "at": 12.37,
-        "title": "Race the hardware."
-      },
-      {
-        "at": 13.74,
-        "title": "Every dial, exact."
-      },
-      {
-        "at": 33.21,
-        "title": "Learn how it works."
-      },
-      {
-        "at": 38.47,
-        "title": "Then go and build it."
-      },
-      {
-        "at": 41.91,
-        "title": "The end"
       }
     ]
   }

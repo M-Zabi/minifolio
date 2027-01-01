@@ -1,6 +1,6 @@
 {
   "slug": "ooru",
-  "order": 10,
+  "order": 16,
   "title": "Ooru",
   "description": "A map of everyday public places, one neighbourhood at a time: the nearest toilet, tap or ATM, with reviews from neighbours.",
   "category": "Maps · Public amenities",
@@ -168,44 +168,6 @@
         "focus": 0.5
       }
     ],
-    "credit": "Map © OpenStreetMap contributors, OpenFreeMap. Imagery © Esri.",
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Ooru"
-      },
-      {
-        "at": 2.78,
-        "title": "Follow the sign."
-      },
-      {
-        "at": 6.67,
-        "title": "Find the nearest tap."
-      },
-      {
-        "at": 10.83,
-        "title": "See it from above."
-      },
-      {
-        "at": 12.22,
-        "title": "Tell the neighbours."
-      },
-      {
-        "at": 18.89,
-        "title": "Street-smart little parts."
-      },
-      {
-        "at": 40.28,
-        "title": "City ward to small town."
-      },
-      {
-        "at": 42.78,
-        "title": "Even after dark."
-      },
-      {
-        "at": 44.72,
-        "title": "The end"
-      }
-    ]
+    "credit": "Map © OpenStreetMap contributors, OpenFreeMap. Imagery © Esri."
   }
 }

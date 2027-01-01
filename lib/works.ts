@@ -36,12 +36,12 @@ function validate(file: string, v: Record<string, unknown>): string[] {
   if (!isObjects(v.lessons, ["title", "body"])) problems.push("lessons need title and body");
   if (!fields.some((f) => f.id === v.field)) problems.push(`unknown field "${v.field}"`);
   if (v.also !== undefined && !isStrings(v.also)) problems.push("also must be a list of strings");
+  if (v.url !== undefined && !/^https:\/\/[\w.-]+\//.test(String(v.url))) problems.push("url must be an https address with a path");
   if (v.film !== undefined) {
     const film = v.film as Partial<WorkItem["film"] & object>;
     if (typeof film.line !== "string") problems.push("film.line must be a string");
     if (typeof film.poster !== "number") problems.push("film.poster must be a second");
     if (film.moments?.length !== 4 || !film.moments.every((m) => typeof m.at === "number" && m.focus >= 0 && m.focus <= 1)) problems.push("film.moments needs four of { at, focus }");
-    if (film.chapters?.[0]?.at !== 0 || !film.chapters.every((c, i, all) => typeof c.title === "string" && (i === 0 || c.at > all[i - 1].at))) problems.push("film.chapters must start at 0 and rise");
   }
   const known = new Set(stackItems.map((i) => i.id));
   for (const id of (v.stack as string[] | undefined) ?? []) if (!known.has(id)) problems.push(`unknown stack id "${id}"`);

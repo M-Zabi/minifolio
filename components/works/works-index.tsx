@@ -61,7 +61,7 @@ function HoverPreview({ work, x, y }: { work: WorkCard | null; x: ReturnType<typ
 }
 
 /** The fields, as a row of filters. The marker slides to the one chosen. */
-function Filters({ options, value, onChange }: { options: { id: WorkField | "all" | "film"; label: string; count: number }[]; value: string; onChange: (id: WorkField | "all" | "film") => void }) {
+function Filters({ options, value, onChange }: { options: { id: WorkField | "all" | "film"; label: string }[]; value: string; onChange: (id: WorkField | "all" | "film") => void }) {
   return (
     <div role="group" aria-label="Filter the projects" className="-mx-5 flex gap-1 overflow-x-auto px-5 py-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
       {options.map((o) => {
@@ -80,7 +80,6 @@ function Filters({ options, value, onChange }: { options: { id: WorkField | "all
             {here && <motion.span layoutId="works-filter" aria-hidden className="absolute inset-0 rounded-full bg-foreground" transition={{ type: "spring", stiffness: 420, damping: 38 }} />}
             {o.id === "film" && <PlayIcon className="relative size-3 fill-current" aria-hidden />}
             <span className="relative">{o.label}</span>
-            <span className="relative text-xs opacity-60 numerals">{o.count}</span>
           </button>
         );
       })}
@@ -109,10 +108,10 @@ export function WorksIndex({ works, fields }: { works: WorkCard[]; fields: { id:
 
   const shown = works.filter((w) => (filter === "all" ? true : filter === "film" ? w.reel : w.field === filter));
   const options = [
-    { id: "all" as const, label: "Everything", count: works.length },
-    { id: "film" as const, label: "On film", count: works.filter((w) => w.reel).length },
-    ...fields.map((f) => ({ ...f, count: works.filter((w) => w.field === f.id).length })),
-  ].filter((o) => o.count > 0);
+    { id: "all" as const, label: "Everything" },
+    ...(works.some((w) => w.reel) ? [{ id: "film" as const, label: "On film" }] : []),
+    ...fields.filter((f) => works.some((w) => w.field === f.id)),
+  ];
 
   return (
     <>
@@ -127,7 +126,7 @@ export function WorksIndex({ works, fields }: { works: WorkCard[]; fields: { id:
       >
         <ol className="border-b border-rule">
           <AnimatePresence mode="popLayout" initial={false}>
-            {shown.map((work, i) => (
+            {shown.map((work) => (
               <motion.li
                 key={work.slug}
                 layout="position"
@@ -136,11 +135,8 @@ export function WorksIndex({ works, fields }: { works: WorkCard[]; fields: { id:
                 exit={{ opacity: 0, transition: { duration: 0.18 } }}
                 transition={{ duration: 0.6, ease: EASE_OUT_EXPO, layout: { duration: 0.6, ease: EASE_OUT_EXPO } }}
                 onPointerEnter={() => setActive(work)}
-                className="group/row relative grid gap-4 border-t sm:grid-cols-[2.25rem_minmax(0,1fr)_auto] border-rule py-8 md:grid-cols-[3rem_minmax(0,1fr)_14rem_6.5rem] md:gap-6 md:py-9"
+                className="group/row relative grid gap-4 border-t sm:grid-cols-[minmax(0,1fr)_auto] border-rule py-8 md:grid-cols-[minmax(0,1fr)_14rem_6.5rem] md:gap-6 md:py-9"
               >
-                <span className="pt-2 font-serif text-sm text-muted-foreground italic numerals transition-colors duration-300 group-hover/row:text-vermilion max-sm:hidden md:pt-3">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <span className="flex min-w-0 flex-col gap-2">
                   {!wide && (
                     <CoverMorph id={`row-${work.slug}`} slug={work.slug}>
@@ -150,7 +146,6 @@ export function WorksIndex({ works, fields }: { works: WorkCard[]; fields: { id:
                     </CoverMorph>
                   )}
                   <span className="flex items-center gap-2.5 text-xs text-muted-foreground">
-                    <span className="font-serif text-sm text-vermilion italic numerals sm:hidden">{String(i + 1).padStart(2, "0")}</span>
                     {work.category}
                     {work.reel && (
                       <span className="inline-flex items-center gap-1 text-foreground/80 numerals">

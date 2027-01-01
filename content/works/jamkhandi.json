@@ -1,6 +1,6 @@
 {
   "slug": "jamkhandi",
-  "order": 7,
+  "order": 10,
   "title": "Jamkhandi",
   "description": "Plan a crop, keep track of land and follow market prices: a farm and money app for growers in Karnataka, in English and Kannada.",
   "category": "Farming · Crops and money",
@@ -171,48 +171,6 @@
         "focus": 0.5
       }
     ],
-    "note": "The farmer, the accounts and the market prices in the film are sample data.",
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Jamkhandi"
-      },
-      {
-        "at": 3.3,
-        "title": "Namaskara."
-      },
-      {
-        "at": 6,
-        "title": "Follow the price of an onion."
-      },
-      {
-        "at": 11.7,
-        "title": "Plan the crop before you sow."
-      },
-      {
-        "at": 15.9,
-        "title": "See what every choice is worth."
-      },
-      {
-        "at": 20.7,
-        "title": "Small tools for big fields."
-      },
-      {
-        "at": 36.6,
-        "title": "Know where the money goes."
-      },
-      {
-        "at": 38.4,
-        "title": "In Kannada, too."
-      },
-      {
-        "at": 41.7,
-        "title": "Until tomorrow."
-      },
-      {
-        "at": 44.1,
-        "title": "The end"
-      }
-    ]
+    "note": "The farmer, the accounts and the market prices in the film are sample data."
   }
 }

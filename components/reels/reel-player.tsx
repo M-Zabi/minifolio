@@ -10,16 +10,14 @@ import {
   PauseIcon,
   PictureInPicture2Icon,
   PlayIcon,
-  SkipBackIcon,
-  SkipForwardIcon,
   Volume1Icon,
   Volume2Icon,
   VolumeXIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
-import { Key, ReelChapters, ReelEnd, ReelKeys, ReelMenu, ReelPoster, ReelTrouble, UPRIGHT, type NextFilm } from "@/components/reels/reel-parts";
-import { chapterAt, ReelTimeline } from "@/components/reels/reel-timeline";
+import { Key, ReelEnd, ReelKeys, ReelMenu, ReelPoster, ReelTrouble, UPRIGHT, type NextFilm } from "@/components/reels/reel-parts";
+import { ReelTimeline } from "@/components/reels/reel-timeline";
 import { StageMorph } from "@/components/works/work-morph";
 import { attach, choose, hasFloor, isArmed, leaveFloor, readPrefs, savePrefs, takeFloor, warm, type Quality, type Source } from "@/lib/reel-engine";
 import { clock } from "@/lib/format";
@@ -36,9 +34,11 @@ const REST_MS = 2400;
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 const WIDE_STAGE = "aspect-video w-full";
 /** An upright film on a phone: as tall as fits with its controls. */
-const TALL_STAGE = "mx-auto aspect-[9/16] h-[min(calc(100svh-17rem),calc((100vw-4.5rem)*16/9))]";
+const TALL_STAGE = "mx-auto aspect-[9/16] h-[min(calc(100svh-15.25rem),calc((100vw-4.5rem)*16/9))]";
 const RESPONSIVE_STAGE =
-  "aspect-video w-full max-sm:portrait:mx-auto max-sm:portrait:aspect-[9/16] max-sm:portrait:h-[min(calc(100svh-17rem),calc((100vw-4.5rem)*16/9))] max-sm:portrait:w-auto";
+  "aspect-video w-full max-sm:portrait:mx-auto max-sm:portrait:aspect-[9/16] max-sm:portrait:h-[min(calc(100svh-15.25rem),calc((100vw-4.5rem)*16/9))] max-sm:portrait:w-auto";
+/** On a short screen the mount narrows, so the picture and its controls are in view together. */
+const FITS = "sm:max-w-[max(36rem,calc((100svh-11rem)*16/9))]";
 
 const noSubscribe = () => () => {};
 const useCan = (test: () => boolean) => useSyncExternalStore(noSubscribe, test, () => false);
@@ -47,8 +47,6 @@ type Props = {
   film: Film;
   /** Offered when the film ends. */
   next?: NextFilm | null;
-  /** List the chapters: beside the picture on wide screens, below it on others. */
-  chapters?: boolean;
   /** The poster is the first thing on the page. */
   priority?: boolean;
   className?: string;
@@ -58,7 +56,7 @@ type Props = {
  * A film in a paper mount. Nothing but the poster is fetched until someone presses play. The controls sit under the
  * picture, never over it, except in full screen, where they step aside when the pointer rests.
  */
-export function ReelPlayer({ film, next, chapters = false, priority = false, className }: Props) {
+export function ReelPlayer({ film, next, priority = false, className }: Props) {
   const { seconds } = film;
   const reduce = useReducedMotion() ?? false;
   /** Menus render inside the player, or they'd be out of sight in full screen. */
@@ -78,7 +76,6 @@ export function ReelPlayer({ film, next, chapters = false, priority = false, cla
   const [playing, setPlaying] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [ended, setEnded] = useState(false);
-  const [chapter, setChapter] = useState(0);
   const [sound, setSound] = useState({ volume: 1, muted: false });
   const [rate, setRate] = useState(1);
   const [quality, setQuality] = useState<Quality>("full");
@@ -173,11 +170,6 @@ export function ReelPlayer({ film, next, chapters = false, priority = false, cla
     return () => cancelAnimationFrame(frame);
   }, [playing, time]);
 
-  useMotionValueEvent(time, "change", (t) => {
-    const now = chapterAt(film.chapters, t);
-    if (now !== chapter) setChapter(now);
-  });
-
   const readBuffer = () => {
     const el = video.current;
     if (!el) return;
@@ -261,13 +253,6 @@ export function ReelPlayer({ film, next, chapters = false, priority = false, cla
     if (phase !== "ready") return;
     seek(time.get() + by);
     flash(by < 0 ? <ChevronsLeftIcon /> : <ChevronsRightIcon />, by < 0 ? "left" : "right");
-  };
-
-  const leaf = (by: 1 | -1) => {
-    // Like a record player: back goes to the start of this chapter first, then to the one before.
-    const here = film.chapters[chapter].at;
-    const to = by === 1 ? film.chapters[chapter + 1]?.at : time.get() - here > 1.5 ? here : (film.chapters[chapter - 1]?.at ?? 0);
-    if (to !== undefined) seek(to);
   };
 
   const setVolume = (volume: number) => {
@@ -374,8 +359,7 @@ export function ReelPlayer({ film, next, chapters = false, priority = false, cla
     if (onVolume && key.startsWith("Arrow")) return;
     if (key === "ArrowLeft" || key === "ArrowRight") {
       const way = key === "ArrowLeft" ? -1 : 1;
-      if (e.shiftKey) leaf(way);
-      else step(way * STEP);
+      step(way * STEP * (e.shiftKey ? 2 : 1));
       return done();
     }
     if (key === "j") return step(-STEP * 2), done();
@@ -387,7 +371,7 @@ export function ReelPlayer({ film, next, chapters = false, priority = false, cla
     if (phase !== "ready") return;
     if (/^\d$/.test(key)) return seek((Number(key) / 10) * seconds), done();
     if (inside && key === "Home") return seek(0), done();
-    if (inside && key === "End") return seek(film.chapters[film.chapters.length - 1].at), done();
+    if (inside && key === "End") return seek(seconds - STEP), done();
     if (e.key === "<" || e.key === ">") {
       const i = SPEEDS.indexOf(rate) + (e.key === ">" ? 1 : -1);
       if (SPEEDS[i]) changeRate(SPEEDS[i]);
@@ -410,13 +394,11 @@ export function ReelPlayer({ film, next, chapters = false, priority = false, cla
     else if (action === "seekto" && details?.seekTime !== undefined) seek(details.seekTime);
     else if (action === "seekbackward") step(-STEP);
     else if (action === "seekforward") step(STEP);
-    else if (action === "previoustrack") leaf(-1);
-    else if (action === "nexttrack") leaf(1);
   });
   useEffect(() => {
     if (!started || !playing || !("mediaSession" in navigator)) return;
     const session = navigator.mediaSession;
-    const actions: MediaSessionAction[] = ["play", "pause", "seekto", "seekbackward", "seekforward", "previoustrack", "nexttrack"];
+    const actions: MediaSessionAction[] = ["play", "pause", "seekto", "seekbackward", "seekforward"];
     session.metadata = new MediaMetadata({
       title: film.name,
       artist: film.line,
@@ -456,26 +438,24 @@ export function ReelPlayer({ film, next, chapters = false, priority = false, cla
   const stage = full ? "absolute inset-0" : source ? (upright ? TALL_STAGE : WIDE_STAGE) : film.tall ? RESPONSIVE_STAGE : WIDE_STAGE;
   const busy = phase === "loading" || (phase === "ready" && waiting && playing);
   const offer = !started && !busy && phase !== "failed" && phase !== "unplayable";
-  const title = film.chapters[chapter].title;
   const Speaker = sound.muted || sound.volume === 0 ? VolumeXIcon : sound.volume < 0.5 ? Volume1Icon : Volume2Icon;
 
   return (
-    <div className={cn(chapters && "grid gap-10 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-8", className)}>
-      <div className="relative min-w-0">
-        <Glow video={video} poster={`${film.title}/poster-small.webp`} playing={playing && !full} still={reduce} />
-        <section
-          ref={setHost}
-          tabIndex={-1}
-          aria-label={`Film: ${film.name}`}
-          onPointerMove={wake}
-          onPointerEnter={warm}
-          className={cn(
-            "relative outline-none",
-            full ? "dark bg-[oklch(0.08_0_0)] text-foreground" : "rounded-[1.5rem] bg-card p-2 shadow-paper ring-1 ring-foreground/[0.07] md:p-3",
-            full && !showControls && "cursor-none"
-          )}
-        >
-          <StageMorph slug={film.slug}>
+    <div className={cn("relative mx-auto w-full min-w-0", FITS, className)}>
+      <Glow video={video} poster={`${film.title}/poster-small.webp`} playing={playing && !full} still={reduce} />
+      <section
+        ref={setHost}
+        tabIndex={-1}
+        aria-label={`Film: ${film.name}`}
+        onPointerMove={wake}
+        onPointerEnter={warm}
+        className={cn(
+          "relative outline-none",
+          full ? "dark bg-[oklch(0.08_0_0)] text-foreground" : "rounded-[1.5rem] bg-card p-2 shadow-paper ring-1 ring-foreground/[0.07] md:p-3",
+          full && !showControls && "cursor-none"
+        )}
+      >
+        <StageMorph slug={film.slug}>
           <div
             onClick={onStage}
             onDoubleClick={() => !lastTap.current.touch && canFull && toggleFull()}
@@ -607,88 +587,81 @@ export function ReelPlayer({ film, next, chapters = false, priority = false, cla
             )}
             {phase === "unplayable" && <ReelTrouble title="This browser can’t play the film" body="It needs a current version of Chrome, Edge, Firefox or Safari." />}
           </div>
-          </StageMorph>
+        </StageMorph>
 
-          <div
-            className={cn(
-              "flex flex-col gap-1",
-              full
-                ? "absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,oklch(0.08_0_0/0.92),oklch(0.08_0_0/0.6)_55%,transparent)] px-4 pt-24 pb-4 transition-[opacity,transform] duration-500 ease-out-expo md:px-10 md:pb-8"
-                : "px-1 pt-3 md:px-2",
-              !showControls && "pointer-events-none translate-y-3 opacity-0 has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:translate-y-0 has-[:focus-visible]:opacity-100"
-            )}
-          >
-            <ChapterTitle title={title} n={chapter + 1} className="px-1 sm:hidden" />
-            <ReelTimeline
-              film={film}
-              time={time}
-              buffered={buffered}
-              onSeek={seek}
-              onHold={(h) => {
-                held.current = h;
-              }}
-              onScrub={(t) => {
-                const el = video.current;
-                // The picture follows the hand where the film is already loaded; elsewhere the preview does.
-                if (el && phase === "ready" && !el.seeking && isLoaded(el, t)) el.currentTime = t;
-              }}
+        <div
+          className={cn(
+            "flex flex-col gap-1",
+            full
+              ? "absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,oklch(0.08_0_0/0.92),oklch(0.08_0_0/0.6)_55%,transparent)] px-4 pt-24 pb-4 transition-[opacity,transform] duration-500 ease-out-expo md:px-10 md:pb-8"
+              : "px-1 pt-3 md:px-2",
+            !showControls && "pointer-events-none translate-y-3 opacity-0 has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:translate-y-0 has-[:focus-visible]:opacity-100"
+          )}
+        >
+          <ReelTimeline
+            film={film}
+            time={time}
+            buffered={buffered}
+            onSeek={seek}
+            onHold={(h) => {
+              held.current = h;
+            }}
+            onScrub={(t) => {
+              const el = video.current;
+              // The picture follows the hand where the film is already loaded; elsewhere the preview does.
+              if (el && phase === "ready" && !el.seeking && isLoaded(el, t)) el.currentTime = t;
+            }}
+          />
+          <div className="flex items-center gap-0.5 pb-1 md:pb-0">
+            <Key
+              label={playing ? "Pause" : ended ? "Watch again" : "Play"}
+              hint="K"
+              onClick={toggle}
+              className="mr-1 bg-foreground text-background hover:bg-vermilion hover:text-vermilion-foreground"
+            >
+              {playing ? <PauseIcon className="fill-current" strokeWidth={1.5} /> : <PlayIcon className="translate-x-px fill-current" strokeWidth={1.5} />}
+            </Key>
+            <Key label={sound.muted ? "Unmute" : "Mute"} hint="M" onClick={mute}>
+              <Speaker />
+            </Key>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={sound.muted ? 0 : sound.volume}
+              onChange={(e) => setVolume(Number(e.target.value))}
+              aria-label="Volume"
+              className="ink-range mr-2 w-20 shrink-0 max-lg:hidden [@media(hover:none)]:hidden"
+              style={{ "--at": `${(sound.muted ? 0 : sound.volume) * 100}%` } as React.CSSProperties}
             />
-            <div className="flex items-center gap-0.5 pb-1 md:pb-0">
-              <Key
-                label={playing ? "Pause" : ended ? "Watch again" : "Play"}
-                hint="K"
-                onClick={toggle}
-                className="mr-1 bg-foreground text-background hover:bg-vermilion hover:text-vermilion-foreground"
-              >
-                {playing ? <PauseIcon className="fill-current" strokeWidth={1.5} /> : <PlayIcon className="translate-x-px fill-current" strokeWidth={1.5} />}
+            <Clock time={time} seconds={seconds} />
+            {/* On the page its heading names the film. In full screen nothing else does. */}
+            <span aria-hidden className="min-w-0 flex-1 truncate px-3 text-center font-serif text-base leading-7">
+              {full && film.name}
+            </span>
+            <ReelMenu
+              host={host}
+              rate={rate}
+              onRate={changeRate}
+              quality={quality}
+              onQuality={changeQuality}
+              sizes={upright || !film.rate["wide-h264"] ? null : { full: mb("wide-av1"), light: mb("wide-h264") }}
+              onHelp={() => setHelp(true)}
+            />
+            {canPip && (
+              <Key label="Picture in picture" hint="I" onClick={togglePip} disabled={phase !== "ready"} edge={!canFull} className="disabled:opacity-40 max-sm:hidden">
+                <PictureInPicture2Icon />
               </Key>
-              <Key label="Previous chapter" hint="⇧ ←" onClick={() => leaf(-1)} className="max-sm:hidden">
-                <SkipBackIcon />
+            )}
+            {canFull && (
+              <Key label={full ? "Leave full screen" : "Full screen"} hint="F" onClick={toggleFull} edge>
+                {full ? <MinimizeIcon /> : <MaximizeIcon />}
               </Key>
-              <Key label="Next chapter" hint="⇧ →" onClick={() => leaf(1)} className="max-sm:hidden">
-                <SkipForwardIcon />
-              </Key>
-              <Key label={sound.muted ? "Unmute" : "Mute"} hint="M" onClick={mute}>
-                <Speaker />
-              </Key>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={sound.muted ? 0 : sound.volume}
-                onChange={(e) => setVolume(Number(e.target.value))}
-                aria-label="Volume"
-                className="ink-range mr-2 w-20 shrink-0 max-lg:hidden [@media(hover:none)]:hidden"
-                style={{ "--at": `${(sound.muted ? 0 : sound.volume) * 100}%` } as React.CSSProperties}
-              />
-              <Clock time={time} seconds={seconds} />
-              <ChapterTitle title={title} n={chapter + 1} className="flex-1 justify-center px-3 max-sm:hidden" />
-              <span className="flex-1 sm:hidden" />
-              <ReelMenu
-                host={host}
-                rate={rate}
-                onRate={changeRate}
-                quality={quality}
-                onQuality={changeQuality}
-                sizes={upright || !film.rate["wide-h264"] ? null : { full: mb("wide-av1"), light: mb("wide-h264") }}
-                onHelp={() => setHelp(true)}
-              />
-              {canPip && (
-                <Key label="Picture in picture" hint="I" onClick={togglePip} disabled={phase !== "ready"} edge={!canFull} className="disabled:opacity-40 max-sm:hidden">
-                  <PictureInPicture2Icon />
-                </Key>
-              )}
-              {canFull && (
-                <Key label={full ? "Leave full screen" : "Full screen"} hint="F" onClick={toggleFull} edge>
-                  {full ? <MinimizeIcon /> : <MaximizeIcon />}
-                </Key>
-              )}
-            </div>
+            )}
           </div>
-        </section>
-      </div>
-      {chapters && <ReelChapters film={film} time={time} chapter={phase === "idle" ? null : chapter} onSeek={seek} className="xl:pt-3" />}
+        </div>
+      </section>
     </div>
   );
 }
@@ -714,27 +687,6 @@ function Clock({ time, seconds }: { time: MotionValue<number>; seconds: number }
     <span className="px-2 text-sm whitespace-nowrap numerals" aria-hidden>
       <span ref={now}>0:00</span>
       <span className="text-muted-foreground"> / {clock(seconds)}</span>
-    </span>
-  );
-}
-
-/** The line on screen now, turning over like a page as the film moves on. */
-function ChapterTitle({ title, n, className }: { title: string; n: number; className?: string }) {
-  return (
-    <span className={cn("flex min-w-0 items-baseline gap-2 overflow-hidden font-serif text-base leading-7", className)} aria-hidden>
-      <span className="text-sm text-vermilion italic numerals">{String(n).padStart(2, "0")}</span>
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={title}
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -14 }}
-          transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-          className="truncate"
-        >
-          {title}
-        </motion.span>
-      </AnimatePresence>
     </span>
   );
 }

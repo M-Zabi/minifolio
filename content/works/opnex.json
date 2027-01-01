@@ -172,48 +172,6 @@
         "focus": 0.75
       }
     ],
-    "credit": "Animated emoji by Google, Noto, CC BY 4.0.",
-    "chapters": [
-      {
-        "at": 0,
-        "title": "OpNex"
-      },
-      {
-        "at": 3,
-        "title": "Someone is typing."
-      },
-      {
-        "at": 8.75,
-        "title": "Tick it off together."
-      },
-      {
-        "at": 12.25,
-        "title": "Draw it at the same time."
-      },
-      {
-        "at": 16,
-        "title": "Every way to say it."
-      },
-      {
-        "at": 31,
-        "title": "Move it along."
-      },
-      {
-        "at": 34,
-        "title": "Secret rooms, end-to-end encrypted."
-      },
-      {
-        "at": 36.75,
-        "title": "Mark the days that matter."
-      },
-      {
-        "at": 40,
-        "title": "Lights on."
-      },
-      {
-        "at": 42.75,
-        "title": "The end"
-      }
-    ]
+    "credit": "Animated emoji by Google, Noto, CC BY 4.0."
   }
 }

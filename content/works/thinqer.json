@@ -1,6 +1,6 @@
 {
   "slug": "thinqer",
-  "order": 8,
+  "order": 13,
   "title": "Thinqer",
   "description": "One chat for local and cloud models, with a terminal, files and other apps’ tools in reach, for people who pick their own AI.",
   "category": "AI · Assistant & tools",
@@ -171,48 +171,6 @@
         "focus": 0.15
       }
     ],
-    "note": "The person, the chats and the usage figures in the film are sample data.",
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Thinqer"
-      },
-      {
-        "at": 3.4,
-        "title": "Ask for a timer."
-      },
-      {
-        "at": 8.21,
-        "title": "Watch it think."
-      },
-      {
-        "at": 10.19,
-        "title": "Get a timer."
-      },
-      {
-        "at": 14.72,
-        "title": "Pick up any old thread."
-      },
-      {
-        "at": 18.4,
-        "title": "Small, soft, exact."
-      },
-      {
-        "at": 36.23,
-        "title": "Choose from 264 open models."
-      },
-      {
-        "at": 40.47,
-        "title": "Every token, counted."
-      },
-      {
-        "at": 42.17,
-        "title": "Goodnight, Maya."
-      },
-      {
-        "at": 48.11,
-        "title": "The end"
-      }
-    ]
+    "note": "The person, the chats and the usage figures in the film are sample data."
   }
 }

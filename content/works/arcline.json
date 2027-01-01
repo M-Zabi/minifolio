@@ -1,6 +1,6 @@
 {
   "slug": "arcline",
-  "order": 5,
+  "order": 8,
   "title": "Arcline",
   "description": "Issues, boards, calendars, docs, chat and a secrets vault in one keyboard-first workspace for product teams.",
   "category": "Teams · Project workspace",
@@ -168,44 +168,6 @@
       {
         "at": 6.35,
         "focus": 0.15
-      }
-    ],
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Arcline"
-      },
-      {
-        "at": 2.46,
-        "title": "Everything in motion."
-      },
-      {
-        "at": 4.67,
-        "title": "Think it. File it."
-      },
-      {
-        "at": 8.61,
-        "title": "Move it along."
-      },
-      {
-        "at": 10.57,
-        "title": "Every control, considered."
-      },
-      {
-        "at": 29.26,
-        "title": "Give it a day."
-      },
-      {
-        "at": 34.18,
-        "title": "Secrets, sealed."
-      },
-      {
-        "at": 38.11,
-        "title": "See the flow."
-      },
-      {
-        "at": 41.07,
-        "title": "The end"
       }
     ]
   }

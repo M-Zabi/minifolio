@@ -64,7 +64,6 @@ export default async function WorkPage({ params }: Params) {
   const tools = splitAlso(work.also);
   /** The next work with a film, offered when this one's ends. */
   const nextFilm = film && [...works.slice(i + 1), ...works.slice(0, i)].map(filmOf).find((f) => f !== null);
-  const external = work.url && /^https?:/.test(work.url);
 
   const meta = [
     { label: "Year", value: work.year },
@@ -89,14 +88,9 @@ export default async function WorkPage({ params }: Params) {
               Work
             </Link>
           </Button>
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-muted-foreground numerals">
-              Project {pad(i + 1)} of {pad(works.length)}
-            </span>
-            <div className="flex gap-1">
-              <WorkPagerLink work={prev} back />
-              <WorkPagerLink work={next} />
-            </div>
+          <div className="flex gap-1">
+            <WorkPagerLink work={prev} back />
+            <WorkPagerLink work={next} />
           </div>
         </Reveal>
 
@@ -119,22 +113,25 @@ export default async function WorkPage({ params }: Params) {
                   {t}
                 </span>
               ))}
-              {work.url && (
-                <Button asChild variant="ghost" size="sm">
-                  <a href={work.url} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                    Visit
+            </Reveal>
+            {work.url && (
+              <Reveal immediate delay={0.5}>
+                <Button asChild variant="outline">
+                  <a href={work.url} target="_blank" rel="noopener noreferrer">
+                    {work.urlLabel ?? "Visit the site"}
                     <ArrowUpRightIcon data-icon="inline-end" />
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </Button>
-              )}
-            </Reveal>
+              </Reveal>
+            )}
           </div>
         </header>
 
         {/* The film, or the cover. It isn't faded in: the picture may be arriving from the page before. */}
         <section id="film" aria-label={film ? `The film of ${work.title}` : `${work.title}, drawn`} className="mt-10 md:mt-12">
           {film ? (
-            <ReelPlayer film={film} next={nextFilm} chapters priority />
+            <ReelPlayer film={film} next={nextFilm} priority />
           ) : (
             <StageMorph slug={work.slug}>
               <div className="overflow-hidden rounded-[1.5rem] bg-card/40 p-2 shadow-paper ring-1 ring-foreground/[0.07] md:p-3">

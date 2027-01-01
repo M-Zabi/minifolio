@@ -2,14 +2,14 @@
 
 import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
-import { motion, useTransform, type MotionValue } from "motion/react";
-import { ArrowRightIcon, ArrowUpRightIcon, KeyboardIcon, RotateCcwIcon, Settings2Icon, XIcon } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowRightIcon, KeyboardIcon, RotateCcwIcon, Settings2Icon, XIcon } from "lucide-react";
 import { DropdownMenu as Menu } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { arm, type Quality } from "@/lib/reel-engine";
-import { clock, pad } from "@/lib/format";
+import { clock } from "@/lib/format";
 import type { Film } from "@/lib/reels";
 import { CoverMorph, lift, WORK_TRANSITION } from "@/components/works/work-morph";
 import { cn } from "@/lib/utils";
@@ -123,7 +123,7 @@ export function ReelMenu({
 const KEYS: [string, string][] = [
   ["Space or K", "Play or pause"],
   ["← →", "Five seconds back or on"],
-  ["Shift ← →", "Previous or next chapter"],
+  ["Shift ← →", "Ten seconds back or on"],
   ["0 to 9", "Jump by tenths"],
   [", .", "One frame back or on"],
   ["< >", "Slower or faster"],
@@ -216,73 +216,6 @@ export function ReelTrouble({ title, body, action }: { title: string; body: Reac
         {action}
       </div>
     </div>
-  );
-}
-
-/* ----------------------------------------------------------------------------
- * Chapters
- * ------------------------------------------------------------------------- */
-
-/** The film's own lines, in order. The one on screen fills its rule as it plays. */
-export function ReelChapters({
-  film,
-  time,
-  chapter,
-  onSeek,
-  className,
-}: {
-  film: Film;
-  time: MotionValue<number>;
-  /** Index of the chapter on screen, or null before the film starts. */
-  chapter: number | null;
-  onSeek: (t: number) => void;
-  className?: string;
-}) {
-  const { chapters, seconds } = film;
-  /** Some chapters open a project. The others keep the arrow's place empty, so the times line up. */
-  const opens = chapters.some((c) => c.work);
-  const from = chapters[chapter ?? 0].at;
-  const to = chapters[(chapter ?? 0) + 1]?.at ?? seconds;
-  const filled = useTransform(time, (t) => Math.min(1, Math.max(0, (t - from) / (to - from))));
-
-  return (
-    <nav aria-label="Chapters" className={cn("flex min-w-0 flex-col gap-3", className)}>
-      <p className="eyebrow">Chapters</p>
-      <ol className="grid border-b border-rule sm:max-xl:grid-cols-2 sm:max-xl:gap-x-8">
-        {chapters.map((c, i) => {
-          const here = i === chapter;
-          return (
-            <li key={c.at} className="group/chapter relative flex items-stretch border-t border-rule">
-              {here && <motion.span aria-hidden className="absolute inset-x-0 -top-px h-px origin-left bg-vermilion" style={{ scaleX: filled }} />}
-              <button
-                type="button"
-                onClick={() => onSeek(c.at)}
-                aria-current={here ? "true" : undefined}
-                className={cn(
-                  "grid min-w-0 flex-1 cursor-pointer grid-cols-[1.75rem_minmax(0,1fr)_auto] items-baseline gap-1 rounded-sm py-2.5 text-left text-sm leading-snug transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 xl:py-2",
-                  here ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <span className={cn("font-serif text-xs italic numerals", here && "text-vermilion")}>{pad(i + 1)}</span>
-                <span>{c.title}</span>
-                <span className="text-xs numerals opacity-70">{clock(c.at)}</span>
-              </button>
-              {opens && !c.work && <span aria-hidden className="ml-1 w-7" />}
-              {c.work && (
-                <Link
-                  href={`/works/${c.work}`}
-                  onClick={() => arm(c.work!)}
-                  aria-label={`Open ${c.title} and watch its film`}
-                  className="ml-1 grid w-7 place-items-center text-muted-foreground transition-colors duration-200 outline-none hover:text-vermilion focus-visible:ring-3 focus-visible:ring-ring/50"
-                >
-                  <ArrowUpRightIcon className="size-3.5" />
-                </Link>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
   );
 }
 

@@ -21,14 +21,6 @@ export interface BlogPost {
 /** The shelves of the works index. */
 export type WorkField = "ai" | "teams" | "money" | "places";
 
-/** A line the film puts on screen, and the second it appears. */
-export type Chapter = {
-  at: number;
-  title: string;
-  /** The work this moment is about, in a film of several. */
-  work?: string;
-};
-
 /** A product's film. The media is made from it by scripts/reels.mjs, which writes lib/reels.json. */
 export interface WorkFilm {
   /** The line the film opens with. */
@@ -37,12 +29,12 @@ export interface WorkFilm {
   poster: number;
   /** The quick reel: four two-second moments. `focus` is where its crop looks, 0 left to 1 right. */
   moments: { at: number; focus: number }[];
-  /** The films have music and no speech, so the chapters double as a transcript. */
-  chapters: Chapter[];
   /** What is invented for the film. */
   note?: string;
   /** Credits owed to others for what is on screen. */
   credit?: string;
+  /** The day it went up, when that isn't the day of the first films. */
+  published?: string;
 }
 
 export type WorkKind = "mobile" | "web" | "dashboard" | "commerce" | "sites" | "system";
@@ -80,7 +72,10 @@ export interface WorkItem {
   role: string;
   platforms: string[];
   status: string;
+  /** Where the product itself can be opened. */
   url?: string;
+  /** What that link is called, when "Visit the site" isn't right. */
+  urlLabel?: string;
   /** Optional real screenshot; replaces the drawn cover. */
   image?: string;
   /** Short labels for index rows. */

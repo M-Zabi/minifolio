@@ -4,26 +4,15 @@ import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { motion, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { clock, spokenClock } from "@/lib/format";
 import type { Film } from "@/lib/reels";
-import type { Chapter } from "@/types/content";
 
-/** Pixels around the start of a chapter that count as the start itself. */
-const SNAP = 6;
 const PREVIEW = { w: 208, h: 117, columns: 10 };
 
-export function chapterAt(chapters: Chapter[], t: number) {
-  let found = 0;
-  for (let i = 1; i < chapters.length && chapters[i].at <= t + 0.02; i++) found = i;
-  return found;
-}
-
-/** The soundtrack's loudness as a mask: one stroke a bar, with a breath between chapters. */
+/** The soundtrack's loudness as a mask: one stroke a bar. */
 function waveMask(film: Film, step: number) {
   const bars = film.wave.length / step;
-  const cuts = film.chapters.slice(1).map((c) => (c.at / film.seconds) * bars);
   let path = "";
   for (let i = 0; i < bars; i++) {
     const x = i + 0.5;
-    if (cuts.some((c) => Math.abs(c - x) < 0.5)) continue;
     let loud = 0;
     for (let n = 0; n < step; n++) loud = Math.max(loud, parseInt(film.wave[i * step + n], 36) / 35);
     path += `M${x} 97V${Math.round(97 - 6 - loud * 86)}`;
@@ -45,11 +34,10 @@ type Props = {
 };
 
 /**
- * The film's length, drawn as its own soundtrack. Hovering shows the picture at that moment and the chapter it
- * belongs to; dragging scrubs, and settles on the start of a chapter when let go near one.
+ * The film's length, drawn as its own soundtrack. Hovering shows the picture at that moment; dragging scrubs.
  */
 export function ReelTimeline({ film, time, buffered, onSeek, onScrub, onHold }: Props) {
-  const { seconds, chapters, frames, base } = film;
+  const { seconds, frames, base } = film;
   const track = useRef<HTMLDivElement>(null);
   const held = useRef(false);
   const [point, setPoint] = useState<{ t: number; x: number; w: number } | null>(null);
@@ -69,21 +57,17 @@ export function ReelTimeline({ film, time, buffered, onSeek, onScrub, onHold }: 
   const read = (e: PointerEvent) => {
     const box = track.current!.getBoundingClientRect();
     const x = Math.min(box.width, Math.max(0, e.clientX - box.left));
-    const near = chapters.find((c) => Math.abs((c.at / seconds) * box.width - x) <= SNAP);
-    const t = near ? near.at : (x / box.width) * seconds;
-    return { t: Math.min(t, seconds - 0.05), x, w: box.width };
+    return { t: Math.min((x / box.width) * seconds, seconds - 0.05), x, w: box.width };
   };
 
-  const hovered = point && chapterAt(chapters, point.t);
-  const from = hovered === null ? 0 : chapters[hovered].at / seconds;
-  const to = hovered === null ? 0 : (chapters[hovered + 1]?.at ?? seconds) / seconds;
   const cell = point && Math.min(frames - 1, Math.floor(point.t));
 
   const ink = (
     <>
       <span className="absolute inset-0 bg-foreground/20" />
       <motion.span className="absolute inset-0 origin-left bg-foreground/25" style={{ scaleX: buffered }} />
-      {hovered !== null && <span className="absolute inset-y-0 bg-foreground/50" style={{ left: `${from * 100}%`, width: `${(to - from) * 100}%` }} />}
+      {/* How far a press here would take you. */}
+      {point && <span className="absolute inset-y-0 left-0 bg-foreground/35" style={{ width: point.x }} />}
       <motion.span className="absolute inset-0 origin-left bg-vermilion" style={{ scaleX: played }} />
     </>
   );
@@ -144,7 +128,7 @@ export function ReelTimeline({ film, time, buffered, onSeek, onScrub, onHold }: 
           <span className="absolute top-0 left-0 size-2 origin-left scale-0 rounded-full bg-vermilion transition-transform duration-300 ease-out-expo group-hover/line:scale-100 group-focus-visible/line:scale-100" />
         </motion.span>
       </span>
-      {point && cell !== null && hovered !== null && (
+      {point && cell !== null && (
         <div
           aria-hidden
           className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 flex animate-in flex-col items-center gap-1.5 fade-in-0 duration-150"
@@ -160,13 +144,11 @@ export function ReelTimeline({ film, time, buffered, onSeek, onScrub, onHold }: 
               backgroundPosition: `-${(cell % PREVIEW.columns) * PREVIEW.w}px -${Math.floor(cell / PREVIEW.columns) * PREVIEW.h}px`,
             }}
           />
-          <span className="max-w-full truncate rounded-md bg-foreground px-2 py-1 text-xs text-background">
-            <span className="numerals opacity-70">{clock(point.t)}</span> {chapters[hovered].title}
-          </span>
+          <span className="rounded-md bg-foreground px-2 py-1 text-xs text-background numerals">{clock(point.t)}</span>
         </div>
       )}
     </div>
   );
 }
 
-const spokenValue = (film: Film, t: number) => `${spokenClock(t)} of ${spokenClock(film.seconds)}. ${film.chapters[chapterAt(film.chapters, t)].title}`;
+const spokenValue = (film: Film, t: number) => `${spokenClock(t)} of ${spokenClock(film.seconds)}`;

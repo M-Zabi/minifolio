@@ -1,6 +1,6 @@
 {
   "slug": "unitedsaplings",
-  "order": 13,
+  "order": 21,
   "title": "UnitedSaplings",
   "description": "A console for running irrigated farms in India: water, soil, backup power and field robots, shown working on simulated estates.",
   "category": "Agriculture · Irrigation",
@@ -166,56 +166,6 @@
         "focus": 0.5
       }
     ],
-    "note": "The estates, their readings and the robots are simulated. No farm equipment is connected.",
-    "chapters": [
-      {
-        "at": 0,
-        "title": "UnitedSaplings"
-      },
-      {
-        "at": 3.27,
-        "title": "An ordinary evening."
-      },
-      {
-        "at": 6.24,
-        "title": "Then the power goes."
-      },
-      {
-        "at": 8.32,
-        "title": "Something else takes over."
-      },
-      {
-        "at": 11.29,
-        "title": "The water never stops."
-      },
-      {
-        "at": 13.07,
-        "title": "Made for muddy hands."
-      },
-      {
-        "at": 30.89,
-        "title": "Open a valve."
-      },
-      {
-        "at": 33.56,
-        "title": "Read the soil."
-      },
-      {
-        "at": 36.53,
-        "title": "Send in the robots."
-      },
-      {
-        "at": 38.61,
-        "title": "Every estate you run."
-      },
-      {
-        "at": 41.29,
-        "title": "Sleep well."
-      },
-      {
-        "at": 43.07,
-        "title": "The end"
-      }
-    ]
+    "note": "The estates, their readings and the robots are simulated. No farm equipment is connected."
   }
 }

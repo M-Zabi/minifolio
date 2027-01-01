@@ -1,6 +1,6 @@
 {
   "slug": "nandeska",
-  "order": 9,
+  "order": 14,
   "title": "Nandeska",
   "description": "A keyboard-first CRM for small teams, built to show which relationships are going cold while there is still time to call.",
   "category": "Sales · Keyboard-first CRM",
@@ -168,44 +168,6 @@
       {
         "at": 32,
         "focus": 1
-      }
-    ],
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Nandeska"
-      },
-      {
-        "at": 2.11,
-        "title": "Every touch, counted."
-      },
-      {
-        "at": 5.39,
-        "title": "Someone is going cold."
-      },
-      {
-        "at": 9.14,
-        "title": "Say it. It is on record."
-      },
-      {
-        "at": 13.59,
-        "title": "Built from small, exact parts."
-      },
-      {
-        "at": 31.64,
-        "title": "Dollars here. Rupees there."
-      },
-      {
-        "at": 34.45,
-        "title": "The whole pipeline."
-      },
-      {
-        "at": 36.33,
-        "title": "Lights on."
-      },
-      {
-        "at": 39.38,
-        "title": "The end"
       }
     ]
   }

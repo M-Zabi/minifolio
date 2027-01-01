@@ -1,6 +1,6 @@
 {
   "slug": "durov",
-  "order": 12,
+  "order": 18,
   "title": "Durov",
   "description": "A money assistant for people who run their own AI model: ask about a purchase, a budget or a debt, and it answers from your own figures.",
   "category": "AI · Money assistant",
@@ -169,40 +169,6 @@
       {
         "at": 26.25,
         "focus": 0.2
-      }
-    ],
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Durov"
-      },
-      {
-        "at": 3.13,
-        "title": "Ask before you spend."
-      },
-      {
-        "at": 8.13,
-        "title": "It already knows your numbers."
-      },
-      {
-        "at": 12.5,
-        "title": "Quiet, careful details."
-      },
-      {
-        "at": 32.5,
-        "title": "Change one figure."
-      },
-      {
-        "at": 37.19,
-        "title": "Advice that fits your plan."
-      },
-      {
-        "at": 40.63,
-        "title": "Calm, day or night."
-      },
-      {
-        "at": 46.56,
-        "title": "The end"
       }
     ]
   }

@@ -1,6 +1,6 @@
 {
   "slug": "pranaa-foods",
-  "order": 24,
+  "order": 30,
   "title": "Pranaa Foods",
   "description": "Scheduled vegan food delivery in Bangkok: the customer web app and the admin panel, in Next.js.",
   "category": "Food · Scheduled delivery",

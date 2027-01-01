@@ -8,7 +8,6 @@ import { bootScript } from "@/lib/boot";
 import { resume, yearsOfExperience } from "@/lib/resume";
 import { recruiterKeywords } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { getWorks } from "@/lib/works";
 import "./globals.css";
 
 const petrona = Petrona({
@@ -119,7 +118,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <Providers>
-          <BootLoader projects={getWorks().length} />
+          <BootLoader />
           <RouteProgress />
           {children}
           {/* Counts the visit, and asks before recording more (see lib/consent.ts). */}

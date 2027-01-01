@@ -45,14 +45,14 @@ const list: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.04
 function Works({ data, nav }: { data: SheetData; nav: SheetNav }) {
   return (
     <motion.ol variants={list} className="-my-4 divide-y divide-rule">
-      {data.works.map((work, i) => (
+      {data.works.map((work) => (
         <li key={work.slug}>
           <SheetItem>
             <button type="button" className={ROW} onClick={() => nav.open({ kind: "project", slug: work.slug })}>
               <WorkVisual work={work} still mark={false} sizes="9rem" className="aspect-[16/10] w-24 shrink-0 rounded-lg sm:w-36" />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="text-xs text-muted-foreground numerals">
-                  <span className="font-serif text-vermilion italic">{pad(i + 1)}</span> · {work.year}
+                  {work.category} · {work.year}
                 </span>
                 <span className="font-serif text-xl leading-tight sm:text-2xl">
                   <WorkName work={work} />
@@ -238,7 +238,7 @@ function frameOf(view: View, data: SheetData, nav: SheetNav): Frame | null {
         eyebrow: "Selected work",
         title: (
           <>
-            {data.works.length} projects, <span className="italic">built</span>
+            Built, <span className="italic">end to end</span>
           </>
         ),
         description: "Open one for the short version.",
@@ -252,7 +252,7 @@ function frameOf(view: View, data: SheetData, nav: SheetNav): Frame | null {
       const move = (dir: 1 | -1) => nav.swap({ kind: "project", slug: data.works[(index + dir + data.works.length) % data.works.length].slug }, dir);
       return {
         name: work.title,
-        eyebrow: `Project ${pad(index + 1)} of ${pad(data.works.length)}`,
+        eyebrow: "Selected work",
         title: <WorkName work={work} />,
         body: <ProjectBody work={work} onTech={(id) => nav.open({ kind: "tech", id })} onLeave={nav.leave} />,
         actions: (

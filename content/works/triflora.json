@@ -1,6 +1,6 @@
 {
   "slug": "triflora",
-  "order": 17,
+  "order": 25,
   "title": "Triflora",
   "description": "A fashion house online: tailoring off the rail, hero suits made to measure, and a back office for orders, stock and commissions.",
   "category": "Fashion · Made to measure",
@@ -166,48 +166,6 @@
       {
         "at": 30.5,
         "focus": 0
-      }
-    ],
-    "chapters": [
-      {
-        "at": 0,
-        "title": "Triflora"
-      },
-      {
-        "at": 3.49,
-        "title": "Walk the Tailors’ Hall."
-      },
-      {
-        "at": 7.67,
-        "title": "Close enough to feel the cloth."
-      },
-      {
-        "at": 12.21,
-        "title": "Or have one made for you alone."
-      },
-      {
-        "at": 17.44,
-        "title": "Choose a colour. He wears it."
-      },
-      {
-        "at": 22.67,
-        "title": "Your initials, in brass."
-      },
-      {
-        "at": 28.26,
-        "title": "Finished by hand."
-      },
-      {
-        "at": 44.65,
-        "title": "Every commission, on the table."
-      },
-      {
-        "at": 49.53,
-        "title": "After hours."
-      },
-      {
-        "at": 52.33,
-        "title": "The end"
       }
     ]
   }

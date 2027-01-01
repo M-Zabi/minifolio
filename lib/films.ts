@@ -1,36 +1,46 @@
-import type { Chapter } from "@/types/content";
-
-/** The day the films went up, for search engines. */
+/** The day the first films went up, for search engines. A film added later carries its own date. */
 export const FILMS_PUBLISHED = "2026-12-29";
 
-/** The film of all the products together. Each product's own film is described with its work, in content/works. */
-export const showreel = {
-  slug: "showreel",
+/** A film of several products together. Each product's own film is described with its work, in content/works. */
+export type Showreel = {
+  slug: string;
   /** Its key in lib/reels.json. */
-  media: "montage",
-  name: "Fifteen products, after dark",
-  line: "One night drive through a wet city whose only lamps are the products’ own pages, from the first shop window to first light.",
+  media: string;
+  name: string;
+  line: string;
+  /** What to watch for: the technology and the engineering in it. */
+  about: string;
+  /** The works in it, where a page lists them beside the film. */
+  works: string[];
+  note?: string;
+  credit?: string;
+  published?: string;
   /** Its title card has words in the middle, so the play button waits below them. */
-  discLow: true,
-  note: "People, companies and figures shown are samples.",
-  credit: "Maps © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap. Imagery © Esri.",
-  chapters: [
-    { at: 0, title: "Thinqer", work: "thinqer" },
-    { at: 12.8, title: "Andelf", work: "andelf" },
-    { at: 18.8, title: "OpNex", work: "opnex" },
-    { at: 25, title: "Ooru", work: "ooru" },
-    { at: 31, title: "Arcline", work: "arcline" },
-    { at: 36.2, title: "Every lamp is a page" },
-    { at: 39.4, title: "Durov", work: "durov" },
-    { at: 45, title: "Nandeska", work: "nandeska" },
-    { at: 51.8, title: "Progzon", work: "progzon" },
-    { at: 63.4, title: "jobdilwa", work: "jobdilwa" },
-    { at: 69.4, title: "scalai", work: "scalai" },
-    { at: 74.8, title: "Triflora", work: "triflora" },
-    { at: 86.2, title: "Jamkhandi", work: "jamkhandi" },
-    { at: 91.6, title: "Parseus", work: "parseus" },
-    { at: 97, title: "Personfinan", work: "personfinan" },
-    { at: 102, title: "UnitedSaplings", work: "unitedsaplings" },
-    { at: 107.4, title: "All this light is work" },
-  ] satisfies Chapter[],
+  discLow?: boolean;
 };
+
+/** In the order they are offered. */
+export const showreels: Showreel[] = [
+  {
+    slug: "after-dark",
+    media: "montage",
+    name: "Engineering, after dark",
+    line: "One night drive through a wet city whose only lamps are working interfaces, from the first shop window to first light.",
+    about: "Interfaces as architecture: assistants, ledgers, live maps and shops, filmed in use and lit by nothing but themselves. Every frame is drawn in code, with TypeScript and WebGL.",
+    works: [],
+    note: "People, companies and figures shown are samples.",
+    credit: "Maps © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap. Imagery © Esri.",
+    discLow: true,
+  },
+  {
+    slug: "end-to-end",
+    media: "montage-six",
+    name: "Built end to end",
+    line: "From a Rust app in the Windows tray to an agent that repairs a cluster, with every layer in between.",
+    about: "Systems work and product work in one cut: Rust, Kubernetes and LangGraph, encryption on the phone, typed APIs, and video recorded, trimmed and shared in the browser.",
+    works: ["kubeguardian", "zigurat", "rasa", "cleanpulse", "bloom", "muel"],
+    note: "The incident is a simulated replay. People and figures shown are samples.",
+    credit: "Photographs: Unsplash. Footage: Blender Foundation, CC BY.",
+    published: "2027-01-01",
+  },
+];
