@@ -4,8 +4,10 @@ import { ArrowRightIcon, FileTextIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CommitGraph } from "@/components/developer/commit-graph";
 import { ExperienceTimeline } from "@/components/developer/experience-timeline";
+import { RecentBuilds } from "@/components/developer/recent-builds";
 import { Tile, TileHeader } from "@/components/home/tile";
 import { RevealImage } from "@/components/motion/reveal-image";
+import { ReelPlayer } from "@/components/reels/reel-player";
 import { FactGrid } from "@/components/site/fact-grid";
 import { InkCta } from "@/components/site/ink-cta";
 import { PageHeader } from "@/components/site/page-header";
@@ -14,11 +16,12 @@ import { getArtifact } from "@/lib/artifacts";
 import { commitYear } from "@/lib/commit-year";
 import { disciplines } from "@/lib/disciplines";
 import { formatRange } from "@/lib/format";
+import { getShowreels } from "@/lib/reels";
 import { resume, yearsOfExperience } from "@/lib/resume";
 import { breadcrumbJsonLd, buildPageMetadata, recruiterKeywords, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { stackGroups, stackItems } from "@/lib/stack";
-import { worksByTech } from "@/lib/works";
+import { getWork, toCard, worksByTech } from "@/lib/works";
 import { TechChip, TechSheetProvider } from "@/components/stack/tech-sheet";
 import { cn } from "@/lib/utils";
 
@@ -52,6 +55,13 @@ const APPROACH = [
 export default function DeveloperPage() {
   const current = resume.work.find((w) => !w.end);
   const foundry = getArtifact("monolith-clockwork-foundry");
+  const reel = getShowreels().find((film) => film.works.length > 0);
+  const builds = (reel?.works ?? []).flatMap((slug) => {
+    const work = getWork(slug);
+    if (!work) return [];
+    const named = work.stack.flatMap((id) => stackItems.find((item) => item.id === id)?.label ?? []);
+    return [{ ...toCard(work), tools: [...(work.also ?? []), ...named].slice(0, 6) }];
+  });
 
   return (
     <Container>
@@ -133,11 +143,30 @@ export default function DeveloperPage() {
         </div>
       </section>
 
+      {/* Recent builds */}
+      {reel && (
+        <section aria-labelledby="builds" className="mt-24 flex flex-col gap-10 md:mt-32">
+          <SectionHeading
+            id="builds"
+            index={3}
+            title="Recent engineering"
+            description="A Rust app in the Windows tray, an agent that repairs a cluster, sealed records on a phone, and money that always adds up. Watch them run, then read how each was built."
+          />
+          <div className="flex flex-col gap-4">
+            <ReelPlayer film={reel} />
+            <p className="max-w-[80ch] text-xs leading-relaxed text-pretty text-muted-foreground">
+              {reel.note} {reel.credit}
+            </p>
+          </div>
+          <RecentBuilds builds={builds} />
+        </section>
+      )}
+
       {/* Stack */}
       <section id="stack" aria-labelledby="stack-title" className="mt-24 flex scroll-mt-28 flex-col gap-10 md:mt-32">
         <SectionHeading
           id="stack-title"
-          index={3}
+          index={4}
           title="The toolbelt"
           description="What I reach for weekly. Open any tool to see how it earned its place."
         />
@@ -186,7 +215,7 @@ export default function DeveloperPage() {
       <section aria-labelledby="commits" className="mt-24 flex flex-col gap-10 md:mt-32">
         <SectionHeading
           id="commits"
-          index={4}
+          index={5}
           title="A working year in commits"
           description="One working year, from my work GitHub account. It’s company code, so it doesn’t show on my public profile."
         />
@@ -197,7 +226,7 @@ export default function DeveloperPage() {
       <section aria-labelledby="experience" className="mt-24 flex flex-col gap-12 md:mt-32">
         <SectionHeading
           id="experience"
-          index={5}
+          index={6}
           title="Experience"
           action={
             <Button asChild variant="ghost">
@@ -213,7 +242,7 @@ export default function DeveloperPage() {
 
       {/* Approach */}
       <section aria-labelledby="approach" className="mt-24 flex flex-col gap-10 md:mt-32">
-        <SectionHeading id="approach" index={6} title="How I work" />
+        <SectionHeading id="approach" index={7} title="How I work" />
         <div className="grid gap-3 md:grid-cols-2">
           {APPROACH.map((item, i) => (
             <Tile key={item.title} order={i} className={cn("gap-4 p-7 md:p-8", i === 3 && "bg-ink-surface text-ink-surface-foreground ring-0")}>
@@ -227,7 +256,7 @@ export default function DeveloperPage() {
 
       {/* Education */}
       <section aria-labelledby="education" className="mt-24 flex flex-col gap-10 md:mt-32">
-        <SectionHeading id="education" index={7} title="Education" />
+        <SectionHeading id="education" index={8} title="Education" />
         <div className="grid gap-3 md:grid-cols-2">
           {resume.education.map((edu, i) => (
             <Tile key={edu.institution} order={i} className="gap-3 p-7">

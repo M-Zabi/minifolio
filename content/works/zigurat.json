@@ -1,0 +1,175 @@
+{
+  "slug": "zigurat",
+  "order": 6,
+  "title": "Zigurat",
+  "description": "A private vault on the phone for the numbers and papers people are always asked for: find one, copy it, share only what is needed.",
+  "category": "Mobile · Personal security",
+  "field": "places",
+  "kind": "mobile",
+  "accent": "oklch(0.6 0.035 265)",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Android"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Mobile",
+    "Encryption",
+    "Offline first"
+  ],
+  "stack": [
+    "ts",
+    "react-native",
+    "android",
+    "node",
+    "postgres",
+    "docker",
+    "vitest"
+  ],
+  "also": [
+    "Expo",
+    "SQLCipher",
+    "Kotlin",
+    "Hono",
+    "Drizzle",
+    "Reanimated"
+  ],
+  "screen": {
+    "heading": "Ready to paste",
+    "metric": "Copied",
+    "items": [
+      "Bank account",
+      "Passport",
+      "Electricity bill"
+    ]
+  },
+  "brief": [
+    "An account number, a policy number, a photo of an ID card: the things every form asks for tend to live in chats and photo albums. Zigurat gives them one locked place. Open it with a PIN, tap to copy, or scan a bill and let the phone read it, with nothing uploaded.",
+    "I built the app, the sync service and the shared code that seals the data. Everything works offline. Sync is optional, and the server only ever holds sealed records. Any document can be marked to stay on this phone, and then it never leaves."
+  ],
+  "architecture": [
+    {
+      "label": "PIN and keystore",
+      "detail": "The PIN and a secret held by the phone’s secure hardware together unwrap one master key"
+    },
+    {
+      "label": "Encrypted database",
+      "detail": "Records sit in SQLCipher, and each scan is sealed on its own with a key tied to its record"
+    },
+    {
+      "label": "On-device reading",
+      "detail": "Text recognition runs on the phone, then a person checks each value before it is saved"
+    },
+    {
+      "label": "Sealed sync",
+      "detail": "Changes are encrypted before they leave, and documents kept on the phone are never selected"
+    },
+    {
+      "label": "API",
+      "detail": "A small Hono service stores sealed records and their versions in PostgreSQL"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "The PIN alone opens nothing",
+      "body": "Four digits are easy to guess. The key also needs a random secret from the phone’s keystore, and a slow hash with 64 MB of memory sits between them, so a copied database is no use without the phone."
+    },
+    {
+      "title": "Count the attempt first",
+      "body": "A wrong PIN is recorded before it is checked, so closing the app in time doesn’t earn a free guess. After five misses the waits grow from thirty seconds to an hour."
+    },
+    {
+      "title": "Keep both sides of a conflict",
+      "body": "When two devices change the same record, both versions are kept and the person picks. Losing an account number quietly would be worse than asking a question."
+    },
+    {
+      "title": "Share the fields, never the file",
+      "body": "Sharing starts with a list of ticks. Only the ticked lines leave the vault, and the message is shown exactly as the other person will see it."
+    }
+  ],
+  "care": [
+    {
+      "risk": "A number left on the clipboard",
+      "safeguard": "It is marked as sensitive, so the system hides its preview, and it is cleared again after a short while"
+    },
+    {
+      "risk": "Someone looking over a shoulder",
+      "safeguard": "Screenshots and recent-app previews are blocked, and the vault locks itself when you leave the app"
+    },
+    {
+      "risk": "A swapped or tampered file",
+      "safeguard": "Every scan is bound to the identity of its record, so one sealed file can’t be passed off as another"
+    },
+    {
+      "risk": "A lost phone",
+      "safeguard": "A backup is one encrypted file under a password of its own, and it can be restored on another phone"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Core",
+      "detail": "Keys, sealing and record formats as plain TypeScript, tested without a phone"
+    },
+    {
+      "name": "Vault",
+      "detail": "The PIN, the encrypted database, folders, search and copy"
+    },
+    {
+      "name": "Scan",
+      "detail": "The camera, on-device reading and a screen for checking what was read"
+    },
+    {
+      "name": "Sync",
+      "detail": "The server, versions, conflicts and encrypted backups"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Security is mostly order of events",
+      "body": "Counting before checking, sealing before sending, re-reading before writing: the same steps in another order leave a gap."
+    },
+    {
+      "title": "Say what the server can’t see",
+      "body": "A promise about privacy holds when the code can’t break it. The sync query has no way to choose a private document."
+    },
+    {
+      "title": "Fast is part of safe",
+      "body": "If the vault takes longer than the photo album, people go back to the album. The common path is two taps."
+    }
+  ],
+  "skills": [
+    "Applied cryptography",
+    "Native modules",
+    "Offline-first sync",
+    "On-device text reading",
+    "Threat modelling",
+    "Mobile motion"
+  ],
+  "outcome": "A working Android vault, with its sync service and encrypted backups, in which the server never sees the plain text.",
+  "film": {
+    "line": "Your papers, ready.",
+    "poster": 22.4,
+    "moments": [
+      {
+        "at": 0.2,
+        "focus": 0.4
+      },
+      {
+        "at": 5.5,
+        "focus": 0.35
+      },
+      {
+        "at": 9.2,
+        "focus": 0.6
+      },
+      {
+        "at": 21.9,
+        "focus": 0.4
+      }
+    ],
+    "note": "The film shows the real app with made-up documents.",
+    "published": "2027-01-01"
+  }
+}

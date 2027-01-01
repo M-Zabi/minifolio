@@ -1,0 +1,176 @@
+{
+  "slug": "kubeguardian",
+  "order": 4,
+  "title": "KubeGuardian",
+  "description": "An agent that finds why a Kubernetes service broke, writes the repair, and waits for a person to approve it before anything changes.",
+  "category": "Infrastructure · AI agents",
+  "field": "ai",
+  "kind": "dashboard",
+  "accent": "#06b6d4",
+  "onAccent": "oklch(0.2 0.02 220)",
+  "logo": "/brands/kubeguardian.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Kubernetes",
+    "AI agents",
+    "Operations"
+  ],
+  "stack": [
+    "python",
+    "kubernetes",
+    "agents",
+    "docker",
+    "playwright",
+    "vitest"
+  ],
+  "also": [
+    "LangGraph",
+    "FastAPI",
+    "Open Policy Agent",
+    "Tetragon",
+    "SvelteKit",
+    "ClickHouse"
+  ],
+  "screen": {
+    "heading": "Checkout",
+    "metric": "Dry run passed",
+    "items": [
+      "Root cause",
+      "Patch 2",
+      "Approve and apply"
+    ]
+  },
+  "brief": [
+    "When a service fails in a cluster, the first hour goes on reading: metrics here, logs there, and a guess at what changed. KubeGuardian does that reading. It listens to the kernel, the metrics and the logs, works out the cause, and writes the smallest change that should fix it.",
+    "I built it as a chain of plain steps with a stop in the middle. The agent proposes, a policy checks, the cluster rehearses, and a person decides. The console shows all of it live: the map of services, the charts, each thought the agent had, and the patch waiting for a yes."
+  ],
+  "architecture": [
+    {
+      "label": "Signals",
+      "detail": "Kernel events from Tetragon, metrics from Prometheus and pod logs, gathered in ClickHouse"
+    },
+    {
+      "label": "Triage and context",
+      "detail": "Unusual readings are scored, then joined to a graph of services and the runbooks that match"
+    },
+    {
+      "label": "Diagnosis and patch",
+      "detail": "A language model on the same machine explains the cause and drafts the change"
+    },
+    {
+      "label": "Policy and rehearsal",
+      "detail": "Open Policy Agent rules on the patch, then the cluster tries it without applying it"
+    },
+    {
+      "label": "Approval",
+      "detail": "The run stops until someone says yes, then applies the patch and records who approved it"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "The agent can’t approve itself",
+      "body": "The graph is built to halt before the apply step. Approval names the exact patch it is for, so a yes given to one version can’t carry over to the next one."
+    },
+    {
+      "title": "Policy in rules, outside the model",
+      "body": "What a patch may touch is written in Rego, where it can be read and tested: a few fields, at most twelve replicas, a ceiling on memory. If the policy service can’t be reached, the answer is no."
+    },
+    {
+      "title": "A refusal is feedback",
+      "body": "When the policy says no, its reasons go back to the agent and it tries again, three times at most. After that the incident goes to a person with everything found so far."
+    },
+    {
+      "title": "Nothing leaves the building",
+      "body": "Logs and manifests describe a company’s inside. The model runs beside the cluster, and the settings only accept service addresses on the same machine or a private network."
+    }
+  ],
+  "care": [
+    {
+      "risk": "A log line written to steer the agent",
+      "safeguard": "Log text that reads like an instruction is removed first, including when it is encoded or spelt with lookalike letters"
+    },
+    {
+      "risk": "The cluster changed while someone decided",
+      "safeguard": "The target is read again just before applying. If it has moved since the approval, the patch is set aside and escalated"
+    },
+    {
+      "risk": "A patch that is valid but wrong",
+      "safeguard": "Every patch goes through a server-side dry run, and its effect on the service is watched after it is applied"
+    },
+    {
+      "risk": "Nobody remembers who changed what",
+      "safeguard": "Each change is committed to a local Git ledger before it is applied, with the name of whoever approved it"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Cluster",
+      "detail": "A small shop running in a local cluster, with faults that can be switched on to break it"
+    },
+    {
+      "name": "Signals",
+      "detail": "Kernel, metric and log pipelines, and scores that stay quiet when nothing is wrong"
+    },
+    {
+      "name": "Agent",
+      "detail": "Diagnosis, patches, the policy gate, rehearsal and the stop for approval"
+    },
+    {
+      "name": "Console",
+      "detail": "The live map, the charts, the agent’s reasoning, and a replay that runs without a cluster"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Put the brake in the structure",
+      "body": "A rule in a prompt is a request. A step that can’t run without a signature is a guarantee, whatever the model says."
+    },
+    {
+      "title": "Logs are user input",
+      "body": "Anyone who can make a service write a log line can write to the agent. Treat that text with the same suspicion as a form field."
+    },
+    {
+      "title": "Show the reasoning, then the button",
+      "body": "People approve what they can follow. The cause, the change and the rehearsal sit together, right above the decision."
+    }
+  ],
+  "skills": [
+    "Agent orchestration",
+    "Policy as code",
+    "Kernel observability",
+    "Human approval design",
+    "Prompt-injection defence",
+    "Streaming interfaces"
+  ],
+  "outcome": "A working loop from fault to repair, rehearsed before it runs, with a person’s name on every change.",
+  "film": {
+    "line": "It fixes. You decide.",
+    "poster": 6.5,
+    "moments": [
+      {
+        "at": 5.8,
+        "focus": 0
+      },
+      {
+        "at": 12.3,
+        "focus": 0.5
+      },
+      {
+        "at": 15.4,
+        "focus": 0.1
+      },
+      {
+        "at": 18.1,
+        "focus": 0.2
+      }
+    ],
+    "note": "The incident in the film is a simulated replay: its metrics and patches are scripted.",
+    "published": "2027-01-01"
+  }
+}

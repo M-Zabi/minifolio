@@ -1,0 +1,175 @@
+{
+  "slug": "muel",
+  "order": 15,
+  "title": "Muel",
+  "description": "A training app that builds today’s session from the minutes and the kit you have, with a supplement shop behind the same counter.",
+  "category": "Fitness · Commerce",
+  "field": "places",
+  "kind": "web",
+  "accent": "oklch(0.72 0.15 90)",
+  "onAccent": "oklch(0.2 0.02 90)",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Fitness",
+    "Commerce",
+    "Motion"
+  ],
+  "stack": [
+    "ts",
+    "next",
+    "react",
+    "tailwind",
+    "postgres",
+    "vitest"
+  ],
+  "also": [
+    "tRPC",
+    "Prisma",
+    "TanStack Query",
+    "Better Auth",
+    "Zod",
+    "nuqs"
+  ],
+  "screen": {
+    "heading": "Full-body strength",
+    "metric": "29 min",
+    "items": [
+      "30 minutes",
+      "Dumbbells",
+      "Strength"
+    ]
+  },
+  "brief": [
+    "Most training plans assume an hour and a full gym. Muel starts from the other end: say you have ten minutes and a pair of dumbbells, and it builds a session that fits, warm-up included. Rate how hard it was, and the next one adjusts.",
+    "I built the session builder, the player that counts you through it, and the figures that show each movement, drawn by code from a small skeleton. Around it are lessons and programmes for adults and children, an account, and a shop with its own cart, orders and back office."
+  ],
+  "architecture": [
+    {
+      "label": "Session builder",
+      "detail": "Minutes, kit, focus and recent effort go in, and a timed list of sets comes out"
+    },
+    {
+      "label": "Movement rig",
+      "detail": "Every exercise is a few poses, and the joints between them are solved on each frame"
+    },
+    {
+      "label": "Player",
+      "detail": "A clock that keeps the screen awake, beeps the last three seconds and moves to the next set"
+    },
+    {
+      "label": "Progress",
+      "detail": "Ratings and sessions are kept in the browser, or in the account once there is one"
+    },
+    {
+      "label": "Shop",
+      "detail": "Products, cart, orders and administration over the same typed API and database"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "The same answers, the same session",
+      "body": "The builder uses rules and a seed, never chance. A session can live in a link, be tested line by line, and be explained when someone asks why it chose that exercise."
+    },
+    {
+      "title": "Draw people with mathematics",
+      "body": "Video of every exercise would be heavy and hard to change. A skeleton with two-bone joints weighs almost nothing, loops without a seam, and keeps its feet planted on the floor."
+    },
+    {
+      "title": "Three ratings set the load",
+      "body": "The last three rated sessions decide the next, the newest counting most. Two hard ones within three days bring a day of recovery, and a long break brings a gentle return."
+    },
+    {
+      "title": "Useful before signing up",
+      "body": "Training works in full without an account, with history kept in the browser. An account is for carrying it to another device, and for buying things."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Jumping before someone is ready",
+      "safeguard": "High-impact moves stay out until recent sessions have been rated as easy"
+    },
+    {
+      "risk": "A double click that orders twice",
+      "safeguard": "Placing an order empties the cart first, so the second click finds nothing left to buy"
+    },
+    {
+      "risk": "Two shoppers and one last tub",
+      "safeguard": "Stock is taken by one conditional update, and an order that can’t be filled is refused in full"
+    },
+    {
+      "risk": "A phone that sleeps in the middle of a set",
+      "safeguard": "The player keeps the screen on, asks again when the tab returns, and counts real time between ticks"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Movement",
+      "detail": "The skeleton, the poses and a library of exercises to draw with it"
+    },
+    {
+      "name": "Sessions",
+      "detail": "The builder, its rules, and the player that runs them"
+    },
+    {
+      "name": "Programmes",
+      "detail": "Lessons and plans for adults and children, ratings and progress"
+    },
+    {
+      "name": "Shop",
+      "detail": "Products, cart, orders, account and the admin pages"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Rules can be read",
+      "body": "For advice about someone’s body, a rule that can be read and tested is worth more than a clever guess."
+    },
+    {
+      "title": "Illustrations can be data",
+      "body": "Once a figure is numbers, a new exercise is a few lines, and every drawing improves when the rig does."
+    },
+    {
+      "title": "Start with the time people have",
+      "body": "Asking for minutes first changes the product. Everything after that question is a way of keeping the promise."
+    }
+  ],
+  "skills": [
+    "Rule engines",
+    "Inverse kinematics",
+    "SVG animation",
+    "Cart and order logic",
+    "Accessible timers",
+    "Bold visual systems"
+  ],
+  "outcome": "A working training app and shop, where ten spare minutes are enough to get a real session and the next one knows how it went.",
+  "film": {
+    "line": "Training that fits today.",
+    "poster": 5.6,
+    "moments": [
+      {
+        "at": 13.5,
+        "focus": 0.15
+      },
+      {
+        "at": 4.5,
+        "focus": 0.22
+      },
+      {
+        "at": 17.5,
+        "focus": 0.3
+      },
+      {
+        "at": 7.9,
+        "focus": 0.2
+      }
+    ],
+    "note": "Accounts, orders and training history are made up for the film.",
+    "published": "2027-01-01"
+  }
+}

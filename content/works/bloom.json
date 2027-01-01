@@ -1,0 +1,175 @@
+{
+  "slug": "bloom",
+  "order": 11,
+  "title": "Bloom",
+  "description": "Record your screen in the browser, keep the good part, and choose exactly who may watch it. Then watch it together, in step.",
+  "category": "Video · Social",
+  "field": "places",
+  "kind": "web",
+  "accent": "oklch(0.65 0.18 42)",
+  "logo": "/brands/bloom.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Video",
+    "Gaming",
+    "Realtime"
+  ],
+  "stack": [
+    "ts",
+    "next",
+    "react",
+    "tailwind",
+    "postgres"
+  ],
+  "also": [
+    "tRPC",
+    "Prisma",
+    "TanStack Query",
+    "Better Auth",
+    "Cloudinary",
+    "Zustand"
+  ],
+  "screen": {
+    "heading": "Watch party",
+    "metric": "In step",
+    "items": [
+      "Record",
+      "Trim",
+      "Share"
+    ]
+  },
+  "brief": [
+    "The best ten seconds of a game usually end up in the middle of a forty-minute file, if they were recorded at all. Bloom records from a browser tab, lets you drag two handles around the moment, pick its frame, and share it, all without installing anything.",
+    "I built the recorder, the trimmer, the upload queue, and the social side: reactions pinned to a second of the clip, comments on its timeline, rooms where friends watch in step, and cards that players style for themselves. Who can see a clip is settled on the server, every time."
+  ],
+  "architecture": [
+    {
+      "label": "Recorder",
+      "detail": "Screen, game sound and microphone are mixed in the browser and saved on the device first"
+    },
+    {
+      "label": "Upload queue",
+      "detail": "A few files at a time, with retries, carrying on while you move around the site"
+    },
+    {
+      "label": "API",
+      "detail": "Typed procedures shared with the pages, so a change to one shows up in the other at build time"
+    },
+    {
+      "label": "Visibility",
+      "detail": "One server module answers who may see a clip, with blocks checked before anything else"
+    },
+    {
+      "label": "Watch rooms",
+      "detail": "The server keeps a position and the moment it began, and each player works out the rest"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "A trim is two numbers",
+      "body": "Cutting a clip doesn’t touch the file. Bloom stores where it starts and where it ends, so a trim is instant, can be undone months later, and never costs a generation of quality."
+    },
+    {
+      "title": "Private until you say otherwise",
+      "body": "A new clip is visible to its owner alone. Public, unlisted and friends are choices made on purpose, each with a sentence saying what it means."
+    },
+    {
+      "title": "Keep time with an anchor",
+      "body": "A room stores a position and when it was set, never a stream of ticks. Anyone who joins late can work out the right second from those two values, and only the host can move them."
+    },
+    {
+      "title": "Ask the browser what it can record",
+      "body": "Recording formats differ from one browser to the next. Bloom tests a list, best first, and uses the first one that is supported, so the same button works everywhere it can."
+    }
+  ],
+  "care": [
+    {
+      "risk": "A clip seen by the wrong person",
+      "safeguard": "Clips and comments ask the same server check, and a hidden clip gives the same answer as a missing one"
+    },
+    {
+      "risk": "A connection that drops during upload",
+      "safeguard": "Each file is tried three times with growing waits, while errors that can’t be fixed by waiting stop at once"
+    },
+    {
+      "risk": "The same clip added twice",
+      "safeguard": "Name, size and date are compared before a file joins the queue, and repeats are left out"
+    },
+    {
+      "risk": "Private details on a live stream",
+      "safeguard": "Streamer mode masks the email, IP addresses and the text of alerts on screen, with one switch"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Capture",
+      "detail": "Recording, the countdown, sound levels and a review before anything is uploaded"
+    },
+    {
+      "name": "Library",
+      "detail": "Trimming, covers, collections and the queue that fills them"
+    },
+    {
+      "name": "People",
+      "detail": "Friends, blocks, visibility, comments and reactions on the timeline"
+    },
+    {
+      "name": "Together",
+      "detail": "Watch rooms, messages and player cards"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Store the decision, not the result",
+      "body": "Two timestamps are smaller than a new file, easier to change and impossible to get out of step with the original."
+    },
+    {
+      "title": "Ask one guard, every time",
+      "body": "Privacy rules spread across pages will disagree sooner or later. A single function that everyone must ask can’t."
+    },
+    {
+      "title": "Save first, upload second",
+      "body": "A recording can’t be repeated. Once it is safe on the device, the network is free to be slow."
+    }
+  ],
+  "skills": [
+    "Browser media capture",
+    "Resilient uploads",
+    "Privacy modelling",
+    "Playback sync",
+    "Typed APIs",
+    "Playful interfaces"
+  ],
+  "outcome": "A working clip studio in the browser: record, trim, share with the right people, and watch the result together.",
+  "film": {
+    "line": "Keep the good part.",
+    "poster": 24.4,
+    "moments": [
+      {
+        "at": 23.85,
+        "focus": 0.1
+      },
+      {
+        "at": 6.6,
+        "focus": 0.5
+      },
+      {
+        "at": 17,
+        "focus": 0.3
+      },
+      {
+        "at": 1.5,
+        "focus": 0.5
+      }
+    ],
+    "note": "The players, clips and messages are made up for the film.",
+    "credit": "Footage: Blender Foundation, CC BY.",
+    "published": "2027-01-01"
+  }
+}

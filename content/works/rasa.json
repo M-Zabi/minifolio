@@ -1,0 +1,175 @@
+{
+  "slug": "rasa",
+  "order": 7,
+  "title": "Rasa",
+  "description": "An Indian occasion-wear store and the back office that runs it, built so that prices, tax and stock agree at every step of an order.",
+  "category": "Commerce · Fashion",
+  "field": "money",
+  "kind": "commerce",
+  "accent": "oklch(0.49 0.165 28)",
+  "logo": "/brands/rasa.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Web"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Commerce",
+    "Payments",
+    "Back office"
+  ],
+  "stack": [
+    "ts",
+    "node",
+    "postgres",
+    "tailwind",
+    "vitest"
+  ],
+  "also": [
+    "SvelteKit",
+    "Drizzle",
+    "Razorpay",
+    "Better Auth",
+    "Zod",
+    "D3"
+  ],
+  "screen": {
+    "heading": "Bridal Lehenga",
+    "metric": "₹3,85,000",
+    "items": [
+      "Bridal red",
+      "Size M",
+      "Made to order"
+    ]
+  },
+  "brief": [
+    "A bridal lehenga is a large purchase, made once, with a date attached. Rasa is a store that treats it that way: cloth you can almost feel, colours that change the whole page, a size guide in inches or centimetres, and a total that never surprises anyone at the end.",
+    "I built both sides. Shoppers get the store, search, the bag and order tracking. Staff get orders, returns, stock, clients and reports, each behind its own permission. Money, tax and stock are worked out in one place and used by both."
+  ],
+  "architecture": [
+    {
+      "label": "Storefront",
+      "detail": "SvelteKit pages for collections, filters, search, the bag and checkout"
+    },
+    {
+      "label": "Pricing",
+      "detail": "One function turns a bag into a total: whole paise, tax by slab, discounts and delivery"
+    },
+    {
+      "label": "Orders",
+      "detail": "Stock is taken, prices are copied onto the order, and unpaid orders give their stock back"
+    },
+    {
+      "label": "Payments",
+      "detail": "Razorpay or cash on delivery, with every message from the gateway checked for its signature"
+    },
+    {
+      "label": "Back office",
+      "detail": "Orders, returns, clients and reports, with roles checked on the server and every change logged"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Only one place adds up a total",
+      "body": "The bag, the checkout, the payment and the invoice all call the same pricing function. Amounts are whole paise, so there are no fractions to drift and no second opinion about what an order costs."
+    },
+    {
+      "title": "Take stock in a single statement",
+      "body": "Two people can want the last piece at once. The update only succeeds while there is enough left, so the database settles it, and the second shopper is told straight away."
+    },
+    {
+      "title": "Copy the price onto the order",
+      "body": "Prices and tax rates change. An order keeps its own copy of each line, so a receipt from last year still adds up and a return refunds what was paid."
+    },
+    {
+      "title": "Ask again when a price has changed",
+      "body": "If a price moves while someone is checking out, the order waits and shows the difference. Nobody is charged a figure they haven’t seen."
+    }
+  ],
+  "care": [
+    {
+      "risk": "A forged “payment received” message",
+      "safeguard": "Signatures are recomputed and compared in constant time before an order is marked as paid"
+    },
+    {
+      "risk": "Stock held by an abandoned checkout",
+      "safeguard": "An unpaid order expires on its own and returns what it was holding"
+    },
+    {
+      "risk": "A change in the back office nobody can explain",
+      "safeguard": "An audit log records who did what, and the database itself refuses to edit or delete its rows"
+    },
+    {
+      "risk": "A complaint that misses its deadline",
+      "safeguard": "Two clocks run on each request: the shop’s own target in working hours, and the one the law sets"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Catalogue",
+      "detail": "Pieces, colours, sizes, collections and the photographs that carry them"
+    },
+    {
+      "name": "Checkout",
+      "detail": "Pricing, tax, stock, payment and the order that comes out of it"
+    },
+    {
+      "name": "Operations",
+      "detail": "Packing, delivery, returns, clients and permissions in the back office"
+    },
+    {
+      "name": "Care",
+      "detail": "Requests with deadlines, reports, and the long tail of edge cases in money"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Money is an integer",
+      "body": "Store the smallest unit, round once, and say where. Most disputes about totals begin with a stray half paisa."
+    },
+    {
+      "title": "Let the database be the referee",
+      "body": "A check in code and then a write leaves a gap between them. One conditional statement has no gap."
+    },
+    {
+      "title": "Beauty needs plumbing",
+      "body": "A page can only feel calm when the stock is right, the tax is right and the next step is never in doubt."
+    }
+  ],
+  "skills": [
+    "Checkout design",
+    "Indian GST",
+    "Payment gateways",
+    "Concurrency control",
+    "Role-based access",
+    "Art direction"
+  ],
+  "outcome": "A complete store and back office, where the figure on the page, the payment and the invoice come from the same line of code.",
+  "film": {
+    "line": "Made to be worn.",
+    "poster": 20.45,
+    "moments": [
+      {
+        "at": 17,
+        "focus": 0.3
+      },
+      {
+        "at": 2.45,
+        "focus": 0.15
+      },
+      {
+        "at": 7.5,
+        "focus": 0.95
+      },
+      {
+        "at": 19.6,
+        "focus": 0.4
+      }
+    ],
+    "note": "The shop, its clients and its orders are made up for the film.",
+    "credit": "Photographs: Unsplash.",
+    "published": "2027-01-01"
+  }
+}

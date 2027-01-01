@@ -1,0 +1,169 @@
+{
+  "slug": "cleanpulse",
+  "order": 12,
+  "title": "CleanPulse",
+  "description": "A small Windows tray app that shows how much of each AI coding limit is left, what it cost, and which local servers are still running.",
+  "category": "Developer tools · Desktop",
+  "field": "ai",
+  "kind": "system",
+  "accent": "oklch(0.64 0.16 268)",
+  "logo": "/brands/cleanpulse.svg",
+  "start": 2026,
+  "company": "Independent",
+  "role": "Design & engineering",
+  "platforms": [
+    "Windows"
+  ],
+  "status": "Working build",
+  "tags": [
+    "Desktop",
+    "Rust",
+    "Developer tools"
+  ],
+  "stack": [
+    "ts",
+    "tailwind"
+  ],
+  "also": [
+    "Rust",
+    "Tauri",
+    "SvelteKit",
+    "SQLite"
+  ],
+  "screen": {
+    "heading": "Today",
+    "metric": "34% used",
+    "items": [
+      "5-hour window",
+      "Weekly window",
+      "Dev servers"
+    ]
+  },
+  "brief": [
+    "AI coding agents stop when a limit runs out, usually in the middle of something. Each keeps its own log, in its own format, on your own disk. CleanPulse reads those logs, works out the pace you are going at, and says early if it won’t last until the reset.",
+    "It sits in the Windows tray. Behind the small window, a Rust core follows four agents at once, keeps a local history, prices every request, and watches the development servers left open on the machine. It makes no network requests at all."
+  ],
+  "architecture": [
+    {
+      "label": "Collectors",
+      "detail": "One reader for each agent follows its log files or database, without ever writing to them"
+    },
+    {
+      "label": "Event store",
+      "detail": "Every request becomes one row in SQLite, counted once however often it is read"
+    },
+    {
+      "label": "Pacing",
+      "detail": "Fifteen-minute totals feed the five-hour and weekly windows, and a forecast for each"
+    },
+    {
+      "label": "Dev servers",
+      "detail": "Listening ports are matched to their process, project, processor and memory use"
+    },
+    {
+      "label": "Tray window",
+      "detail": "A Svelte interface with four tabs, opened from the tray or with one shortcut"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Read the disk, never the network",
+      "body": "The logs already hold what is needed. With no account, no key and no request leaving the machine, there is nothing to sign in to and nothing to leak."
+    },
+    {
+      "title": "Make reading twice harmless",
+      "body": "Logs get rewritten, rotated and read again after a restart. Each event has a fingerprint, and the database keeps one row for each, so a second pass can’t double the bill."
+    },
+    {
+      "title": "Never claim a limit it can’t know",
+      "body": "The makers don’t publish exact limits. The bar is measured against the busiest window seen so far or a budget you set, and it says which. Estimated figures carry a ≈ sign."
+    },
+    {
+      "title": "Quarter-hour buckets for every clock",
+      "body": "Some time zones sit thirty or forty-five minutes off the hour. Fifteen minutes divides all of them, so a day starts at midnight wherever the laptop is."
+    }
+  ],
+  "care": [
+    {
+      "risk": "Stopping the wrong process",
+      "safeguard": "Process numbers get reused, so the start time is checked again before anything is stopped"
+    },
+    {
+      "risk": "Locking an agent’s own files",
+      "safeguard": "Logs are opened with full sharing, and the one database involved is opened read-only"
+    },
+    {
+      "risk": "Prices that go out of date",
+      "safeguard": "Rates can be edited in the settings, and the whole history is priced again when they change"
+    },
+    {
+      "risk": "A tray app that wakes the fan",
+      "safeguard": "File changes are gathered for a moment first, and server figures are only sampled while their tab is open"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Readers",
+      "detail": "A collector for each agent, tested against samples of its real log format"
+    },
+    {
+      "name": "Numbers",
+      "detail": "Storage, prices, windows, pace and the forecast"
+    },
+    {
+      "name": "Servers",
+      "detail": "Ports, processes and a stop button that is safe to press"
+    },
+    {
+      "name": "Window",
+      "detail": "The tray, the charts, light and dark, and an installer"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Honest beats exact",
+      "body": "A figure marked as an estimate is useful. The same figure without the mark is a small lie that someone will plan around."
+    },
+    {
+      "title": "Other people’s files are an API",
+      "body": "They change without notice. Parse gently, skip what you don’t know, and keep one reader’s trouble away from the rest."
+    },
+    {
+      "title": "Idle is a feature",
+      "body": "A tool that is always on should cost almost nothing. Most of the work went into doing less, less often."
+    }
+  ],
+  "skills": [
+    "Rust",
+    "Desktop integration",
+    "Log parsing",
+    "Time-window maths",
+    "Local-first design",
+    "Dense interfaces"
+  ],
+  "outcome": "A working tray app that warns before a limit runs out and keeps every byte of its history on the machine it came from.",
+  "film": {
+    "line": "Know before it runs out.",
+    "poster": 3.1,
+    "moments": [
+      {
+        "at": 4.4,
+        "focus": 0.5
+      },
+      {
+        "at": 15,
+        "focus": 0.5
+      },
+      {
+        "at": 18.2,
+        "focus": 0.5
+      },
+      {
+        "at": 0.6,
+        "focus": 0.7
+      }
+    ],
+    "note": "The film shows the real app. Its projects, figures and history are made up.",
+    "published": "2027-01-01"
+  }
+}
